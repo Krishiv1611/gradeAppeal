@@ -165,12 +165,13 @@ export function printedMatches(printed: string, a: Answer): boolean {
   if (!m) return word !== undefined;
   const shown = fromNumber(Number(m[0]));
   if (compare(shown, a.value) === 0) return true;
-  // A result with more than three decimals may be shown shortened: allow one unit in the last printed place.
+  // A result with more than three decimals may be shown shortened, with trailing zeros dropped: -65.00375 as "-65".
+  // Allow one unit in the last printed place, and never more than 0.01.
   const places = (m[0].split(".")[1] ?? "").length;
-  const unit: Q = { p: 1n, q: 10n ** BigInt(places) };
+  const unit: Q = { p: 1n, q: 10n ** BigInt(Math.max(2, places)) };
   const gap: Q = { p: shown.p * a.value.q - a.value.p * shown.q, q: shown.q * a.value.q };
   const size: Q = { p: gap.p < 0n ? -gap.p : gap.p, q: gap.q };
-  return places > 0 && !shortEnough(a.value) && compare(size, unit) < 0;
+  return !shortEnough(a.value) && compare(size, unit) < 0;
 }
 
 const shortEnough = (x: Q) => (x.p * 1000n) % x.q === 0n;

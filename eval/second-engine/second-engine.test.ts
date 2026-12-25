@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Cond, Expr, Policy } from "../../lib/contract";
-import { bruteForce, checkStep } from "./checker";
+import { bruteForce, checkStep, printedMatches } from "./checker";
 import { ALTERNATIVES, compileReading, DEFAULT, type Convention } from "./machine";
 import { fromNumber, show, roundTo } from "./rational";
 import { makePolicy, rng } from "./generate";
@@ -109,6 +109,13 @@ describe("brute force", () => {
     const span = { quote: "x", start: 0, end: 1 };
     expect(bruteForce({ ...two, examples: [{ span, student: { m: 50, s: "told" }, expected: "55" }] })).toEqual({});
   });
+});
+
+describe("printed results", () => {
+  it.each([
+    ["-65", -65.00375, true], ["-65", -65.02, false], ["-65", -64.6, false], ["0.04", 0.04475, true], ["82.5", 82.5, true],
+    ["82", 82.5, false], ["0.09", 0.104, false], ["less than 0.01", 0.00003, true], ["less than 0.01", 0.02, false],
+  ])("%s for %s: %s", (shown, value, ok) => expect(printedMatches(shown, { kind: "value", value: fromNumber(value) })).toBe(ok));
 });
 
 describe("printed sums", () => {

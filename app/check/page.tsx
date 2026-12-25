@@ -22,6 +22,8 @@ export default function CheckPage({ searchParams }: PageProps<"/check">) {
 async function Check({ searchParams }: Pick<PageProps<"/check">, "searchParams">) {
   const wanted = (await searchParams).sample;
   const id = IDS.find((known) => known === wanted) ?? null;
-  const sample = id ? await loadSample(id) : null;
+  const loaded = id ? await loadSample(id) : null;
+  // The address names the school, so it stays on the server. evidence/sources has it.
+  const sample = loaded && { ...loaded, sourceUrl: "" };
   return <CheckScreen key={id ?? "own"} sample={sample} missingSample={id !== null && sample === null} />;
 }

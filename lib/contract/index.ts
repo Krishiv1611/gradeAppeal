@@ -22,6 +22,14 @@
  *    value without `passed`. The gap is listed and marks are still compared.
  *  - An excused absence has the same conduct number as being present.
  *
+ *  - In and/or, a gap that can't change the answer is ignored: false and gap is
+ *    false, true or gap is true.
+ *  - Rounding below zero: "up" goes towards +infinity, "down" towards -infinity,
+ *    and a half goes up.
+ *  - Refused work is not_accepted even if its pass rule has a gap.
+ *  - whoPays uses the readings that fit the policy's examples, or all of them if
+ *    none fit. If those disagree about a student, that student isn't compared.
+ *
  * Version 2 (23:10): not_accepted, grading scale, two-way fixes and "who pays".
  */
 import { z } from "zod";
@@ -443,7 +451,7 @@ export type WhoPays = {
   notCompared: number;
   simplestGain?: Affected;
   simplestLoss?: Affected;
-  /** One per 20 students, in proportion, ordered lose, gain, same, unknown. Each is a real student from the set. */
+  /** One per 20 students, in proportion but at least one for each group, ordered lose, gain, same, unknown. Each is a real student from the set. */
   dots: Affected[];
 };
 

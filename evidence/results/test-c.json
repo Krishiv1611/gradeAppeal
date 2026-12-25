@@ -1,0 +1,3612 @@
+{
+ "test": "C",
+ "what": "Two engines, written separately from the same contract, on random policies.",
+ "command": "npx tsx eval/test-c.ts --seed 20261225 --policies 2000 --students 60",
+ "seed": 20261225,
+ "at": "2026-12-25T17:58:57.710Z",
+ "seconds": 145,
+ "policies": 2000,
+ "styles": {
+  "syllabus": 1000,
+  "arbitrary": 1000
+ },
+ "evaluations": 160620,
+ "agreed": 160620,
+ "agreedOn": {
+  "evaluations": 160620,
+  "bothValue": 137086,
+  "bothRefused": 5608,
+  "bothUndecided": 17926,
+  "withPassFail": 68686,
+  "belowZero": 15852
+ },
+ "disagreements": {
+  "total": 0,
+  "byKind": {},
+  "byConvention": {}
+ },
+ "search": {
+  "policiesSearched": 2000,
+  "saidExhaustive": 1342,
+  "saidExhaustiveButWasNot": 0,
+  "findings": {
+   "SPLIT": 424,
+   "DROP": 1163,
+   "CONDUCT": 368
+  },
+  "findingsTotal": 1955,
+  "findingsNotConfirmed": 0,
+  "notConfirmedByConvention": {},
+  "printedSteps": {
+   "lines": 25478,
+   "sumsChecked": 18060,
+   "shortenedInput": 101,
+   "wrong": 0
+  }
+ },
+ "gapLists": {
+  "note": "On small policies where the search tried everyone: is every gap that decides a result listed, and was every listed gap really met?",
+  "checked": 1146,
+  "wrong": 0
+ },
+ "whoPays": {
+  "note": "Each policy against a copy with one thing changed, sometimes whether work is accepted. Both engines count the same students.",
+  "pairs": 2000,
+  "pairsWithSeveralReadings": 677,
+  "students": 546708,
+  "changed": 101185,
+  "gain": 50083,
+  "lose": 51102,
+  "nowRefused": 21636,
+  "nowAccepted": 3359,
+  "notCompared": 161566,
+  "wrong": 0,
+  "wrongByConvention": {}
+ },
+ "everyStudentTried": {
+  "note": "Policies with at most 4000 possible students, all tried by the second engine. A problem kind counts once per policy.",
+  "policies": 1146,
+  "students": 720609,
+  "clean": 521,
+  "problemsExisting": 825,
+  "problemsReported": 822,
+  "missed": 3,
+  "missedBecauseListWasFull": 3,
+  "missedWithRoom": 0
+ },
+ "secondEngineConventions": {
+  "logic": "decided_anyway",
+  "negatives": "number_line",
+  "refusedPassGap": "refused"
+ },
+ "details": {
+  "disagreements": [],
+  "findingsNotConfirmed": [],
+  "wrongSteps": [],
+  "wrongWhoPays": [],
+  "wrongGaps": [],
+  "falseExhaustive": [],
+  "missed": [
+   {
+    "policyIndex": 22,
+    "type": "CONDUCT",
+    "exhaustive": true,
+    "tried": 1386,
+    "listFull": true,
+    "found": [
+     "DROP",
+     "SPLIT"
+    ],
+    "witness": {
+     "reading": 0,
+     "students": [
+      {
+       "work_mark": 20,
+       "mark_2": 90,
+       "days_late": 2,
+       "status": "present"
+      },
+      {
+       "work_mark": 20,
+       "mark_2": 90,
+       "days_late": 2,
+       "status": "unexcused"
+      }
+     ],
+     "answers": [
+      "50 fail",
+      "51 fail"
+     ]
+    }
+   },
+   {
+    "policyIndex": 130,
+    "type": "DROP",
+    "exhaustive": true,
+    "tried": 126,
+    "listFull": true,
+    "found": [
+     "CONDUCT",
+     "SPLIT"
+    ],
+    "witness": {
+     "reading": 0,
+     "students": [
+      {
+       "work_mark": 60,
+       "days_late": 1,
+       "status": "present"
+      },
+      {
+       "work_mark": 60,
+       "days_late": 0,
+       "status": "present"
+      }
+     ],
+     "answers": [
+      "309/5",
+      "60"
+     ]
+    }
+   },
+   {
+    "policyIndex": 1236,
+    "type": "DROP",
+    "exhaustive": true,
+    "tried": 63,
+    "listFull": true,
+    "found": [
+     "SPLIT",
+     "CONDUCT"
+    ],
+    "witness": {
+     "reading": 0,
+     "students": [
+      {
+       "work_mark": 65,
+       "status": "present"
+      },
+      {
+       "work_mark": 70,
+       "status": "present"
+      }
+     ],
+     "answers": [
+      "74 pass",
+      "70 pass"
+     ]
+    }
+   }
+  ],
+  "policies": {
+   "22": {
+    "fields": [
+     {
+      "id": "work_mark",
+      "kind": "number",
+      "label": "Mark for the work",
+      "unit": "points",
+      "min": 0,
+      "max": 100,
+      "step": 20,
+      "better": "up"
+     },
+     {
+      "id": "mark_2",
+      "kind": "number",
+      "label": "Mark 2",
+      "unit": "percent",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "better": "none",
+      "span": {
+       "quote": "mark number 2",
+       "start": 0,
+       "end": 13
+      }
+     },
+     {
+      "id": "days_late",
+      "kind": "number",
+      "label": "Days late",
+      "unit": "days",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "better": "down"
+     },
+     {
+      "id": "status",
+      "kind": "status",
+      "label": "What happened",
+      "span": {
+       "quote": "what the student did",
+       "start": 15,
+       "end": 35
+      },
+      "values": [
+       {
+        "id": "present",
+        "label": "Attended",
+        "conduct": 1,
+        "span": {
+         "quote": "attended",
+         "start": 37,
+         "end": 45
+        }
+       },
+       {
+        "id": "excused",
+        "label": "Absent, told the teacher",
+        "conduct": 1,
+        "span": {
+         "quote": "absent, told the teacher",
+         "start": 47,
+         "end": 71
+        }
+       },
+       {
+        "id": "unexcused",
+        "label": "Absent, no word",
+        "conduct": 2,
+        "span": {
+         "quote": "absent, no word",
+         "start": 73,
+         "end": 88
+        }
+       }
+      ]
+     }
+    ],
+    "readings": [
+     {
+      "id": "r1",
+      "label": "Reading 1",
+      "because": [],
+      "result": {
+       "op": "round",
+       "x": {
+        "op": "if",
+        "when": {
+         "op": "lt",
+         "a": {
+          "op": "add",
+          "xs": [
+           {
+            "op": "mul",
+            "xs": [
+             {
+              "op": "const",
+              "value": 0.5,
+              "span": {
+               "quote": "the number 0.5 in place 253",
+               "start": 253,
+               "end": 280
+              }
+             },
+             {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "unexcused"
+              },
+              "then": {
+               "op": "const",
+               "value": 0,
+               "span": {
+                "quote": "the number 0 in place 226",
+                "start": 226,
+                "end": 251
+               }
+              },
+              "else": {
+               "op": "if",
+               "when": {
+                "op": "is",
+                "field": "status",
+                "value": "excused"
+               },
+               "then": {
+                "op": "const",
+                "value": 60,
+                "span": {
+                 "quote": "the number 60 in place 198",
+                 "start": 198,
+                 "end": 224
+                }
+               },
+               "else": {
+                "op": "max",
+                "xs": [
+                 {
+                  "op": "const",
+                  "value": 0,
+                  "span": {
+                   "quote": "the number 0 in place 171",
+                   "start": 171,
+                   "end": 196
+                  }
+                 },
+                 {
+                  "op": "if",
+                  "when": {
+                   "op": "gt",
+                   "a": {
+                    "op": "ref",
+                    "id": "days_late"
+                   },
+                   "b": {
+                    "op": "const",
+                    "value": 3,
+                    "span": {
+                     "quote": "the number 3 in place 90",
+                     "start": 90,
+                     "end": 114
+                    }
+                   }
+                  },
+                  "then": {
+                   "op": "const",
+                   "value": 50,
+                   "span": {
+                    "quote": "the number 50 in place 116",
+                    "start": 116,
+                    "end": 142
+                   }
+                  },
+                  "else": {
+                   "op": "sub",
+                   "a": {
+                    "op": "ref",
+                    "id": "work_mark"
+                   },
+                   "b": {
+                    "op": "mul",
+                    "xs": [
+                     {
+                      "op": "const",
+                      "value": 5,
+                      "span": {
+                       "quote": "the number 5 in place 144",
+                       "start": 144,
+                       "end": 169
+                      }
+                     },
+                     {
+                      "op": "ref",
+                      "id": "days_late"
+                     }
+                    ]
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           },
+           {
+            "op": "mul",
+            "xs": [
+             {
+              "op": "const",
+              "value": 0.5,
+              "span": {
+               "quote": "the number 0.5 in place 282",
+               "start": 282,
+               "end": 309
+              }
+             },
+             {
+              "op": "ref",
+              "id": "mark_2"
+             }
+            ]
+           }
+          ]
+         },
+         "b": {
+          "op": "const",
+          "value": 50,
+          "span": {
+           "quote": "the number 50 in place 311",
+           "start": 311,
+           "end": 337
+          }
+         }
+        },
+        "then": {
+         "op": "add",
+         "xs": [
+          {
+           "op": "add",
+           "xs": [
+            {
+             "op": "mul",
+             "xs": [
+              {
+               "op": "const",
+               "value": 0.5,
+               "span": {
+                "quote": "the number 0.5 in place 253",
+                "start": 253,
+                "end": 280
+               }
+              },
+              {
+               "op": "if",
+               "when": {
+                "op": "is",
+                "field": "status",
+                "value": "unexcused"
+               },
+               "then": {
+                "op": "const",
+                "value": 0,
+                "span": {
+                 "quote": "the number 0 in place 226",
+                 "start": 226,
+                 "end": 251
+                }
+               },
+               "else": {
+                "op": "if",
+                "when": {
+                 "op": "is",
+                 "field": "status",
+                 "value": "excused"
+                },
+                "then": {
+                 "op": "const",
+                 "value": 60,
+                 "span": {
+                  "quote": "the number 60 in place 198",
+                  "start": 198,
+                  "end": 224
+                 }
+                },
+                "else": {
+                 "op": "max",
+                 "xs": [
+                  {
+                   "op": "const",
+                   "value": 0,
+                   "span": {
+                    "quote": "the number 0 in place 171",
+                    "start": 171,
+                    "end": 196
+                   }
+                  },
+                  {
+                   "op": "if",
+                   "when": {
+                    "op": "gt",
+                    "a": {
+                     "op": "ref",
+                     "id": "days_late"
+                    },
+                    "b": {
+                     "op": "const",
+                     "value": 3,
+                     "span": {
+                      "quote": "the number 3 in place 90",
+                      "start": 90,
+                      "end": 114
+                     }
+                    }
+                   },
+                   "then": {
+                    "op": "const",
+                    "value": 50,
+                    "span": {
+                     "quote": "the number 50 in place 116",
+                     "start": 116,
+                     "end": 142
+                    }
+                   },
+                   "else": {
+                    "op": "sub",
+                    "a": {
+                     "op": "ref",
+                     "id": "work_mark"
+                    },
+                    "b": {
+                     "op": "mul",
+                     "xs": [
+                      {
+                       "op": "const",
+                       "value": 5,
+                       "span": {
+                        "quote": "the number 5 in place 144",
+                        "start": 144,
+                        "end": 169
+                       }
+                      },
+                      {
+                       "op": "ref",
+                       "id": "days_late"
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              }
+             ]
+            },
+            {
+             "op": "mul",
+             "xs": [
+              {
+               "op": "const",
+               "value": 0.5,
+               "span": {
+                "quote": "the number 0.5 in place 282",
+                "start": 282,
+                "end": 309
+               }
+              },
+              {
+               "op": "ref",
+               "id": "mark_2"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "op": "const",
+           "value": 6,
+           "span": {
+            "quote": "the number 6 in place 339",
+            "start": 339,
+            "end": 364
+           }
+          }
+         ]
+        },
+        "else": {
+         "op": "add",
+         "xs": [
+          {
+           "op": "mul",
+           "xs": [
+            {
+             "op": "const",
+             "value": 0.5,
+             "span": {
+              "quote": "the number 0.5 in place 253",
+              "start": 253,
+              "end": 280
+             }
+            },
+            {
+             "op": "if",
+             "when": {
+              "op": "is",
+              "field": "status",
+              "value": "unexcused"
+             },
+             "then": {
+              "op": "const",
+              "value": 0,
+              "span": {
+               "quote": "the number 0 in place 226",
+               "start": 226,
+               "end": 251
+              }
+             },
+             "else": {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "excused"
+              },
+              "then": {
+               "op": "const",
+               "value": 60,
+               "span": {
+                "quote": "the number 60 in place 198",
+                "start": 198,
+                "end": 224
+               }
+              },
+              "else": {
+               "op": "max",
+               "xs": [
+                {
+                 "op": "const",
+                 "value": 0,
+                 "span": {
+                  "quote": "the number 0 in place 171",
+                  "start": 171,
+                  "end": 196
+                 }
+                },
+                {
+                 "op": "if",
+                 "when": {
+                  "op": "gt",
+                  "a": {
+                   "op": "ref",
+                   "id": "days_late"
+                  },
+                  "b": {
+                   "op": "const",
+                   "value": 3,
+                   "span": {
+                    "quote": "the number 3 in place 90",
+                    "start": 90,
+                    "end": 114
+                   }
+                  }
+                 },
+                 "then": {
+                  "op": "const",
+                  "value": 50,
+                  "span": {
+                   "quote": "the number 50 in place 116",
+                   "start": 116,
+                   "end": 142
+                  }
+                 },
+                 "else": {
+                  "op": "sub",
+                  "a": {
+                   "op": "ref",
+                   "id": "work_mark"
+                  },
+                  "b": {
+                   "op": "mul",
+                   "xs": [
+                    {
+                     "op": "const",
+                     "value": 5,
+                     "span": {
+                      "quote": "the number 5 in place 144",
+                      "start": 144,
+                      "end": 169
+                     }
+                    },
+                    {
+                     "op": "ref",
+                     "id": "days_late"
+                    }
+                   ]
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ]
+          },
+          {
+           "op": "mul",
+           "xs": [
+            {
+             "op": "const",
+             "value": 0.5,
+             "span": {
+              "quote": "the number 0.5 in place 282",
+              "start": 282,
+              "end": 309
+             }
+            },
+            {
+             "op": "ref",
+             "id": "mark_2"
+            }
+           ]
+          }
+         ]
+        }
+       },
+       "mode": "up",
+       "places": 0
+      },
+      "passed": {
+       "op": "gte",
+       "a": {
+        "op": "round",
+        "x": {
+         "op": "if",
+         "when": {
+          "op": "lt",
+          "a": {
+           "op": "add",
+           "xs": [
+            {
+             "op": "mul",
+             "xs": [
+              {
+               "op": "const",
+               "value": 0.5,
+               "span": {
+                "quote": "the number 0.5 in place 253",
+                "start": 253,
+                "end": 280
+               }
+              },
+              {
+               "op": "if",
+               "when": {
+                "op": "is",
+                "field": "status",
+                "value": "unexcused"
+               },
+               "then": {
+                "op": "const",
+                "value": 0,
+                "span": {
+                 "quote": "the number 0 in place 226",
+                 "start": 226,
+                 "end": 251
+                }
+               },
+               "else": {
+                "op": "if",
+                "when": {
+                 "op": "is",
+                 "field": "status",
+                 "value": "excused"
+                },
+                "then": {
+                 "op": "const",
+                 "value": 60,
+                 "span": {
+                  "quote": "the number 60 in place 198",
+                  "start": 198,
+                  "end": 224
+                 }
+                },
+                "else": {
+                 "op": "max",
+                 "xs": [
+                  {
+                   "op": "const",
+                   "value": 0,
+                   "span": {
+                    "quote": "the number 0 in place 171",
+                    "start": 171,
+                    "end": 196
+                   }
+                  },
+                  {
+                   "op": "if",
+                   "when": {
+                    "op": "gt",
+                    "a": {
+                     "op": "ref",
+                     "id": "days_late"
+                    },
+                    "b": {
+                     "op": "const",
+                     "value": 3,
+                     "span": {
+                      "quote": "the number 3 in place 90",
+                      "start": 90,
+                      "end": 114
+                     }
+                    }
+                   },
+                   "then": {
+                    "op": "const",
+                    "value": 50,
+                    "span": {
+                     "quote": "the number 50 in place 116",
+                     "start": 116,
+                     "end": 142
+                    }
+                   },
+                   "else": {
+                    "op": "sub",
+                    "a": {
+                     "op": "ref",
+                     "id": "work_mark"
+                    },
+                    "b": {
+                     "op": "mul",
+                     "xs": [
+                      {
+                       "op": "const",
+                       "value": 5,
+                       "span": {
+                        "quote": "the number 5 in place 144",
+                        "start": 144,
+                        "end": 169
+                       }
+                      },
+                      {
+                       "op": "ref",
+                       "id": "days_late"
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              }
+             ]
+            },
+            {
+             "op": "mul",
+             "xs": [
+              {
+               "op": "const",
+               "value": 0.5,
+               "span": {
+                "quote": "the number 0.5 in place 282",
+                "start": 282,
+                "end": 309
+               }
+              },
+              {
+               "op": "ref",
+               "id": "mark_2"
+              }
+             ]
+            }
+           ]
+          },
+          "b": {
+           "op": "const",
+           "value": 50,
+           "span": {
+            "quote": "the number 50 in place 311",
+            "start": 311,
+            "end": 337
+           }
+          }
+         },
+         "then": {
+          "op": "add",
+          "xs": [
+           {
+            "op": "add",
+            "xs": [
+             {
+              "op": "mul",
+              "xs": [
+               {
+                "op": "const",
+                "value": 0.5,
+                "span": {
+                 "quote": "the number 0.5 in place 253",
+                 "start": 253,
+                 "end": 280
+                }
+               },
+               {
+                "op": "if",
+                "when": {
+                 "op": "is",
+                 "field": "status",
+                 "value": "unexcused"
+                },
+                "then": {
+                 "op": "const",
+                 "value": 0,
+                 "span": {
+                  "quote": "the number 0 in place 226",
+                  "start": 226,
+                  "end": 251
+                 }
+                },
+                "else": {
+                 "op": "if",
+                 "when": {
+                  "op": "is",
+                  "field": "status",
+                  "value": "excused"
+                 },
+                 "then": {
+                  "op": "const",
+                  "value": 60,
+                  "span": {
+                   "quote": "the number 60 in place 198",
+                   "start": 198,
+                   "end": 224
+                  }
+                 },
+                 "else": {
+                  "op": "max",
+                  "xs": [
+                   {
+                    "op": "const",
+                    "value": 0,
+                    "span": {
+                     "quote": "the number 0 in place 171",
+                     "start": 171,
+                     "end": 196
+                    }
+                   },
+                   {
+                    "op": "if",
+                    "when": {
+                     "op": "gt",
+                     "a": {
+                      "op": "ref",
+                      "id": "days_late"
+                     },
+                     "b": {
+                      "op": "const",
+                      "value": 3,
+                      "span": {
+                       "quote": "the number 3 in place 90",
+                       "start": 90,
+                       "end": 114
+                      }
+                     }
+                    },
+                    "then": {
+                     "op": "const",
+                     "value": 50,
+                     "span": {
+                      "quote": "the number 50 in place 116",
+                      "start": 116,
+                      "end": 142
+                     }
+                    },
+                    "else": {
+                     "op": "sub",
+                     "a": {
+                      "op": "ref",
+                      "id": "work_mark"
+                     },
+                     "b": {
+                      "op": "mul",
+                      "xs": [
+                       {
+                        "op": "const",
+                        "value": 5,
+                        "span": {
+                         "quote": "the number 5 in place 144",
+                         "start": 144,
+                         "end": 169
+                        }
+                       },
+                       {
+                        "op": "ref",
+                        "id": "days_late"
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               }
+              ]
+             },
+             {
+              "op": "mul",
+              "xs": [
+               {
+                "op": "const",
+                "value": 0.5,
+                "span": {
+                 "quote": "the number 0.5 in place 282",
+                 "start": 282,
+                 "end": 309
+                }
+               },
+               {
+                "op": "ref",
+                "id": "mark_2"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "op": "const",
+            "value": 6,
+            "span": {
+             "quote": "the number 6 in place 339",
+             "start": 339,
+             "end": 364
+            }
+           }
+          ]
+         },
+         "else": {
+          "op": "add",
+          "xs": [
+           {
+            "op": "mul",
+            "xs": [
+             {
+              "op": "const",
+              "value": 0.5,
+              "span": {
+               "quote": "the number 0.5 in place 253",
+               "start": 253,
+               "end": 280
+              }
+             },
+             {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "unexcused"
+              },
+              "then": {
+               "op": "const",
+               "value": 0,
+               "span": {
+                "quote": "the number 0 in place 226",
+                "start": 226,
+                "end": 251
+               }
+              },
+              "else": {
+               "op": "if",
+               "when": {
+                "op": "is",
+                "field": "status",
+                "value": "excused"
+               },
+               "then": {
+                "op": "const",
+                "value": 60,
+                "span": {
+                 "quote": "the number 60 in place 198",
+                 "start": 198,
+                 "end": 224
+                }
+               },
+               "else": {
+                "op": "max",
+                "xs": [
+                 {
+                  "op": "const",
+                  "value": 0,
+                  "span": {
+                   "quote": "the number 0 in place 171",
+                   "start": 171,
+                   "end": 196
+                  }
+                 },
+                 {
+                  "op": "if",
+                  "when": {
+                   "op": "gt",
+                   "a": {
+                    "op": "ref",
+                    "id": "days_late"
+                   },
+                   "b": {
+                    "op": "const",
+                    "value": 3,
+                    "span": {
+                     "quote": "the number 3 in place 90",
+                     "start": 90,
+                     "end": 114
+                    }
+                   }
+                  },
+                  "then": {
+                   "op": "const",
+                   "value": 50,
+                   "span": {
+                    "quote": "the number 50 in place 116",
+                    "start": 116,
+                    "end": 142
+                   }
+                  },
+                  "else": {
+                   "op": "sub",
+                   "a": {
+                    "op": "ref",
+                    "id": "work_mark"
+                   },
+                   "b": {
+                    "op": "mul",
+                    "xs": [
+                     {
+                      "op": "const",
+                      "value": 5,
+                      "span": {
+                       "quote": "the number 5 in place 144",
+                       "start": 144,
+                       "end": 169
+                      }
+                     },
+                     {
+                      "op": "ref",
+                      "id": "days_late"
+                     }
+                    ]
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           },
+           {
+            "op": "mul",
+            "xs": [
+             {
+              "op": "const",
+              "value": 0.5,
+              "span": {
+               "quote": "the number 0.5 in place 282",
+               "start": 282,
+               "end": 309
+              }
+             },
+             {
+              "op": "ref",
+              "id": "mark_2"
+             }
+            ]
+           }
+          ]
+         }
+        },
+        "mode": "up",
+        "places": 0
+       },
+       "b": {
+        "op": "const",
+        "value": 60,
+        "span": {
+         "quote": "the number 60 in place 366",
+         "start": 366,
+         "end": 392
+        }
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "label": "Reading 2",
+      "because": [
+       {
+        "quote": "the words behind reading 2 r2",
+        "start": 422,
+        "end": 451
+       }
+      ],
+      "result": {
+       "op": "round",
+       "x": {
+        "op": "if",
+        "when": {
+         "op": "lt",
+         "a": {
+          "op": "add",
+          "xs": [
+           {
+            "op": "mul",
+            "xs": [
+             {
+              "op": "const",
+              "value": 0.5,
+              "span": {
+               "quote": "the number 0.5 in place 253",
+               "start": 253,
+               "end": 280
+              }
+             },
+             {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "unexcused"
+              },
+              "then": {
+               "op": "const",
+               "value": 0,
+               "span": {
+                "quote": "the number 0 in place 226",
+                "start": 226,
+                "end": 251
+               }
+              },
+              "else": {
+               "op": "if",
+               "when": {
+                "op": "is",
+                "field": "status",
+                "value": "excused"
+               },
+               "then": {
+                "op": "const",
+                "value": 70,
+                "span": {
+                 "quote": "the number 60 in place 198",
+                 "start": 198,
+                 "end": 224
+                }
+               },
+               "else": {
+                "op": "max",
+                "xs": [
+                 {
+                  "op": "const",
+                  "value": 0,
+                  "span": {
+                   "quote": "the number 0 in place 171",
+                   "start": 171,
+                   "end": 196
+                  }
+                 },
+                 {
+                  "op": "if",
+                  "when": {
+                   "op": "gt",
+                   "a": {
+                    "op": "ref",
+                    "id": "days_late"
+                   },
+                   "b": {
+                    "op": "const",
+                    "value": 3,
+                    "span": {
+                     "quote": "the number 3 in place 90",
+                     "start": 90,
+                     "end": 114
+                    }
+                   }
+                  },
+                  "then": {
+                   "op": "const",
+                   "value": 50,
+                   "span": {
+                    "quote": "the number 50 in place 116",
+                    "start": 116,
+                    "end": 142
+                   }
+                  },
+                  "else": {
+                   "op": "sub",
+                   "a": {
+                    "op": "ref",
+                    "id": "work_mark"
+                   },
+                   "b": {
+                    "op": "mul",
+                    "xs": [
+                     {
+                      "op": "const",
+                      "value": 5,
+                      "span": {
+                       "quote": "the number 5 in place 144",
+                       "start": 144,
+                       "end": 169
+                      }
+                     },
+                     {
+                      "op": "ref",
+                      "id": "days_late"
+                     }
+                    ]
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           },
+           {
+            "op": "mul",
+            "xs": [
+             {
+              "op": "const",
+              "value": 0.5,
+              "span": {
+               "quote": "the number 0.5 in place 282",
+               "start": 282,
+               "end": 309
+              }
+             },
+             {
+              "op": "ref",
+              "id": "mark_2"
+             }
+            ]
+           }
+          ]
+         },
+         "b": {
+          "op": "const",
+          "value": 50,
+          "span": {
+           "quote": "the number 50 in place 311",
+           "start": 311,
+           "end": 337
+          }
+         }
+        },
+        "then": {
+         "op": "add",
+         "xs": [
+          {
+           "op": "add",
+           "xs": [
+            {
+             "op": "mul",
+             "xs": [
+              {
+               "op": "const",
+               "value": 0.5,
+               "span": {
+                "quote": "the number 0.5 in place 253",
+                "start": 253,
+                "end": 280
+               }
+              },
+              {
+               "op": "if",
+               "when": {
+                "op": "is",
+                "field": "status",
+                "value": "unexcused"
+               },
+               "then": {
+                "op": "const",
+                "value": 0,
+                "span": {
+                 "quote": "the number 0 in place 226",
+                 "start": 226,
+                 "end": 251
+                }
+               },
+               "else": {
+                "op": "if",
+                "when": {
+                 "op": "is",
+                 "field": "status",
+                 "value": "excused"
+                },
+                "then": {
+                 "op": "const",
+                 "value": 70,
+                 "span": {
+                  "quote": "the number 60 in place 198",
+                  "start": 198,
+                  "end": 224
+                 }
+                },
+                "else": {
+                 "op": "max",
+                 "xs": [
+                  {
+                   "op": "const",
+                   "value": 0,
+                   "span": {
+                    "quote": "the number 0 in place 171",
+                    "start": 171,
+                    "end": 196
+                   }
+                  },
+                  {
+                   "op": "if",
+                   "when": {
+                    "op": "gt",
+                    "a": {
+                     "op": "ref",
+                     "id": "days_late"
+                    },
+                    "b": {
+                     "op": "const",
+                     "value": 3,
+                     "span": {
+                      "quote": "the number 3 in place 90",
+                      "start": 90,
+                      "end": 114
+                     }
+                    }
+                   },
+                   "then": {
+                    "op": "const",
+                    "value": 50,
+                    "span": {
+                     "quote": "the number 50 in place 116",
+                     "start": 116,
+                     "end": 142
+                    }
+                   },
+                   "else": {
+                    "op": "sub",
+                    "a": {
+                     "op": "ref",
+                     "id": "work_mark"
+                    },
+                    "b": {
+                     "op": "mul",
+                     "xs": [
+                      {
+                       "op": "const",
+                       "value": 5,
+                       "span": {
+                        "quote": "the number 5 in place 144",
+                        "start": 144,
+                        "end": 169
+                       }
+                      },
+                      {
+                       "op": "ref",
+                       "id": "days_late"
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              }
+             ]
+            },
+            {
+             "op": "mul",
+             "xs": [
+              {
+               "op": "const",
+               "value": 0.5,
+               "span": {
+                "quote": "the number 0.5 in place 282",
+                "start": 282,
+                "end": 309
+               }
+              },
+              {
+               "op": "ref",
+               "id": "mark_2"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "op": "const",
+           "value": 6,
+           "span": {
+            "quote": "the number 6 in place 339",
+            "start": 339,
+            "end": 364
+           }
+          }
+         ]
+        },
+        "else": {
+         "op": "add",
+         "xs": [
+          {
+           "op": "mul",
+           "xs": [
+            {
+             "op": "const",
+             "value": 0.5,
+             "span": {
+              "quote": "the number 0.5 in place 253",
+              "start": 253,
+              "end": 280
+             }
+            },
+            {
+             "op": "if",
+             "when": {
+              "op": "is",
+              "field": "status",
+              "value": "unexcused"
+             },
+             "then": {
+              "op": "const",
+              "value": 0,
+              "span": {
+               "quote": "the number 0 in place 226",
+               "start": 226,
+               "end": 251
+              }
+             },
+             "else": {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "excused"
+              },
+              "then": {
+               "op": "const",
+               "value": 70,
+               "span": {
+                "quote": "the number 60 in place 198",
+                "start": 198,
+                "end": 224
+               }
+              },
+              "else": {
+               "op": "max",
+               "xs": [
+                {
+                 "op": "const",
+                 "value": 0,
+                 "span": {
+                  "quote": "the number 0 in place 171",
+                  "start": 171,
+                  "end": 196
+                 }
+                },
+                {
+                 "op": "if",
+                 "when": {
+                  "op": "gt",
+                  "a": {
+                   "op": "ref",
+                   "id": "days_late"
+                  },
+                  "b": {
+                   "op": "const",
+                   "value": 3,
+                   "span": {
+                    "quote": "the number 3 in place 90",
+                    "start": 90,
+                    "end": 114
+                   }
+                  }
+                 },
+                 "then": {
+                  "op": "const",
+                  "value": 50,
+                  "span": {
+                   "quote": "the number 50 in place 116",
+                   "start": 116,
+                   "end": 142
+                  }
+                 },
+                 "else": {
+                  "op": "sub",
+                  "a": {
+                   "op": "ref",
+                   "id": "work_mark"
+                  },
+                  "b": {
+                   "op": "mul",
+                   "xs": [
+                    {
+                     "op": "const",
+                     "value": 5,
+                     "span": {
+                      "quote": "the number 5 in place 144",
+                      "start": 144,
+                      "end": 169
+                     }
+                    },
+                    {
+                     "op": "ref",
+                     "id": "days_late"
+                    }
+                   ]
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ]
+          },
+          {
+           "op": "mul",
+           "xs": [
+            {
+             "op": "const",
+             "value": 0.5,
+             "span": {
+              "quote": "the number 0.5 in place 282",
+              "start": 282,
+              "end": 309
+             }
+            },
+            {
+             "op": "ref",
+             "id": "mark_2"
+            }
+           ]
+          }
+         ]
+        }
+       },
+       "mode": "up",
+       "places": 0
+      },
+      "passed": {
+       "op": "gte",
+       "a": {
+        "op": "round",
+        "x": {
+         "op": "if",
+         "when": {
+          "op": "lt",
+          "a": {
+           "op": "add",
+           "xs": [
+            {
+             "op": "mul",
+             "xs": [
+              {
+               "op": "const",
+               "value": 0.5,
+               "span": {
+                "quote": "the number 0.5 in place 253",
+                "start": 253,
+                "end": 280
+               }
+              },
+              {
+               "op": "if",
+               "when": {
+                "op": "is",
+                "field": "status",
+                "value": "unexcused"
+               },
+               "then": {
+                "op": "const",
+                "value": 0,
+                "span": {
+                 "quote": "the number 0 in place 226",
+                 "start": 226,
+                 "end": 251
+                }
+               },
+               "else": {
+                "op": "if",
+                "when": {
+                 "op": "is",
+                 "field": "status",
+                 "value": "excused"
+                },
+                "then": {
+                 "op": "const",
+                 "value": 70,
+                 "span": {
+                  "quote": "the number 60 in place 198",
+                  "start": 198,
+                  "end": 224
+                 }
+                },
+                "else": {
+                 "op": "max",
+                 "xs": [
+                  {
+                   "op": "const",
+                   "value": 0,
+                   "span": {
+                    "quote": "the number 0 in place 171",
+                    "start": 171,
+                    "end": 196
+                   }
+                  },
+                  {
+                   "op": "if",
+                   "when": {
+                    "op": "gt",
+                    "a": {
+                     "op": "ref",
+                     "id": "days_late"
+                    },
+                    "b": {
+                     "op": "const",
+                     "value": 3,
+                     "span": {
+                      "quote": "the number 3 in place 90",
+                      "start": 90,
+                      "end": 114
+                     }
+                    }
+                   },
+                   "then": {
+                    "op": "const",
+                    "value": 50,
+                    "span": {
+                     "quote": "the number 50 in place 116",
+                     "start": 116,
+                     "end": 142
+                    }
+                   },
+                   "else": {
+                    "op": "sub",
+                    "a": {
+                     "op": "ref",
+                     "id": "work_mark"
+                    },
+                    "b": {
+                     "op": "mul",
+                     "xs": [
+                      {
+                       "op": "const",
+                       "value": 5,
+                       "span": {
+                        "quote": "the number 5 in place 144",
+                        "start": 144,
+                        "end": 169
+                       }
+                      },
+                      {
+                       "op": "ref",
+                       "id": "days_late"
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              }
+             ]
+            },
+            {
+             "op": "mul",
+             "xs": [
+              {
+               "op": "const",
+               "value": 0.5,
+               "span": {
+                "quote": "the number 0.5 in place 282",
+                "start": 282,
+                "end": 309
+               }
+              },
+              {
+               "op": "ref",
+               "id": "mark_2"
+              }
+             ]
+            }
+           ]
+          },
+          "b": {
+           "op": "const",
+           "value": 50,
+           "span": {
+            "quote": "the number 50 in place 311",
+            "start": 311,
+            "end": 337
+           }
+          }
+         },
+         "then": {
+          "op": "add",
+          "xs": [
+           {
+            "op": "add",
+            "xs": [
+             {
+              "op": "mul",
+              "xs": [
+               {
+                "op": "const",
+                "value": 0.5,
+                "span": {
+                 "quote": "the number 0.5 in place 253",
+                 "start": 253,
+                 "end": 280
+                }
+               },
+               {
+                "op": "if",
+                "when": {
+                 "op": "is",
+                 "field": "status",
+                 "value": "unexcused"
+                },
+                "then": {
+                 "op": "const",
+                 "value": 0,
+                 "span": {
+                  "quote": "the number 0 in place 226",
+                  "start": 226,
+                  "end": 251
+                 }
+                },
+                "else": {
+                 "op": "if",
+                 "when": {
+                  "op": "is",
+                  "field": "status",
+                  "value": "excused"
+                 },
+                 "then": {
+                  "op": "const",
+                  "value": 70,
+                  "span": {
+                   "quote": "the number 60 in place 198",
+                   "start": 198,
+                   "end": 224
+                  }
+                 },
+                 "else": {
+                  "op": "max",
+                  "xs": [
+                   {
+                    "op": "const",
+                    "value": 0,
+                    "span": {
+                     "quote": "the number 0 in place 171",
+                     "start": 171,
+                     "end": 196
+                    }
+                   },
+                   {
+                    "op": "if",
+                    "when": {
+                     "op": "gt",
+                     "a": {
+                      "op": "ref",
+                      "id": "days_late"
+                     },
+                     "b": {
+                      "op": "const",
+                      "value": 3,
+                      "span": {
+                       "quote": "the number 3 in place 90",
+                       "start": 90,
+                       "end": 114
+                      }
+                     }
+                    },
+                    "then": {
+                     "op": "const",
+                     "value": 50,
+                     "span": {
+                      "quote": "the number 50 in place 116",
+                      "start": 116,
+                      "end": 142
+                     }
+                    },
+                    "else": {
+                     "op": "sub",
+                     "a": {
+                      "op": "ref",
+                      "id": "work_mark"
+                     },
+                     "b": {
+                      "op": "mul",
+                      "xs": [
+                       {
+                        "op": "const",
+                        "value": 5,
+                        "span": {
+                         "quote": "the number 5 in place 144",
+                         "start": 144,
+                         "end": 169
+                        }
+                       },
+                       {
+                        "op": "ref",
+                        "id": "days_late"
+                       }
+                      ]
+                     }
+                    }
+                   }
+                  ]
+                 }
+                }
+               }
+              ]
+             },
+             {
+              "op": "mul",
+              "xs": [
+               {
+                "op": "const",
+                "value": 0.5,
+                "span": {
+                 "quote": "the number 0.5 in place 282",
+                 "start": 282,
+                 "end": 309
+                }
+               },
+               {
+                "op": "ref",
+                "id": "mark_2"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "op": "const",
+            "value": 6,
+            "span": {
+             "quote": "the number 6 in place 339",
+             "start": 339,
+             "end": 364
+            }
+           }
+          ]
+         },
+         "else": {
+          "op": "add",
+          "xs": [
+           {
+            "op": "mul",
+            "xs": [
+             {
+              "op": "const",
+              "value": 0.5,
+              "span": {
+               "quote": "the number 0.5 in place 253",
+               "start": 253,
+               "end": 280
+              }
+             },
+             {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "unexcused"
+              },
+              "then": {
+               "op": "const",
+               "value": 0,
+               "span": {
+                "quote": "the number 0 in place 226",
+                "start": 226,
+                "end": 251
+               }
+              },
+              "else": {
+               "op": "if",
+               "when": {
+                "op": "is",
+                "field": "status",
+                "value": "excused"
+               },
+               "then": {
+                "op": "const",
+                "value": 70,
+                "span": {
+                 "quote": "the number 60 in place 198",
+                 "start": 198,
+                 "end": 224
+                }
+               },
+               "else": {
+                "op": "max",
+                "xs": [
+                 {
+                  "op": "const",
+                  "value": 0,
+                  "span": {
+                   "quote": "the number 0 in place 171",
+                   "start": 171,
+                   "end": 196
+                  }
+                 },
+                 {
+                  "op": "if",
+                  "when": {
+                   "op": "gt",
+                   "a": {
+                    "op": "ref",
+                    "id": "days_late"
+                   },
+                   "b": {
+                    "op": "const",
+                    "value": 3,
+                    "span": {
+                     "quote": "the number 3 in place 90",
+                     "start": 90,
+                     "end": 114
+                    }
+                   }
+                  },
+                  "then": {
+                   "op": "const",
+                   "value": 50,
+                   "span": {
+                    "quote": "the number 50 in place 116",
+                    "start": 116,
+                    "end": 142
+                   }
+                  },
+                  "else": {
+                   "op": "sub",
+                   "a": {
+                    "op": "ref",
+                    "id": "work_mark"
+                   },
+                   "b": {
+                    "op": "mul",
+                    "xs": [
+                     {
+                      "op": "const",
+                      "value": 5,
+                      "span": {
+                       "quote": "the number 5 in place 144",
+                       "start": 144,
+                       "end": 169
+                      }
+                     },
+                     {
+                      "op": "ref",
+                      "id": "days_late"
+                     }
+                    ]
+                   }
+                  }
+                 }
+                ]
+               }
+              }
+             }
+            ]
+           },
+           {
+            "op": "mul",
+            "xs": [
+             {
+              "op": "const",
+              "value": 0.5,
+              "span": {
+               "quote": "the number 0.5 in place 282",
+               "start": 282,
+               "end": 309
+              }
+             },
+             {
+              "op": "ref",
+              "id": "mark_2"
+             }
+            ]
+           }
+          ]
+         }
+        },
+        "mode": "up",
+        "places": 0
+       },
+       "b": {
+        "op": "const",
+        "value": 55,
+        "span": {
+         "quote": "the number 55 in place 394",
+         "start": 394,
+         "end": 420
+        }
+       }
+      }
+     }
+    ],
+    "examples": [],
+    "notModelled": []
+   },
+   "130": {
+    "fields": [
+     {
+      "id": "work_mark",
+      "kind": "number",
+      "label": "Mark for the work",
+      "unit": "points",
+      "min": 0,
+      "max": 100,
+      "step": 20,
+      "better": "up"
+     },
+     {
+      "id": "days_late",
+      "kind": "number",
+      "label": "Days late",
+      "unit": "days",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "better": "down"
+     },
+     {
+      "id": "status",
+      "kind": "status",
+      "label": "What happened",
+      "span": {
+       "quote": "what the student did",
+       "start": 0,
+       "end": 20
+      },
+      "values": [
+       {
+        "id": "present",
+        "label": "Attended",
+        "conduct": 1,
+        "span": {
+         "quote": "attended",
+         "start": 22,
+         "end": 30
+        }
+       },
+       {
+        "id": "excused",
+        "label": "Absent, told the teacher",
+        "conduct": 1,
+        "span": {
+         "quote": "absent, told the teacher",
+         "start": 32,
+         "end": 56
+        }
+       },
+       {
+        "id": "unexcused",
+        "label": "Absent, no word",
+        "conduct": 2,
+        "span": {
+         "quote": "absent, no word",
+         "start": 58,
+         "end": 73
+        }
+       }
+      ]
+     }
+    ],
+    "readings": [
+     {
+      "id": "r1",
+      "label": "Reading 1",
+      "because": [],
+      "result": {
+       "op": "max",
+       "xs": [
+        {
+         "op": "const",
+         "value": 0,
+         "span": {
+          "quote": "the number 0 in place 265",
+          "start": 265,
+          "end": 290
+         }
+        },
+        {
+         "op": "min",
+         "xs": [
+          {
+           "op": "const",
+           "value": 100,
+           "span": {
+            "quote": "the number 100 in place 292",
+            "start": 292,
+            "end": 319
+           }
+          },
+          {
+           "op": "if",
+           "when": {
+            "op": "lt",
+            "a": {
+             "op": "if",
+             "when": {
+              "op": "is",
+              "field": "status",
+              "value": "unexcused"
+             },
+             "then": {
+              "op": "const",
+              "value": 50,
+              "span": {
+               "quote": "the number 50 in place 182",
+               "start": 182,
+               "end": 208
+              }
+             },
+             "else": {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "excused"
+              },
+              "then": {
+               "op": "const",
+               "value": 0,
+               "span": {
+                "quote": "the number 0 in place 155",
+                "start": 155,
+                "end": 180
+               }
+              },
+              "else": {
+               "op": "max",
+               "xs": [
+                {
+                 "op": "const",
+                 "value": 0,
+                 "span": {
+                  "quote": "the number 0 in place 128",
+                  "start": 128,
+                  "end": 153
+                 }
+                },
+                {
+                 "op": "mul",
+                 "xs": [
+                  {
+                   "op": "ref",
+                   "id": "work_mark"
+                  },
+                  {
+                   "op": "sub",
+                   "a": {
+                    "op": "const",
+                    "value": 1,
+                    "span": {
+                     "quote": "the number 1 in place 75",
+                     "start": 75,
+                     "end": 99
+                    }
+                   },
+                   "b": {
+                    "op": "div",
+                    "a": {
+                     "op": "mul",
+                     "xs": [
+                      {
+                       "op": "const",
+                       "value": 2,
+                       "span": {
+                        "quote": "the number 2 in place 101",
+                        "start": 101,
+                        "end": 126
+                       }
+                      },
+                      {
+                       "op": "ref",
+                       "id": "days_late"
+                      }
+                     ]
+                    },
+                    "by": 100
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             }
+            },
+            "b": {
+             "op": "const",
+             "value": 60,
+             "span": {
+              "quote": "the number 60 in place 210",
+              "start": 210,
+              "end": 236
+             }
+            }
+           },
+           "then": {
+            "op": "add",
+            "xs": [
+             {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "unexcused"
+              },
+              "then": {
+               "op": "const",
+               "value": 50,
+               "span": {
+                "quote": "the number 50 in place 182",
+                "start": 182,
+                "end": 208
+               }
+              },
+              "else": {
+               "op": "if",
+               "when": {
+                "op": "is",
+                "field": "status",
+                "value": "excused"
+               },
+               "then": {
+                "op": "const",
+                "value": 0,
+                "span": {
+                 "quote": "the number 0 in place 155",
+                 "start": 155,
+                 "end": 180
+                }
+               },
+               "else": {
+                "op": "max",
+                "xs": [
+                 {
+                  "op": "const",
+                  "value": 0,
+                  "span": {
+                   "quote": "the number 0 in place 128",
+                   "start": 128,
+                   "end": 153
+                  }
+                 },
+                 {
+                  "op": "mul",
+                  "xs": [
+                   {
+                    "op": "ref",
+                    "id": "work_mark"
+                   },
+                   {
+                    "op": "sub",
+                    "a": {
+                     "op": "const",
+                     "value": 1,
+                     "span": {
+                      "quote": "the number 1 in place 75",
+                      "start": 75,
+                      "end": 99
+                     }
+                    },
+                    "b": {
+                     "op": "div",
+                     "a": {
+                      "op": "mul",
+                      "xs": [
+                       {
+                        "op": "const",
+                        "value": 2,
+                        "span": {
+                         "quote": "the number 2 in place 101",
+                         "start": 101,
+                         "end": 126
+                        }
+                       },
+                       {
+                        "op": "ref",
+                        "id": "days_late"
+                       }
+                      ]
+                     },
+                     "by": 100
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "op": "const",
+              "value": 3,
+              "span": {
+               "quote": "the number 3 in place 238",
+               "start": 238,
+               "end": 263
+              }
+             }
+            ]
+           },
+           "else": {
+            "op": "if",
+            "when": {
+             "op": "is",
+             "field": "status",
+             "value": "unexcused"
+            },
+            "then": {
+             "op": "const",
+             "value": 50,
+             "span": {
+              "quote": "the number 50 in place 182",
+              "start": 182,
+              "end": 208
+             }
+            },
+            "else": {
+             "op": "if",
+             "when": {
+              "op": "is",
+              "field": "status",
+              "value": "excused"
+             },
+             "then": {
+              "op": "const",
+              "value": 0,
+              "span": {
+               "quote": "the number 0 in place 155",
+               "start": 155,
+               "end": 180
+              }
+             },
+             "else": {
+              "op": "max",
+              "xs": [
+               {
+                "op": "const",
+                "value": 0,
+                "span": {
+                 "quote": "the number 0 in place 128",
+                 "start": 128,
+                 "end": 153
+                }
+               },
+               {
+                "op": "mul",
+                "xs": [
+                 {
+                  "op": "ref",
+                  "id": "work_mark"
+                 },
+                 {
+                  "op": "sub",
+                  "a": {
+                   "op": "const",
+                   "value": 1,
+                   "span": {
+                    "quote": "the number 1 in place 75",
+                    "start": 75,
+                    "end": 99
+                   }
+                  },
+                  "b": {
+                   "op": "div",
+                   "a": {
+                    "op": "mul",
+                    "xs": [
+                     {
+                      "op": "const",
+                      "value": 2,
+                      "span": {
+                       "quote": "the number 2 in place 101",
+                       "start": 101,
+                       "end": 126
+                      }
+                     },
+                     {
+                      "op": "ref",
+                      "id": "days_late"
+                     }
+                    ]
+                   },
+                   "by": 100
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "r2",
+      "label": "Reading 2",
+      "because": [],
+      "result": {
+       "op": "max",
+       "xs": [
+        {
+         "op": "const",
+         "value": 0,
+         "span": {
+          "quote": "the number 0 in place 265",
+          "start": 265,
+          "end": 290
+         }
+        },
+        {
+         "op": "min",
+         "xs": [
+          {
+           "op": "const",
+           "value": 100,
+           "span": {
+            "quote": "the number 100 in place 292",
+            "start": 292,
+            "end": 319
+           }
+          },
+          {
+           "op": "if",
+           "when": {
+            "op": "lt",
+            "a": {
+             "op": "if",
+             "when": {
+              "op": "is",
+              "field": "status",
+              "value": "unexcused"
+             },
+             "then": {
+              "op": "const",
+              "value": 50,
+              "span": {
+               "quote": "the number 50 in place 182",
+               "start": 182,
+               "end": 208
+              }
+             },
+             "else": {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "excused"
+              },
+              "then": {
+               "op": "const",
+               "value": 0,
+               "span": {
+                "quote": "the number 0 in place 155",
+                "start": 155,
+                "end": 180
+               }
+              },
+              "else": {
+               "op": "max",
+               "xs": [
+                {
+                 "op": "const",
+                 "value": 5,
+                 "span": {
+                  "quote": "the number 0 in place 128",
+                  "start": 128,
+                  "end": 153
+                 }
+                },
+                {
+                 "op": "mul",
+                 "xs": [
+                  {
+                   "op": "ref",
+                   "id": "work_mark"
+                  },
+                  {
+                   "op": "sub",
+                   "a": {
+                    "op": "const",
+                    "value": 1,
+                    "span": {
+                     "quote": "the number 1 in place 75",
+                     "start": 75,
+                     "end": 99
+                    }
+                   },
+                   "b": {
+                    "op": "div",
+                    "a": {
+                     "op": "mul",
+                     "xs": [
+                      {
+                       "op": "const",
+                       "value": 2,
+                       "span": {
+                        "quote": "the number 2 in place 101",
+                        "start": 101,
+                        "end": 126
+                       }
+                      },
+                      {
+                       "op": "ref",
+                       "id": "days_late"
+                      }
+                     ]
+                    },
+                    "by": 100
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             }
+            },
+            "b": {
+             "op": "const",
+             "value": 60,
+             "span": {
+              "quote": "the number 60 in place 210",
+              "start": 210,
+              "end": 236
+             }
+            }
+           },
+           "then": {
+            "op": "add",
+            "xs": [
+             {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "unexcused"
+              },
+              "then": {
+               "op": "const",
+               "value": 50,
+               "span": {
+                "quote": "the number 50 in place 182",
+                "start": 182,
+                "end": 208
+               }
+              },
+              "else": {
+               "op": "if",
+               "when": {
+                "op": "is",
+                "field": "status",
+                "value": "excused"
+               },
+               "then": {
+                "op": "const",
+                "value": 0,
+                "span": {
+                 "quote": "the number 0 in place 155",
+                 "start": 155,
+                 "end": 180
+                }
+               },
+               "else": {
+                "op": "max",
+                "xs": [
+                 {
+                  "op": "const",
+                  "value": 5,
+                  "span": {
+                   "quote": "the number 0 in place 128",
+                   "start": 128,
+                   "end": 153
+                  }
+                 },
+                 {
+                  "op": "mul",
+                  "xs": [
+                   {
+                    "op": "ref",
+                    "id": "work_mark"
+                   },
+                   {
+                    "op": "sub",
+                    "a": {
+                     "op": "const",
+                     "value": 1,
+                     "span": {
+                      "quote": "the number 1 in place 75",
+                      "start": 75,
+                      "end": 99
+                     }
+                    },
+                    "b": {
+                     "op": "div",
+                     "a": {
+                      "op": "mul",
+                      "xs": [
+                       {
+                        "op": "const",
+                        "value": 2,
+                        "span": {
+                         "quote": "the number 2 in place 101",
+                         "start": 101,
+                         "end": 126
+                        }
+                       },
+                       {
+                        "op": "ref",
+                        "id": "days_late"
+                       }
+                      ]
+                     },
+                     "by": 100
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "op": "const",
+              "value": 3,
+              "span": {
+               "quote": "the number 3 in place 238",
+               "start": 238,
+               "end": 263
+              }
+             }
+            ]
+           },
+           "else": {
+            "op": "if",
+            "when": {
+             "op": "is",
+             "field": "status",
+             "value": "unexcused"
+            },
+            "then": {
+             "op": "const",
+             "value": 50,
+             "span": {
+              "quote": "the number 50 in place 182",
+              "start": 182,
+              "end": 208
+             }
+            },
+            "else": {
+             "op": "if",
+             "when": {
+              "op": "is",
+              "field": "status",
+              "value": "excused"
+             },
+             "then": {
+              "op": "const",
+              "value": 0,
+              "span": {
+               "quote": "the number 0 in place 155",
+               "start": 155,
+               "end": 180
+              }
+             },
+             "else": {
+              "op": "max",
+              "xs": [
+               {
+                "op": "const",
+                "value": 5,
+                "span": {
+                 "quote": "the number 0 in place 128",
+                 "start": 128,
+                 "end": 153
+                }
+               },
+               {
+                "op": "mul",
+                "xs": [
+                 {
+                  "op": "ref",
+                  "id": "work_mark"
+                 },
+                 {
+                  "op": "sub",
+                  "a": {
+                   "op": "const",
+                   "value": 1,
+                   "span": {
+                    "quote": "the number 1 in place 75",
+                    "start": 75,
+                    "end": 99
+                   }
+                  },
+                  "b": {
+                   "op": "div",
+                   "a": {
+                    "op": "mul",
+                    "xs": [
+                     {
+                      "op": "const",
+                      "value": 2,
+                      "span": {
+                       "quote": "the number 2 in place 101",
+                       "start": 101,
+                       "end": 126
+                      }
+                     },
+                     {
+                      "op": "ref",
+                      "id": "days_late"
+                     }
+                    ]
+                   },
+                   "by": 100
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "examples": [],
+    "notModelled": []
+   },
+   "1236": {
+    "fields": [
+     {
+      "id": "work_mark",
+      "kind": "number",
+      "label": "Mark for the work",
+      "unit": "percent",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "better": "up"
+     },
+     {
+      "id": "status",
+      "kind": "status",
+      "label": "What happened",
+      "span": {
+       "quote": "what the student did",
+       "start": 0,
+       "end": 20
+      },
+      "values": [
+       {
+        "id": "present",
+        "label": "Attended",
+        "conduct": 1,
+        "span": {
+         "quote": "attended",
+         "start": 22,
+         "end": 30
+        }
+       },
+       {
+        "id": "excused",
+        "label": "Absent, told the teacher",
+        "conduct": 1,
+        "span": {
+         "quote": "absent, told the teacher",
+         "start": 32,
+         "end": 56
+        }
+       },
+       {
+        "id": "unexcused",
+        "label": "Absent, no word",
+        "conduct": 2,
+        "span": {
+         "quote": "absent, no word",
+         "start": 58,
+         "end": 73
+        }
+       }
+      ]
+     }
+    ],
+    "readings": [
+     {
+      "id": "r1",
+      "label": "Reading 1",
+      "because": [],
+      "result": {
+       "op": "if",
+       "when": {
+        "op": "lt",
+        "a": {
+         "op": "if",
+         "when": {
+          "op": "is",
+          "field": "status",
+          "value": "unexcused"
+         },
+         "then": {
+          "op": "const",
+          "value": 40,
+          "span": {
+           "quote": "the number 40 in place 102",
+           "start": 102,
+           "end": 128
+          }
+         },
+         "else": {
+          "op": "if",
+          "when": {
+           "op": "is",
+           "field": "status",
+           "value": "excused"
+          },
+          "then": {
+           "op": "sub",
+           "a": {
+            "op": "ref",
+            "id": "work_mark"
+           },
+           "b": {
+            "op": "const",
+            "value": 24,
+            "span": {
+             "quote": "the number 24 in place 75",
+             "start": 75,
+             "end": 100
+            }
+           }
+          },
+          "else": {
+           "op": "ref",
+           "id": "work_mark"
+          }
+         }
+        },
+        "b": {
+         "op": "const",
+         "value": 70,
+         "span": {
+          "quote": "the number 70 in place 130",
+          "start": 130,
+          "end": 156
+         }
+        }
+       },
+       "then": {
+        "op": "add",
+        "xs": [
+         {
+          "op": "if",
+          "when": {
+           "op": "is",
+           "field": "status",
+           "value": "unexcused"
+          },
+          "then": {
+           "op": "const",
+           "value": 40,
+           "span": {
+            "quote": "the number 40 in place 102",
+            "start": 102,
+            "end": 128
+           }
+          },
+          "else": {
+           "op": "if",
+           "when": {
+            "op": "is",
+            "field": "status",
+            "value": "excused"
+           },
+           "then": {
+            "op": "sub",
+            "a": {
+             "op": "ref",
+             "id": "work_mark"
+            },
+            "b": {
+             "op": "const",
+             "value": 24,
+             "span": {
+              "quote": "the number 24 in place 75",
+              "start": 75,
+              "end": 100
+             }
+            }
+           },
+           "else": {
+            "op": "ref",
+            "id": "work_mark"
+           }
+          }
+         },
+         {
+          "op": "const",
+          "value": 9,
+          "span": {
+           "quote": "the number 9 in place 158",
+           "start": 158,
+           "end": 183
+          }
+         }
+        ]
+       },
+       "else": {
+        "op": "if",
+        "when": {
+         "op": "is",
+         "field": "status",
+         "value": "unexcused"
+        },
+        "then": {
+         "op": "const",
+         "value": 40,
+         "span": {
+          "quote": "the number 40 in place 102",
+          "start": 102,
+          "end": 128
+         }
+        },
+        "else": {
+         "op": "if",
+         "when": {
+          "op": "is",
+          "field": "status",
+          "value": "excused"
+         },
+         "then": {
+          "op": "sub",
+          "a": {
+           "op": "ref",
+           "id": "work_mark"
+          },
+          "b": {
+           "op": "const",
+           "value": 24,
+           "span": {
+            "quote": "the number 24 in place 75",
+            "start": 75,
+            "end": 100
+           }
+          }
+         },
+         "else": {
+          "op": "ref",
+          "id": "work_mark"
+         }
+        }
+       }
+      },
+      "passed": {
+       "op": "and",
+       "xs": [
+        {
+         "op": "gte",
+         "a": {
+          "op": "ref",
+          "id": "work_mark"
+         },
+         "b": {
+          "op": "const",
+          "value": 40,
+          "span": {
+           "quote": "the number 40 in place 213",
+           "start": 213,
+           "end": 239
+          }
+         }
+        },
+        {
+         "op": "gte",
+         "a": {
+          "op": "if",
+          "when": {
+           "op": "lt",
+           "a": {
+            "op": "if",
+            "when": {
+             "op": "is",
+             "field": "status",
+             "value": "unexcused"
+            },
+            "then": {
+             "op": "const",
+             "value": 40,
+             "span": {
+              "quote": "the number 40 in place 102",
+              "start": 102,
+              "end": 128
+             }
+            },
+            "else": {
+             "op": "if",
+             "when": {
+              "op": "is",
+              "field": "status",
+              "value": "excused"
+             },
+             "then": {
+              "op": "sub",
+              "a": {
+               "op": "ref",
+               "id": "work_mark"
+              },
+              "b": {
+               "op": "const",
+               "value": 24,
+               "span": {
+                "quote": "the number 24 in place 75",
+                "start": 75,
+                "end": 100
+               }
+              }
+             },
+             "else": {
+              "op": "ref",
+              "id": "work_mark"
+             }
+            }
+           },
+           "b": {
+            "op": "const",
+            "value": 70,
+            "span": {
+             "quote": "the number 70 in place 130",
+             "start": 130,
+             "end": 156
+            }
+           }
+          },
+          "then": {
+           "op": "add",
+           "xs": [
+            {
+             "op": "if",
+             "when": {
+              "op": "is",
+              "field": "status",
+              "value": "unexcused"
+             },
+             "then": {
+              "op": "const",
+              "value": 40,
+              "span": {
+               "quote": "the number 40 in place 102",
+               "start": 102,
+               "end": 128
+              }
+             },
+             "else": {
+              "op": "if",
+              "when": {
+               "op": "is",
+               "field": "status",
+               "value": "excused"
+              },
+              "then": {
+               "op": "sub",
+               "a": {
+                "op": "ref",
+                "id": "work_mark"
+               },
+               "b": {
+                "op": "const",
+                "value": 24,
+                "span": {
+                 "quote": "the number 24 in place 75",
+                 "start": 75,
+                 "end": 100
+                }
+               }
+              },
+              "else": {
+               "op": "ref",
+               "id": "work_mark"
+              }
+             }
+            },
+            {
+             "op": "const",
+             "value": 9,
+             "span": {
+              "quote": "the number 9 in place 158",
+              "start": 158,
+              "end": 183
+             }
+            }
+           ]
+          },
+          "else": {
+           "op": "if",
+           "when": {
+            "op": "is",
+            "field": "status",
+            "value": "unexcused"
+           },
+           "then": {
+            "op": "const",
+            "value": 40,
+            "span": {
+             "quote": "the number 40 in place 102",
+             "start": 102,
+             "end": 128
+            }
+           },
+           "else": {
+            "op": "if",
+            "when": {
+             "op": "is",
+             "field": "status",
+             "value": "excused"
+            },
+            "then": {
+             "op": "sub",
+             "a": {
+              "op": "ref",
+              "id": "work_mark"
+             },
+             "b": {
+              "op": "const",
+              "value": 24,
+              "span": {
+               "quote": "the number 24 in place 75",
+               "start": 75,
+               "end": 100
+              }
+             }
+            },
+            "else": {
+             "op": "ref",
+             "id": "work_mark"
+            }
+           }
+          }
+         },
+         "b": {
+          "op": "const",
+          "value": 55,
+          "span": {
+           "quote": "the number 55 in place 185",
+           "start": 185,
+           "end": 211
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "r2",
+      "label": "Reading 2",
+      "because": [],
+      "result": {
+       "op": "if",
+       "when": {
+        "op": "lt",
+        "a": {
+         "op": "if",
+         "when": {
+          "op": "is",
+          "field": "status",
+          "value": "unexcused"
+         },
+         "then": {
+          "op": "const",
+          "value": 40,
+          "span": {
+           "quote": "the number 40 in place 102",
+           "start": 102,
+           "end": 128
+          }
+         },
+         "else": {
+          "op": "if",
+          "when": {
+           "op": "is",
+           "field": "status",
+           "value": "excused"
+          },
+          "then": {
+           "op": "sub",
+           "a": {
+            "op": "ref",
+            "id": "work_mark"
+           },
+           "b": {
+            "op": "const",
+            "value": 25,
+            "span": {
+             "quote": "the number 24 in place 75",
+             "start": 75,
+             "end": 100
+            }
+           }
+          },
+          "else": {
+           "op": "ref",
+           "id": "work_mark"
+          }
+         }
+        },
+        "b": {
+         "op": "const",
+         "value": 70,
+         "span": {
+          "quote": "the number 70 in place 130",
+          "start": 130,
+          "end": 156
+         }
+        }
+       },
+       "then": {
+        "op": "add",
+        "xs": [
+         {
+          "op": "if",
+          "when": {
+           "op": "is",
+           "field": "status",
+           "value": "unexcused"
+          },
+          "then": {
+           "op": "const",
+           "value": 40,
+           "span": {
+            "quote": "the number 40 in place 102",
+            "start": 102,
+            "end": 128
+           }
+          },
+          "else": {
+           "op": "if",
+           "when": {
+            "op": "is",
+            "field": "status",
+            "value": "excused"
+           },
+           "then": {
+            "op": "sub",
+            "a": {
+             "op": "ref",
+             "id": "work_mark"
+            },
+            "b": {
+             "op": "const",
+             "value": 25,
+             "span": {
+              "quote": "the number 24 in place 75",
+              "start": 75,
+              "end": 100
+             }
+            }
+           },
+           "else": {
+            "op": "ref",
+            "id": "work_mark"
+           }
+          }
+         },
+         {
+          "op": "const",
+          "value": 9,
+          "span": {
+           "quote": "the number 9 in place 158",
+           "start": 158,
+           "end": 183
+          }
+         }
+        ]
+       },
+       "else": {
+        "op": "if",
+        "when": {
+         "op": "is",
+         "field": "status",
+         "value": "unexcused"
+        },
+        "then": {
+         "op": "const",
+         "value": 40,
+         "span": {
+          "quote": "the number 40 in place 102",
+          "start": 102,
+          "end": 128
+         }
+        },
+        "else": {
+         "op": "if",
+         "when": {
+          "op": "is",
+          "field": "status",
+          "value": "excused"
+         },
+         "then": {
+          "op": "sub",
+          "a": {
+           "op": "ref",
+           "id": "work_mark"
+          },
+          "b": {
+           "op": "const",
+           "value": 25,
+           "span": {
+            "quote": "the number 24 in place 75",
+            "start": 75,
+            "end": 100
+           }
+          }
+         },
+         "else": {
+          "op": "ref",
+          "id": "work_mark"
+         }
+        }
+       }
+      },
+      "passed": {
+       "op": "gte",
+       "a": {
+        "op": "if",
+        "when": {
+         "op": "lt",
+         "a": {
+          "op": "if",
+          "when": {
+           "op": "is",
+           "field": "status",
+           "value": "unexcused"
+          },
+          "then": {
+           "op": "const",
+           "value": 40,
+           "span": {
+            "quote": "the number 40 in place 102",
+            "start": 102,
+            "end": 128
+           }
+          },
+          "else": {
+           "op": "if",
+           "when": {
+            "op": "is",
+            "field": "status",
+            "value": "excused"
+           },
+           "then": {
+            "op": "sub",
+            "a": {
+             "op": "ref",
+             "id": "work_mark"
+            },
+            "b": {
+             "op": "const",
+             "value": 25,
+             "span": {
+              "quote": "the number 24 in place 75",
+              "start": 75,
+              "end": 100
+             }
+            }
+           },
+           "else": {
+            "op": "ref",
+            "id": "work_mark"
+           }
+          }
+         },
+         "b": {
+          "op": "const",
+          "value": 70,
+          "span": {
+           "quote": "the number 70 in place 130",
+           "start": 130,
+           "end": 156
+          }
+         }
+        },
+        "then": {
+         "op": "add",
+         "xs": [
+          {
+           "op": "if",
+           "when": {
+            "op": "is",
+            "field": "status",
+            "value": "unexcused"
+           },
+           "then": {
+            "op": "const",
+            "value": 40,
+            "span": {
+             "quote": "the number 40 in place 102",
+             "start": 102,
+             "end": 128
+            }
+           },
+           "else": {
+            "op": "if",
+            "when": {
+             "op": "is",
+             "field": "status",
+             "value": "excused"
+            },
+            "then": {
+             "op": "sub",
+             "a": {
+              "op": "ref",
+              "id": "work_mark"
+             },
+             "b": {
+              "op": "const",
+              "value": 25,
+              "span": {
+               "quote": "the number 24 in place 75",
+               "start": 75,
+               "end": 100
+              }
+             }
+            },
+            "else": {
+             "op": "ref",
+             "id": "work_mark"
+            }
+           }
+          },
+          {
+           "op": "const",
+           "value": 9,
+           "span": {
+            "quote": "the number 9 in place 158",
+            "start": 158,
+            "end": 183
+           }
+          }
+         ]
+        },
+        "else": {
+         "op": "if",
+         "when": {
+          "op": "is",
+          "field": "status",
+          "value": "unexcused"
+         },
+         "then": {
+          "op": "const",
+          "value": 40,
+          "span": {
+           "quote": "the number 40 in place 102",
+           "start": 102,
+           "end": 128
+          }
+         },
+         "else": {
+          "op": "if",
+          "when": {
+           "op": "is",
+           "field": "status",
+           "value": "excused"
+          },
+          "then": {
+           "op": "sub",
+           "a": {
+            "op": "ref",
+            "id": "work_mark"
+           },
+           "b": {
+            "op": "const",
+            "value": 25,
+            "span": {
+             "quote": "the number 24 in place 75",
+             "start": 75,
+             "end": 100
+            }
+           }
+          },
+          "else": {
+           "op": "ref",
+           "id": "work_mark"
+          }
+         }
+        }
+       },
+       "b": {
+        "op": "const",
+        "value": 60,
+        "span": {
+         "quote": "the number 60 in place 241",
+         "start": 241,
+         "end": 267
+        }
+       }
+      }
+     }
+    ],
+    "examples": [],
+    "notModelled": []
+   }
+  }
+ }
+}

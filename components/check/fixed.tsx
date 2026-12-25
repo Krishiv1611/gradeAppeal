@@ -5,6 +5,7 @@ import { CopyButton, Disclosure, PolicyWords } from "@/components/ui";
 import type { Finding, Policy, WhoPays } from "@/lib/contract";
 import { everyDay, type Days } from "./days";
 import type { FixedRepair } from "./model";
+import { redline } from "./redline";
 import { SaveReport } from "./report";
 import { Result } from "./result";
 import { AddItUp } from "./sides";
@@ -62,28 +63,7 @@ export function Fixed({
 
       <div className="mt-6 space-y-6">
         {repair.edits.map((edit) => (
-          <div key={edit.old} className="space-y-4">
-            <div>
-              <h2 className="text-sm text-muted">Before</h2>
-              <p className="mt-1 text-muted">
-                <del className="decoration-[1.5px]">
-                  <PolicyWords>{edit.old}</PolicyWords>
-                </del>
-              </p>
-            </div>
-            <div>
-              <h2 className="text-sm text-muted">After</h2>
-              <p className="mt-1">
-                {edit.new.trim() === "" ? (
-                  "This sentence is removed."
-                ) : (
-                  <ins className="no-underline">
-                    <PolicyWords size="large">{edit.new}</PolicyWords>
-                  </ins>
-                )}
-              </p>
-            </div>
-          </div>
+          <Redline key={edit.old} edit={edit} />
         ))}
       </div>
 
@@ -155,6 +135,39 @@ export function Fixed({
             </a>
           ) : null}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Old and new side by side, with only the changed words marked. */
+function Redline({ edit }: { edit: { old: string; new: string } }) {
+  const parts = redline(edit.old, edit.new);
+  return (
+    <div className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
+      <div>
+        <h2 className="text-sm text-muted">Before</h2>
+        <p className="mt-1 text-muted">
+          <PolicyWords>
+            {parts.head}
+            {parts.old ? <del className="decoration-[1.5px]">{parts.old}</del> : null}
+            {parts.tail}
+          </PolicyWords>
+        </p>
+      </div>
+      <div>
+        <h2 className="text-sm text-muted">After</h2>
+        <p className="mt-1">
+          {edit.new.trim() === "" ? (
+            "This sentence is removed."
+          ) : (
+            <PolicyWords size="large">
+              {parts.head}
+              {parts.new ? <ins className="font-semibold decoration-[1.5px] underline-offset-4">{parts.new}</ins> : null}
+              {parts.tail}
+            </PolicyWords>
+          )}
+        </p>
       </div>
     </div>
   );

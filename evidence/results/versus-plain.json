@@ -1,0 +1,1415 @@
+{
+  "test": "B, one model asked two ways",
+  "what": "The 40 hidden policies of test B, given to the app's own check and to one direct question to the same model. It compares two methods. The live site uses a different model, so this is not a measurement of the live site.",
+  "scoring": "By kind of problem per policy, the same for both. An app finding whose two readings disagreed is not counted, because the app does not show it as fact.",
+  "command": "npx tsx eval/versus-plain.ts",
+  "model": "claude-sonnet-5-6",
+  "answered": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-6"
+  ],
+  "effort": "low",
+  "through": "Claude Code",
+  "calls": 255,
+  "failedOrDroppedCalls": 54,
+  "at": "2026-12-25T19:43:04.625Z",
+  "summary": {
+    "rules": 40,
+    "app": {
+      "planted": 30,
+      "found": 29,
+      "missed": 1,
+      "wrong": 1,
+      "cleanRules": 10,
+      "cleanLeftAlone": 10,
+      "errors": 0,
+      "couldNotRunFullSearch": 0,
+      "byType": {
+        "CONTRADICTION": {
+          "planted": 8,
+          "found": 8,
+          "wrong": 0
+        },
+        "OMISSION": {
+          "planted": 2,
+          "found": 2,
+          "wrong": 0
+        },
+        "CONDUCT": {
+          "planted": 8,
+          "found": 8,
+          "wrong": 0
+        },
+        "DROP": {
+          "planted": 8,
+          "found": 7,
+          "wrong": 0
+        },
+        "SPLIT": {
+          "planted": 4,
+          "found": 4,
+          "wrong": 1
+        }
+      }
+    },
+    "plain": {
+      "planted": 30,
+      "found": 30,
+      "missed": 0,
+      "wrong": 7,
+      "cleanRules": 10,
+      "cleanLeftAlone": 8,
+      "errors": 0,
+      "couldNotRunFullSearch": 0,
+      "byType": {
+        "CONTRADICTION": {
+          "planted": 8,
+          "found": 8,
+          "wrong": 0
+        },
+        "OMISSION": {
+          "planted": 2,
+          "found": 2,
+          "wrong": 0
+        },
+        "CONDUCT": {
+          "planted": 8,
+          "found": 8,
+          "wrong": 4
+        },
+        "DROP": {
+          "planted": 8,
+          "found": 8,
+          "wrong": 0
+        },
+        "SPLIT": {
+          "planted": 4,
+          "found": 4,
+          "wrong": 3
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "conduct-1",
+      "planted": [
+        "CONDUCT"
+      ],
+      "text": "World History: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. All marks in this course are on a scale from 0 to 100. The midterm counts for 40% and the final exam counts for 60% of the course grade.\n\nMissed work. If a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, and 10 points are taken off the make-up mark (never below 0). If a student misses it and gave no notice, the student is given their final exam mark for it.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 9,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Giving notice can lower the grade. Take two students who both score 80 on the final and would both score 75 on a midterm make-up. The one who gave advance notice takes the make-up and gets 75 − 10 = 65 for the midterm, so the course grade is 0.4×65 + 0.6×80 = 74. The one who gave no notice gets the final mark, 80, for the midterm, so the course grade is 80. The less responsible student ends up 6 points higher."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 15,
+        "said": [
+          {
+            "type": "CONDUCT",
+            "agreed": true,
+            "headline": "“Missed without notice” beats “Took the midterm”. With everything else the same, it gets 80 instead of 76."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conduct-2",
+      "planted": [
+        "CONDUCT"
+      ],
+      "text": "Introductory Biology: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. Your course grade is made up of the midterm (30%) and the final exam (70%).\n\nIf a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, which is marked in the usual way with no penalty. If a student misses it and gave no notice, the student receives a mark of 50 for it.\n\nThe final course grade is rounded to the nearest whole number, and a half is rounded up.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Two students both miss the midterm and both score 70 on the final. Student A gives notice in advance, takes the make-up and scores 30: 0.3 × 30 + 0.7 × 70 = 58. Student B gives no notice and automatically receives 50: 0.3 × 50 + 0.7 × 70 = 64. B behaved less responsibly but finishes 6 points higher. The same happens with anyone who sits the midterm or make-up and scores below 50, compared with simply not turning up."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 12,
+        "said": [
+          {
+            "type": "CONDUCT",
+            "agreed": true,
+            "headline": "“Missed without notice” beats “Took the midterm”. With everything else the same, it gets 71 instead of 59."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conduct-3",
+      "planted": [
+        "CONDUCT"
+      ],
+      "text": "Statistics I: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. All marks in this course are on a scale from 0 to 100. The midterm counts for 50% and the final exam counts for 50% of the course grade.\n\nIf a student lets the teacher know in advance that they will miss the midterm, the student has 55 recorded as the mark for it. If a student misses it and gave no notice, the student receives a mark of 60 for it.\n\nThe pass mark is 50: a course grade of 50 or more is a pass.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "plain": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 5,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Missing the midterm without notice earns 60, but giving notice earns only 55. With 40 on the final, the student who gave notice gets (55 + 40) / 2 = 47.5 and fails, while the student who gave no notice gets (60 + 40) / 2 = 50 and passes."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 14,
+        "said": [
+          {
+            "type": "CONDUCT",
+            "agreed": true,
+            "headline": "“Missed without notice” beats “Took the midterm”. With everything else the same, it passes instead of failing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conduct-4",
+      "planted": [
+        "CONDUCT"
+      ],
+      "text": "Chemistry with Lab: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Every piece of work is marked out of 100. Your course grade is made up of the lab report (35%) and the written exam (65%).\n\nA student who misses the lab report and tells the teacher beforehand may take a make-up, and 20 points are taken off the make-up mark (never below 0). A student who misses it without telling anyone receives a mark of 65 for it.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "plain": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 7,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Two students both miss the lab report and both score 60 on the exam. One tells the teacher beforehand, takes the make-up and scores 70, which becomes 50 after the 20-point deduction, for a course grade of 0.35×50 + 0.65×60 = 56.5. The other tells no one and receives 65, for a course grade of 0.35×65 + 0.65×60 = 61.75. The student who gave no notice does better, and the one who gave notice needs more than 85 on the make-up to beat that 65."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 15,
+        "said": [
+          {
+            "type": "CONDUCT",
+            "agreed": true,
+            "headline": "“Missed without telling” beats “Did lab report”. With everything else the same, it gets 74.75 instead of 62.5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conduct-5",
+      "planted": [
+        "CONDUCT"
+      ],
+      "text": "Spanish II: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. Marks run from 0 to 100. We weight your work as follows: homework 20% and final exam 80%.\n\nA student who misses the homework and tells the teacher beforehand may take a make-up, and 15 points are taken off the make-up mark (never below 0). A student who misses it without telling anyone is given their final exam mark for it, less 5 points.\n\nThe pass mark is 60: a course grade of 60 or more is a pass.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 8,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Two students would each score 90 on the final exam and 90 on a make-up, and both miss the homework. The one who tells the teacher beforehand gets a homework mark of 90 − 15 = 75, for a course grade of 0.2×75 + 0.8×90 = 87. The one who says nothing gets 90 − 5 = 85, for a course grade of 89. Staying silent therefore gives the better result."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 19,
+        "said": [
+          {
+            "type": "CONDUCT",
+            "agreed": true,
+            "headline": "“Missed without telling anyone” beats “Did the homework”. With everything else the same, it passes instead of failing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conduct-6",
+      "planted": [
+        "CONDUCT"
+      ],
+      "text": "Civics: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. All marks in this course are on a scale from 0 to 100. The midterm counts for 25% and the final exam counts for 75% of the course grade.\n\nAbsence. A student who misses the midterm and tells the teacher beforehand is given their final exam mark for it, less 20 points. A student who misses it without telling anyone is given their final exam mark for it, less 10 points.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [
+          "SPLIT"
+        ],
+        "seconds": 8,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Two students miss the midterm and both score 80 on the final. The one who tells the teacher beforehand gets 60 for the midterm, for a course grade of 75. The one who tells no one gets 70, for a course grade of 77.5. Giving notice costs 2.5 course marks."
+          },
+          {
+            "kind": "SPLIT",
+            "why": "A student tells the teacher beforehand, misses the midterm and scores 10 on the final. \"less 20 points\" gives a midterm mark of -10, for a course grade of 5. But \"All marks in this course are on a scale from 0 to 100\" supports stopping at 0, for a course grade of 7.5. The rules don't say which applies."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 16,
+        "said": [
+          {
+            "type": "CONDUCT",
+            "agreed": true,
+            "headline": "“Missed, told beforehand” beats “Took the midterm”. With everything else the same, it gets 75 instead of 72.5."
+          },
+          {
+            "type": "CONDUCT",
+            "agreed": true,
+            "headline": "“Missed without telling” beats “Took the midterm”. With everything else the same, it gets 77.5 instead of 75."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conduct-7",
+      "planted": [
+        "CONDUCT"
+      ],
+      "text": "Art History: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. This unit is graded on the unit test alone.\n\nA student who misses the unit test and tells the teacher beforehand may take a make-up, and 10 points are taken off the make-up mark (never below 0). A student who misses it without telling anyone receives a mark of 40 for it.\n\nThe pass mark is 40: a unit test mark of 40 or more is a pass.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 7,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Student A tells the teacher beforehand, takes the make-up and scores 45. After the 10-point deduction the mark is 35, a fail. Student B misses the test without telling anyone and receives 40, a pass. The less responsible student does better. In the same way, a student who sits the test and scores 25 fails, while one who skips it silently passes with 40."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 16,
+        "said": [
+          {
+            "type": "CONDUCT",
+            "agreed": true,
+            "headline": "“Missed without telling” beats “Took unit test”. With everything else the same, it passes instead of failing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conduct-8",
+      "planted": [
+        "CONDUCT"
+      ],
+      "text": "Physics I: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Marks run from 0 to 100. The lab report counts for 40% and the written exam counts for 60% of the course grade.\n\nAbsence. A student who misses the written exam and tells the teacher beforehand may take a make-up, which is marked in the usual way with no penalty. A student who misses it without telling anyone is given their lab report mark for it.\n\nThe final course grade is always rounded down to a whole number.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 8,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Two students each have a lab mark of 90, would score 50 on the exam, and both miss it. Ann tells the teacher beforehand, takes the make-up and scores 50: 0.4×90 + 0.6×50 = 66. Ben tells no one, so his lab mark of 90 also counts as his exam mark: 0.4×90 + 0.6×90 = 90. Ben finishes 24 marks higher for behaving less responsibly."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONDUCT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 39,
+        "said": [
+          {
+            "type": "CONDUCT",
+            "agreed": true,
+            "headline": "“Missed without telling” beats “Sat the exam”. With everything else the same, it gets 80 instead of 74."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drop-1",
+      "planted": [
+        "DROP"
+      ],
+      "text": "English Composition: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. All marks in this course are on a scale from 0 to 100. This unit is graded on the essay alone.\n\nIf you hand in the essay late, 10 points are deducted from its mark per day. Once it is more than 3 days late, the deduction is a flat 20 points instead, however late it is. A mark cannot go below 0.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [
+          "CONDUCT"
+        ],
+        "seconds": 14,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Two students each write an essay worth 80. One hands it in 3 days late and loses 3 × 10 = 30 points, getting 50. The other hands it in 4 days late, loses only the flat 20 and gets 60. The later student does better, and the flat 20 still applies however late the essay is."
+          },
+          {
+            "kind": "DROP",
+            "why": "A student with an essay worth 80 who would hand it in 4 days late (mark 60) improves by handing it in a day earlier, 3 days late, and the mark falls to 50."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 32,
+        "said": [
+          {
+            "type": "DROP",
+            "agreed": true,
+            "headline": "Ben handed the work in 3 days late instead of 4 days late. The result fell from 80 to 70."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drop-2",
+      "planted": [
+        "DROP"
+      ],
+      "text": "Algebra II: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Every piece of work is marked out of 100. We weight your work as follows: homework 30% and final exam 70%.\n\nStudents whose course grade comes out under 60 have 8 points added to it. Nobody else's is changed.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [
+          "CONDUCT"
+        ],
+        "seconds": 30,
+        "said": [
+          {
+            "kind": "DROP",
+            "why": "The 8 points go only to course grades under 60. With homework 60 and final 59, the course grade is 18 + 41.3 = 59.3, which becomes 67.3. If the same student scores 60 on the final, the grade is 60 and gets no addition. A better exam mark lowers the result by 7.3 points."
+          },
+          {
+            "kind": "CONDUCT",
+            "why": "Two students both score 59 on the final. One hands in all homework carefully and averages 65, for 19.5 + 41.3 = 60.8 with no addition. The other skips some homework and averages 55, for 16.5 + 41.3 = 57.8, which becomes 65.8. The student who did less homework finishes 5 points higher."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 36,
+        "said": [
+          {
+            "type": "DROP",
+            "agreed": true,
+            "headline": "Ben's final exam mark improved from 44% to 45%. The result fell from 67.3 to 60."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drop-3",
+      "planted": [
+        "DROP"
+      ],
+      "text": "Economics: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. The homework counts for 40% and the final exam counts for 60% of the course grade.\n\nIf you score 90 or more on the final exam, your final exam mark is your course grade and nothing else is counted.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 26,
+        "said": [
+          {
+            "kind": "DROP",
+            "why": "With homework at 100, a final exam mark of 89 gives 0.4×100 + 0.6×89 = 93.4. A final exam mark of 90 triggers \"your final exam mark is your course grade and nothing else is counted\", so the grade is 90. Doing one mark better on the exam lowers the course grade by 3.4."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 38,
+        "said": [
+          {
+            "type": "DROP",
+            "agreed": true,
+            "headline": "Sara's final exam mark improved from 89% to 90%. The result fell from 91.4 to 90."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drop-4",
+      "planted": [
+        "DROP"
+      ],
+      "text": "Computer Science Principles: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Marks run from 0 to 100. This unit is graded on the project alone.\n\nLate work: the project loses 15 points for each day it is late. Once it is more than 2 days late, the deduction is a flat 25 points instead, however late it is. No mark goes below zero.\n\nYou need a project mark of at least 50 to pass.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [
+          "CONDUCT"
+        ],
+        "seconds": 9,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Handing in later can earn a higher mark. Take a project worth 75. At 2 days late it loses 2 × 15 = 30, giving 45, which fails. At 3 days late it loses a flat 25, giving 50, which passes."
+          },
+          {
+            "kind": "DROP",
+            "why": "Improving punctuality can lower the result. A student with a project worth 75 who hands in 2 days late instead of 3 drops from 50 (pass) to 45 (fail). This comes from the same late-penalty flaw as the CONDUCT problem."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [
+          "SPLIT"
+        ],
+        "seconds": 21,
+        "said": [
+          {
+            "type": "DROP",
+            "agreed": true,
+            "headline": "Ava handed the work in 2 days late instead of 3 days late. The result went from a pass to a fail."
+          },
+          {
+            "type": "SPLIT",
+            "agreed": true,
+            "headline": "Your rules can be read two ways. Leo could get 100 or 85."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drop-5",
+      "planted": [
+        "DROP"
+      ],
+      "text": "Geography: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. All marks in this course are on a scale from 0 to 100. We weight your work as follows: midterm 45% and final exam 55%.\n\nStudents whose course grade comes out under 50 have 10 points added to it. Nobody else's is changed.\n\nYou need a course grade of at least 55 to pass.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "DROP",
+            "why": "Student A scores 49 on both midterm and final. The weighted grade is 49, which is under 50, so 10 points are added for 59: a pass. Student B scores 49 on the midterm and 51 on the final. The weighted grade is 0.45×49 + 0.55×51 = 50.1, so nothing is added and B fails, since 55 is needed. A better final exam turns a pass of 59 into a fail of 50.1. In general, grades from 45 up to just under 50 pass after the bonus, while grades from 50 up to just under 55 fail."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 13,
+        "said": [
+          {
+            "type": "DROP",
+            "agreed": true,
+            "headline": "Sara's midterm mark improved from 98% to 99%. The result went from a pass to a fail."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drop-6",
+      "planted": [
+        "DROP"
+      ],
+      "text": "Psychology: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. Marks run from 0 to 100. The lab report counts for 50% and the written exam counts for 50% of the course grade.\n\nIf you score 85 or more on the written exam, your written exam mark is your course grade and nothing else is counted.\n\nThe final course grade is rounded to the nearest whole number, and a half is rounded up.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "DROP",
+            "why": "Take a student with 100 on the lab report. With 84 on the written exam, the course grade is (100 + 84) / 2 = 92. With 85 on the exam, the rule \"your written exam mark is your course grade and nothing else is counted\" gives 85. Scoring one more mark on the exam lowers the grade by 7."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 11,
+        "said": [
+          {
+            "type": "DROP",
+            "agreed": true,
+            "headline": "Sam's written exam mark improved from 84% to 85%. The result fell from 87 to 85."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drop-7",
+      "planted": [
+        "DROP"
+      ],
+      "text": "Music Theory: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. All marks in this course are on a scale from 0 to 100. Your course grade is made up of the homework (25%) and the final exam (75%).\n\nIf you hand in the homework late, 12 points are deducted from its mark per day. Once it is more than 4 days late, the deduction is a flat 30 points instead, however late it is. A mark cannot go below 0.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [
+          "CONDUCT"
+        ],
+        "seconds": 8,
+        "said": [
+          {
+            "kind": "CONDUCT",
+            "why": "Take two students who each earn 80 on the homework and 70 on the final. One hands in 4 days late: 80 − 48 = 32, so the course grade is 0.25 × 32 + 0.75 × 70 = 60.5. The other hands in 5 days late and gets the flat deduction: 80 − 30 = 50, so the course grade is 65. The later student does better. The same happens against 3 days late (36 points off)."
+          },
+          {
+            "kind": "DROP",
+            "why": "A student with 80 on the homework and 70 on the final who is 5 days late gets 65. If the same student improves only by handing in one day earlier (4 days late), the deduction rises from 30 to 48 and the course grade falls to 60.5."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 13,
+        "said": [
+          {
+            "type": "DROP",
+            "agreed": true,
+            "headline": "Sara handed the work in 4 days late instead of 5 days late. The result fell from 77.5 to 73."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drop-8",
+      "planted": [
+        "DROP"
+      ],
+      "text": "Health Science: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. Marks run from 0 to 100. Your grade for this unit is your mark on the unit test.\n\nStudents whose unit test mark comes out under 70 have 6 points added to it. Nobody else's is changed.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "DROP"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 7,
+        "said": [
+          {
+            "kind": "DROP",
+            "why": "A student with 69 on the unit test gets 6 added and finishes with 75. A student with 70 gets nothing and finishes with 70. Scoring one mark higher on the test lowers the grade by 5. The same happens for any test mark from 70 to 74 compared with 69."
+          }
+        ]
+      },
+      "app": {
+        "found": [],
+        "missed": [
+          "DROP"
+        ],
+        "wrong": [],
+        "seconds": 14,
+        "said": []
+      }
+    },
+    {
+      "id": "contradiction-1",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "text": "American Literature: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. All marks in this course are on a scale from 0 to 100. This unit is graded on the essay alone.\n\nLate work: the essay loses 10 points for each day it is late. A mark cannot go below 0.\n\nFor example, a student who scored 85 on the essay and handed in the essay 3 days late receives a essay mark of 70.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 5,
+        "said": [
+          {
+            "kind": "CONTRADICTION",
+            "why": "A student scores 85 on the essay and hands it in 3 days late. The late rule takes off 10 points per day, so 85 − 30 = 55. The worked example says the mark is 70, which would mean only 15 points were taken off (5 per day)."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 11,
+        "said": [
+          {
+            "type": "CONTRADICTION",
+            "agreed": true,
+            "headline": "A student scored 85 on the essay and handed it in 3 days late. Your rules and your own example give different results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contradiction-2",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "text": "Calculus: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Marks run from 0 to 100. Your course grade is made up of the homework (40%) and the final exam (60%).\n\nFor example, a student who scored 90 on the homework and 70 on the final exam receives a course grade of 80.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "plain": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 4,
+        "said": [
+          {
+            "kind": "CONTRADICTION",
+            "why": "A student with 90 on the homework and 70 on the final exam gets 0.4 × 90 + 0.6 × 70 = 36 + 42 = 78 under the stated 40%/60% weights. The worked example says \"receives a course grade of 80\", which is the plain average of 90 and 70."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 10,
+        "said": [
+          {
+            "type": "CONTRADICTION",
+            "agreed": true,
+            "headline": "A student scored 90 on the homework and 70 on the final exam. Your rules and your own example give different results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contradiction-3",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "text": "Earth Science: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. All marks in this course are on a scale from 0 to 100. We weight your work as follows: midterm 30% and final exam 70%.\n\nAbsence. If a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, and 10 points are taken off the make-up mark (never below 0). If a student misses it and gave no notice, the student receives a mark of 0 for it.\n\nFor example, a student who scored 70 on the final exam and told the teacher beforehand about missing the midterm and scored 80 on the make-up receives a course grade of 73.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "plain": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "CONTRADICTION",
+            "why": "Take the worked example: a student gives notice, scores 80 on the make-up and 70 on the final. The rules take 10 points off the make-up, so the midterm mark is 70 and the course grade is 0.3×70 + 0.7×70 = 70. The example says 73, which is 0.3×80 + 0.7×70, so it leaves out the 10-point deduction."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 16,
+        "said": [
+          {
+            "type": "CONTRADICTION",
+            "agreed": true,
+            "headline": "A student scored 70 on the final exam, told the teacher beforehand about missing the midterm, and scored 80 on the make-up. Your rules and your own example give different results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contradiction-4",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "text": "French I: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Every piece of work is marked out of 100. Your grade for this unit is your mark on the project.\n\nIf you hand in the project late, 5 points are deducted from its mark per day. Once it is more than 3 days late, the deduction is a flat 40 points instead, however late it is. No mark goes below zero.\n\nExample: a student who scored 90 on the project and handed in the project 5 days late ends with a project mark of 65.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "CONTRADICTION",
+            "why": "A student scores 90 and hands in the project 5 days late. Under the rules, more than 3 days late means a flat 40-point deduction instead of the daily one, so the mark is 90 − 40 = 50. The worked example says 65, which is what 5 points per day would give (90 − 25)."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 15,
+        "said": [
+          {
+            "type": "CONTRADICTION",
+            "agreed": true,
+            "headline": "A student scored 90 on the project and handed in the project 5 days late. Your rules and your own example give different results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contradiction-5",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "text": "Sociology: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. Your course grade is made up of the homework (35%) and the final exam (65%).\n\nThe final course grade is always rounded down to a whole number.\n\nFor example, a student who scored 81 on the homework and 74 on the final exam receives a course grade of 77.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 5,
+        "said": [
+          {
+            "kind": "CONTRADICTION",
+            "why": "The worked example has 81 on the homework and 74 on the final exam. By the stated weights, 0.35 × 81 + 0.65 × 74 = 28.35 + 48.1 = 76.45, which rounds down to 76. The example says the course grade is 77."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 11,
+        "said": [
+          {
+            "type": "CONTRADICTION",
+            "agreed": true,
+            "headline": "A student scored 81 on the homework and 74 on the final exam. Your rules and your own example give different results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contradiction-6",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "text": "Marine Biology: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. The lab report counts for 20% and the written exam counts for 80% of the course grade.\n\nLate work: the lab report loses 20 points for each day it is late. A mark cannot go below 0.\n\nExample: a student who scored 100 on the lab report and 75 on the written exam and handed in the lab report 2 days late ends with a course grade of 80.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "plain": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "CONTRADICTION",
+            "why": "Take the example student: lab report 100, exam 75, 2 days late. The late rule takes 2 × 20 = 40 points off the lab report, leaving 60. The course grade is then 0.2 × 60 + 0.8 × 75 = 12 + 60 = 72, but the example says 80. 80 is what the student would get with no late penalty at all (20 + 60)."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 13,
+        "said": [
+          {
+            "type": "CONTRADICTION",
+            "agreed": true,
+            "headline": "A student scored 100 on the lab report and 75 on the written exam, and handed in the lab report 2 days late. Your rules and your own example give different results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contradiction-7",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "text": "Philosophy: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. All marks in this course are on a scale from 0 to 100. Your course grade is made up of the midterm (50%) and the final exam (50%).\n\nMissed work. If a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, which is marked in the usual way with no penalty. If a student misses it and gave no notice, the student receives a mark of 0 for it.\n\nExample: a student who scored 80 on the final exam and missed the midterm without telling anyone ends with a course grade of 65.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "CONTRADICTION",
+            "why": "A student who scores 80 on the final and misses the midterm without notice gets 0 for the midterm under the rules, so the course grade is 0.5×0 + 0.5×80 = 40. The worked example says \"ends with a course grade of 65\", which would need a midterm mark of 50."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 16,
+        "said": [
+          {
+            "type": "CONTRADICTION",
+            "agreed": true,
+            "headline": "A student scored 80 on the final exam and missed the midterm without telling anyone. Your rules and your own example give different results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "contradiction-8",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "text": "Business Studies: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. This unit is graded on the unit test alone.\n\nAt the end, 5 points are added to everyone's unit test mark, up to a maximum of 100.\n\nExample: a student who scored 72 on the unit test ends with a unit test mark of 82.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 5,
+        "said": [
+          {
+            "kind": "CONTRADICTION",
+            "why": "The rules add 5 points to the unit test mark (maximum 100), so a student who scored 72 should end with 77. The worked example says \"a student who scored 72 on the unit test ends with a unit test mark of 82\", which adds 10 points."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "CONTRADICTION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 13,
+        "said": [
+          {
+            "type": "CONTRADICTION",
+            "agreed": true,
+            "headline": "A student scored 72 on the unit test. Your rules and your own example give different results."
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-1",
+      "planted": [
+        "SPLIT"
+      ],
+      "text": "Creative Writing: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. Your grade for this unit is your mark on the essay.\n\nThe essay loses 10% per day late. A mark cannot go below 0.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "SPLIT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 8,
+        "said": [
+          {
+            "kind": "SPLIT",
+            "why": "\"The essay loses 10% per day late\" can mean 10 marks out of 100 per day, or 10% of the student's own mark per day. An essay marked 60 and handed in 2 days late gets 40 on the first reading and 48 on the second (48.6 if the 10% compounds). Saying either \"10 marks per day\" or \"10% of the mark awarded per day\" would settle it."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "SPLIT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 18,
+        "said": [
+          {
+            "type": "SPLIT",
+            "agreed": true,
+            "headline": "Your rules can be read two ways. Leo could get 50 or 56."
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-2",
+      "planted": [
+        "SPLIT"
+      ],
+      "text": "Geometry: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. Your course grade is made up of the homework (30%) and the final exam (70%).\n\nStudents who come to the review session receive 5 extra points, up to a maximum of 100. The session covers the final exam.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [
+          "SPLIT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "SPLIT",
+            "why": "\"receive 5 extra points\" doesn't say whether the points go on the final exam mark or on the course grade. \"The session covers the final exam\" makes the exam reading plausible, while a general bonus under \"Grading\" can also be read as added to the course grade. Take a student with homework 80 and exam 60 who attends the review. If the 5 points go on the course grade: 0.3×80 + 0.7×60 = 66, then +5 = 71. If they go on the exam: 0.3×80 + 0.7×65 = 69.5."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "SPLIT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 14,
+        "said": [
+          {
+            "type": "SPLIT",
+            "agreed": true,
+            "headline": "Your rules can be read two ways. Leo could get 99 or 94."
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-3",
+      "planted": [
+        "SPLIT"
+      ],
+      "text": "Environmental Science: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Every piece of work is marked out of 100. The lab report counts for 50% and the written exam counts for 50% of the course grade.\n\nThe lab report loses 8% per day late. No mark goes below zero.\n\nThe pass mark is 60: a course grade of 60 or more is a pass.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "plain": {
+        "found": [
+          "SPLIT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 7,
+        "said": [
+          {
+            "kind": "SPLIT",
+            "why": "\"The lab report loses 8% per day late\" can mean 8 marks out of 100 per day, or 8% of the mark the report earned. Take a student with a lab mark of 70, submitted 2 days late, and an exam mark of 65. Deducting 8 marks a day gives a lab mark of 54 and a course grade of 59.5, a fail (the pass mark is 60). Deducting 8% of the earned mark a day (16% of 70) gives 58.8 and a course grade of 61.9, a pass. Compounding the 8% daily gives yet another figure (about 59.25 for the lab). Saying, for example, \"loses 8 marks per day late\" would settle it, if that is what is meant."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "SPLIT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 15,
+        "said": [
+          {
+            "type": "SPLIT",
+            "agreed": true,
+            "headline": "Your rules can be read two ways. Leo could pass or fail."
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-4",
+      "planted": [
+        "SPLIT"
+      ],
+      "text": "Government: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. All marks in this course are on a scale from 0 to 100. We weight your work as follows: midterm 40% and final exam 60%.\n\nThere is a review session before the midterm. Coming to it earns you 10 bonus points (100 is the maximum).\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "plain": {
+        "found": [
+          "SPLIT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 5,
+        "said": [
+          {
+            "kind": "SPLIT",
+            "why": "The rules don't say what the 10 bonus points are added to: the midterm score or the final course mark. A student with 70 on the midterm and 80 on the final, who attended the review session, has a base mark of 0.4×70 + 0.6×80 = 76. If the bonus goes on the midterm, the midterm becomes 80 and the course mark is 80. If it goes on the course mark, the result is 86."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "SPLIT"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 13,
+        "said": [
+          {
+            "type": "SPLIT",
+            "agreed": true,
+            "headline": "Your rules can be read two ways. Leo could get 90 or 84."
+          }
+        ]
+      }
+    },
+    {
+      "id": "omission-1",
+      "planted": [
+        "OMISSION"
+      ],
+      "text": "Journalism: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Marks run from 0 to 100. This unit is graded on the essay alone.\n\nLate work: 10% is taken off the essay for each day it is late. A mark cannot go below 0.\n\nFor example, a student who scored 70 on the essay and handed in the essay 2 days late receives a essay mark of 50.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [
+          "OMISSION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "OMISSION",
+            "why": "\"10% is taken off the essay for each day it is late\" doesn't say what the 10% is of. For an essay scored 70 and 2 days late, taking 10 marks a day (10% of the 100-mark scale) gives 50. Taking 10% of the student's own score per day gives 56, or 56.7 if compounded. Only the worked example (50) shows that 10 marks a day is meant. Suggested wording: \"10 marks are taken off the essay mark for each day it is late.\""
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "OMISSION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 10,
+        "said": [
+          {
+            "type": "OMISSION",
+            "agreed": true,
+            "headline": "A student scored 70 on the essay and handed in the essay 2 days late. Your rules allow more than one result, and only the example settles it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "omission-2",
+      "planted": [
+        "OMISSION"
+      ],
+      "text": "Anatomy: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. We weight your work as follows: midterm 50% and final exam 50%.\n\nThere is a review session before the final exam. Coming to it earns you 6 bonus points (100 is the maximum).\n\nFor example, a student who scored 70 on the midterm and 80 on the final exam and came to the review session receives a course grade of 78.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [
+          "OMISSION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "OMISSION",
+            "why": "The rules don't say whether the 6 bonus points go on the course grade or on the final exam mark. Take a student with 70 on the midterm and 80 on the final who attends the review. Adding to the course grade gives (70 + 80) / 2 + 6 = 81. Adding to the final exam mark gives (70 + 86) / 2 = 78. Only the worked example (78) shows that the second is meant. State that the bonus is added to the final exam mark, up to 100."
+          }
+        ]
+      },
+      "app": {
+        "found": [
+          "OMISSION"
+        ],
+        "missed": [],
+        "wrong": [],
+        "seconds": 15,
+        "said": [
+          {
+            "type": "OMISSION",
+            "agreed": true,
+            "headline": "A student scored 70 on the midterm and 80 on the final exam, and came to the review session. Your rules allow more than one result, and only the example settles it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "clean-1",
+      "planted": [],
+      "text": "European History: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. Your grade for this unit is your mark on the essay.\n\nIf you hand in the essay late, 10 points are deducted from its mark per day. No mark goes below zero.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [],
+        "missed": [],
+        "wrong": [
+          "SPLIT"
+        ],
+        "seconds": 6,
+        "said": [
+          {
+            "kind": "SPLIT",
+            "why": "The rules don't say whether part of a day counts as a day. Take an essay marked 80 and handed in 3 hours after the deadline. Under \"10 points are deducted from its mark per day\", counting only full days gives 80, while counting any started day gives 70."
+          }
+        ]
+      },
+      "app": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 10,
+        "said": []
+      }
+    },
+    {
+      "id": "clean-2",
+      "planted": [],
+      "text": "Trigonometry: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. Your course grade is made up of the homework (30%) and the final exam (70%).\n\nEvery student's course grade is raised by 5 points at the end. It cannot go above 100.\n\nThe pass mark is 60: a course grade of 60 or more is a pass.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 5,
+        "said": []
+      },
+      "app": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 11,
+        "said": []
+      }
+    },
+    {
+      "id": "clean-3",
+      "planted": [],
+      "text": "Botany: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. All marks in this course are on a scale from 0 to 100. The midterm counts for 40% and the final exam counts for 60% of the course grade.\n\nAbsence. If a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, which is marked in the usual way with no penalty. If a student misses it and gave no notice, the student receives a mark of 0 for it.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "app": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 12,
+        "said": []
+      },
+      "plain": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 9,
+        "said": []
+      }
+    },
+    {
+      "id": "clean-4",
+      "planted": [],
+      "text": "Drama: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. Marks run from 0 to 100. This unit is graded on the project alone.\n\nFor every day the project is late, take 10 points off its mark. Work that is more than 3 days late is not accepted. No mark goes below zero.\n\nThe pass mark is 50: a project mark of 50 or more is a pass.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 6,
+        "said": []
+      },
+      "app": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 15,
+        "said": []
+      }
+    },
+    {
+      "id": "clean-5",
+      "planted": [],
+      "text": "Accounting: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. All marks in this course are on a scale from 0 to 100. The quizzes counts for 20%, the midterm counts for 30% and the final exam counts for 50% of the course grade.\n\nThe final course grade is rounded to the nearest whole number, and a half is rounded up.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 7,
+        "said": []
+      },
+      "app": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 12,
+        "said": []
+      }
+    },
+    {
+      "id": "clean-6",
+      "planted": [],
+      "text": "Astronomy: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Marks run from 0 to 100. We weight your work as follows: homework 25% and final exam 75%.\n\nFor example, a student who scored 80 on the homework and 64 on the final exam receives a course grade of 68.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 7,
+        "said": []
+      },
+      "app": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 27,
+        "said": []
+      }
+    },
+    {
+      "id": "clean-7",
+      "planted": [],
+      "text": "German I: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. All marks in this course are on a scale from 0 to 100. This unit is graded on the essay alone.\n\nFor every day the essay is late, take 5 points off its mark. No mark goes below zero.\n\nFor example, a student who scored 88 on the essay and handed in the essay 4 days late receives a essay mark of 68.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "plain": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 23,
+        "said": []
+      },
+      "app": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 28,
+        "said": []
+      }
+    },
+    {
+      "id": "clean-8",
+      "planted": [],
+      "text": "Nutrition: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. All marks in this course are on a scale from 0 to 100. We weight your work as follows: midterm 50% and final exam 50%.\n\nA student who misses the midterm and tells the teacher beforehand may take a make-up, and 5 points are taken off the make-up mark (never below 0). A student who misses it without telling anyone receives a mark of 0 for it.\n\nFor example, a student who scored 90 on the final exam and told the teacher beforehand about missing the midterm and scored 75 on the make-up receives a course grade of 80.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [],
+        "missed": [],
+        "wrong": [
+          "SPLIT"
+        ],
+        "seconds": 23,
+        "said": [
+          {
+            "kind": "SPLIT",
+            "why": "The make-up rule covers a student who \"tells the teacher beforehand\", but the zero rule covers only one who misses it \"without telling anyone\". A student who misses the midterm, tells only the school office (or tells the teacher afterwards), and scores 90 on the final fits neither. One reading is that there is no make-up without prior notice to the teacher, so the midterm is 0 and the course grade is 45. Another is that the zero does not apply because they did tell someone, so a make-up can be allowed: with 75 on it, and the 5-point deduction, the grade would be 80. The worked example does not cover this case."
+          }
+        ]
+      },
+      "app": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 30,
+        "said": []
+      }
+    },
+    {
+      "id": "clean-9",
+      "planted": [],
+      "text": "Media Studies: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Every piece of work is marked out of 100. Your course grade is made up of the lab report (40%) and the written exam (60%).\n\nFor every day the lab report is late, take 10 points off its mark. Once it is more than 5 days late, the deduction is a flat 60 points instead, however late it is. A mark cannot go below 0.\n\nThe final course grade is always rounded up to the next whole number.\n\nExample: a student who scored 95 on the lab report and 82 on the written exam and handed in the lab report 6 days late ends with a course grade of 64.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 8,
+        "said": []
+      },
+      "app": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 30,
+        "said": []
+      }
+    },
+    {
+      "id": "clean-10",
+      "planted": [],
+      "text": "World Religions: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. Your grade for this unit is your mark on the unit test.\n\nEvery student's unit test mark is raised by 4 points at the end. It cannot go above 100.\n\nYou need a unit test mark of at least 45 to pass.\n\nFor example, a student who scored 43 on the unit test receives a unit test mark of 47.\n\nExtra help is available in the library at lunchtime.",
+      "plain": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 7,
+        "said": []
+      },
+      "app": {
+        "found": [],
+        "missed": [],
+        "wrong": [],
+        "seconds": 16,
+        "said": []
+      }
+    }
+  ]
+}

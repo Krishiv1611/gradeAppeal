@@ -7,6 +7,7 @@ import { AnotherStudent } from "./another-student";
 import { NotChecked, WhatWeTried } from "./coverage";
 import { Fixed } from "./fixed";
 import { answeredChoice, chosenFix, correctedRules, isSoft, notChecked, repairKey, stepOf, type CheckState } from "./model";
+import { policyCode } from "./policy-code";
 import { RepairProgress } from "./repair-panel";
 import { AddItUp, Sides } from "./sides";
 import { TradeOff } from "./trade-off";
@@ -201,6 +202,18 @@ export function FindingView({
       </section>
 
       {state.policy && finding.agreed ? <AnotherStudent finding={finding} policy={state.policy} text={state.text} /> : null}
+      {state.policy ? (
+        <div className="mt-8">
+          <Disclosure summary="See the rules as code">
+            <p className="text-muted">
+              Code tests this, not the sentences. If a sentence was misread, it shows here.
+            </p>
+            <pre tabIndex={0} aria-label="The rules as code" className="mt-3 overflow-x-auto border-l-2 border-ink pl-4 font-mono text-sm leading-relaxed">
+              {policyCode(state.policy)}
+            </pre>
+          </Disclosure>
+        </div>
+      ) : null}
 
       {repair?.kind === "failed" && state.source !== "paste" ? (
         <div className="mt-8 border-t border-line pt-6">{next}</div>

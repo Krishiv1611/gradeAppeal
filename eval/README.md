@@ -7,6 +7,7 @@ Run every command from the repo root. Each test writes one JSON file in `evidenc
 | A | `npx tsx eval/test-a.ts` | yes |
 | B | `npx tsx eval/test-b.ts` | yes |
 | C | `npx tsx eval/test-c.ts` | no |
+| B, one model two ways | `npx tsx eval/versus-plain.ts` | no, it uses a Claude Code sign-in |
 
 The key is `ANTHROPIC_API_KEY` or `OPENROUTER_API_KEY`, in `.env.local`. Without one, A and B say so, exit with code 2 and write nothing. With one, they cost money: each call prints its cost, and the run stops at `--max-usd` (0.50 unless you say otherwise).
 The tests of the tests are part of `npm test`.

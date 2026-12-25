@@ -75,7 +75,7 @@ Full credit after a suspension may be deliberate. The result we ask about is the
 | <img src="media/readme/open.png" width="250" alt="Three students with 50 F, 70 C and 100 A, each with the rule that caused it highlighted in yellow."> | <img src="media/readme/pays.png" width="250" alt="Two ways to fix the rules, each with a crowd of 100 dots showing who is worse or better off."> | <img src="media/readme/exam.png" width="250" alt="Can your rule pass its own example? The rule says D and the example says C."> |
 | Real rules, and the exact words behind each mark | The same 2,000 invented students, old rules against new | The rule gives a D. Its own example says C |
 
-On most findings, you can also change the student and watch the mark move. That runs in code, with no AI call.
+On most findings, you can also change the student and watch the mark move, or open **See the rules as code** to read what the AI turned your sentences into. Both run in your browser, with no AI call.
 
 ## How it works
 
@@ -146,13 +146,23 @@ We wrote the engine twice, separately, from one contract, and ran both on 2,000 
 
 To repeat it, with no key: `npx tsx eval/test-c.ts`
 
-### The AI reading: not proven yet
+### Our method against one plain question
 
-We have no accuracy rate to claim. Our hidden-rules test plants problems in made-up policies and counts what the app finds. We have started it twice and never finished it. The first try stopped after 10 policies, with 5 of 10 problems found. In the second, our spending cap cut many checks short. Of the checks that finished, it did well on "worse conduct, higher mark" (7 of 8) and found none of the "better work, lower grade" or "one student, two grades" problems. The second run is published as it is, in [`test-b.partial.json`](evidence/results/test-b.partial.json).
+We gave the same 40 made-up policies to Claude Sonnet 5.6 two ways: through this app's check, and as one direct question that listed the five kinds of problem to look for.
+
+| | Our method | One plain question |
+|---|---:|---:|
+| Planted problems found | 29 of 30 | **30 of 30** |
+| Reported, but not planted | **1** | 7 |
+| Clean policies left alone | **10 of 10** | 8 of 10 |
+
+**A plain question finds just as much. Ours raised fewer false alarms.** Four of its seven were a real problem given a second label, so the clean policies are the fairer comparison. This is one run, on policies written by templates, and we had tried ten of them on this model before. Everything both sides said is in [`versus-plain.json`](evidence/results/versus-plain.json).
+
+**This is not the live site's score.** The site uses DeepSeek V4.1 Flash, and there the same test is still unfinished. The first try stopped after 10 policies, with 5 of 10 problems found. In the second, our spending cap cut many checks short. Of the checks that finished, it did well on "worse conduct, higher mark" (7 of 8) and found none of the "better work, lower grade" or "one student, two grades" problems. That run is published as it is, in [`test-b.partial.json`](evidence/results/test-b.partial.json).
 
 ### Why not just ask a chatbot?
 
-You can. In our earlier scripts, which are not in this repository, a plain AI that was asked the right question tied with our method at *finding* these problems. Grade Appeal adds what comes next: it runs the same students through the old and new rules, shows who gains and who loses, does the sums exactly, and rejects quotes that aren't in the policy. We have not measured how well a chatbot does those things.
+You can, and it is good at *finding* these problems. Grade Appeal adds what comes next: it runs the same students through the old and new rules, shows who gains and who loses, does the sums exactly, and rejects quotes that aren't in the policy. We have not measured how well a chatbot does those things.
 
 ## Limits
 

@@ -54,6 +54,23 @@ const TESTS: { file: string; name: string; what: string; caution?: string; rows:
     ],
   },
   {
+    file: "versus-plain.json",
+    name: "Our method against one plain question",
+    what: "We gave the same 40 made-up policies to the same AI two ways: through this app's check, and as one direct question that listed the five kinds of problem to look for. Both were scored the same way.",
+    caution: "This compares two methods on Claude Sonnet 5.6. The live site uses a different model, so it does not say how often the live site is right.",
+    rows: [
+      { label: "Problems planted", at: "summary.app.planted" },
+      { label: "Found by our method", at: "summary.app.found" },
+      { label: "Found by the plain question", at: "summary.plain.found" },
+      { label: "Reported by our method, not planted", at: "summary.app.wrong" },
+      { label: "Reported by the plain question, not planted", at: "summary.plain.wrong" },
+      { label: "Clean policies", at: "summary.app.cleanRules" },
+      { label: "Clean policies our method left alone", at: "summary.app.cleanLeftAlone" },
+      { label: "Clean policies the plain question left alone", at: "summary.plain.cleanLeftAlone" },
+      { label: "Policies our method could not search in full", at: "summary.app.couldNotRunFullSearch" },
+    ],
+  },
+  {
     file: "test-c.json",
     name: "A second calculator",
     what: "We wrote the calculator twice, separately, and ran both on the same random policies. Earlier runs found bugs on both sides. We fixed them before this one.",

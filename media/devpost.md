@@ -56,12 +56,13 @@ The app calls DeepSeek V4.1 Flash through OpenRouter, for reading and writing. A
 
 The AI has no tools. Pasted text is treated as data, never as instructions.
 
-**Why not just ask a chatbot?** You can ask a chatbot. In our earlier scripts, which are not in this repository, a plain AI that was asked the right question tied with our method at finding these problems. Grade Appeal adds what comes next. It runs the same invented students through the old and new rules and shows who gains and who loses. Code does the sums with exact fractions and shows every step. A quote that isn't word for word in the policy is rejected. We have not measured how well a chatbot does these three things.
+**Why not just ask a chatbot?** You can, and it is good at finding these problems: in our test below, one plain question found as many as our method did. Grade Appeal adds what comes next. It runs the same invented students through the old and new rules and shows who gains and who loses. Code does the sums with exact fractions and shows every step. A quote that isn't word for word in the policy is rejected. We have not measured how well a chatbot does these three things.
 
 **What we measured**
 
 - **The calculation.** Two calculators, written separately, gave the same answer for all 160,620 results on 2,000 random policies. This tests the calculation, not whether the AI reads a policy correctly. It is the final run: earlier runs found bugs on both sides, and we fixed them first. In the small policies, where the second calculator tried every student, the search left 3 problems out. In all 3 the list was already full, because we show three findings at most.
-- **The AI reading: not proven yet.** We have no accuracy rate to claim. One test plants problems in made-up policies and counts what the app finds. We started it twice and never finished it, because spending limits cut checks short. In the checks that did finish, it was good at "worse conduct, higher mark" and weak at "better work, lower grade" and "one student, two grades". The unfinished run is published as it is, in `evidence/results/test-b.partial.json`.
+- **Our method against one plain question.** We gave 40 made-up policies to Claude Sonnet 5.6 two ways: through our check, and as one direct question that listed what to look for. Our method found 29 of 30 planted problems, raised 1 false alarm and left all 10 clean policies alone. The plain question found all 30, raised 7 false alarms and left 8 of 10 alone. Four of its seven were a real problem given a second label. It is one run, on policies written by templates, and we had tried ten of them on this model before.
+- **The live site's own score: not proven yet.** The live site uses a different model, DeepSeek V4.1 Flash. We started the same test on it twice and never finished, because spending limits cut checks short. In the checks that did finish, it was good at "worse conduct, higher mark" and weak at "better work, lower grade" and "one student, two grades". The unfinished run is published as it is, in `evidence/results/test-b.partial.json`.
 
 > **What this cannot verify**
 >

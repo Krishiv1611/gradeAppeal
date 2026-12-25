@@ -13,4 +13,5 @@
 |---|---|
 | `test-a.json` | `npx tsx eval/test-a.ts` |
 | `test-b.json` | `npx tsx eval/test-b.ts` |
+| `versus-plain.json` | `npx tsx eval/versus-plain.ts` |
 | `test-c.json` | `npx tsx eval/test-c.ts` |

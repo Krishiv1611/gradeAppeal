@@ -36,16 +36,10 @@ The prompts were developed on these texts, so this is not an accuracy result. To
 - A short rule costs a cent or two to check. A full-course policy costs about 5 to 10 cents.
 - Consider a rate limit on `/api/*` in Vercel's firewall.
 
-### 2. Decide on test B (by 1:00)
+### 2. Test B: what we can and can't say
 
-It hides 40 made-up policies, 30 with a planted problem. **It has not been finished, so there is no result to quote.**
-
-- In an unfinished run on DeepSeek it got through 10 rules and found 5 of 10 planted problems. After that, the limit on the AI's answer was raised, because another long policy we tried had hit it.
-- A second run at 00:20 on DeepSeek, capped at $1, spent $0.95 of the shared key and did not finish either. The cap cut calls inside checks, so its totals are not a result. It is saved as `evidence/results/test-b.partial.json`, and the README says so.
-- In the same hour `eval/live-site.ts` passed 4 of 5: "Two meanings" was found, but shown as unsure because no two readings agreed.
-- All 40 with their fixes would cost about $5, so it needs more credit, on the test key: `npx tsx eval/test-b.ts --max-usd 6 --at-once 5`
-- If it finishes, commit `evidence/results/test-b.json`, misses included. `/how` then shows it by itself. Say in the text that an earlier run was started and stopped.
-- **If not, delete the "Hidden formulas" line in `media/devpost.md`.**
+- **Done, on Claude Sonnet 5.6, not the live model:** `evidence/results/versus-plain.json`. Our method found 29 of 30 with 1 false alarm. One plain question to the same AI found 30 of 30 with 7. `/how`, the README and the Devpost text say so.
+- **Not done, on the live model:** both DeepSeek runs of test B were cut short, so there is no score to quote for the live site. Finishing it with fixes would cost about $5: `npx tsx eval/test-b.ts --max-usd 6 --at-once 5`
 
 ### 3. Try it on a real phone, then freeze the code (by 1:15)
 

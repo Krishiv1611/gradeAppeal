@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CheckScreen } from "@/components/check/check-screen";
-import { geminiKey } from "@/lib/ai/provider";
 import type { Sample } from "@/lib/contract";
 import { loadSample } from "./load-sample";
 
@@ -26,5 +25,5 @@ async function Check({ searchParams }: Pick<PageProps<"/check">, "searchParams">
   const loaded = id ? await loadSample(id) : null;
   // The address names the school, so it stays on the server. evidence/sources has it.
   const sample = loaded && { ...loaded, sourceUrl: "" };
-  return <CheckScreen key={id ?? "own"} sample={sample} googleMayKeep={geminiKey() !== null} missingSample={id !== null && sample === null} />;
+  return <CheckScreen key={id ?? "own"} sample={sample} missingSample={id !== null && sample === null} />;
 }

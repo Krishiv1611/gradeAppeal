@@ -37,11 +37,7 @@ export type AiReply = {
   usdIsExact?: boolean;
   tokens?: { in: number; out: number };
 };
-export type Transport = ((request: AiRequest) => Promise<AiReply>) & {
-  hasBackup?: boolean;
-  /** The second model has its own account, so it can answer when the first one's credit is gone. */
-  backupPaysItself?: boolean;
-};
+export type Transport = ((request: AiRequest) => Promise<AiReply>) & { hasBackup?: boolean };
 
 export type AiErrorCode = Extract<ErrorCode, "AI_DOWN" | "BAD_KEY" | "RATE_LIMITED" | "BAD_AI_OUTPUT"> | "STOPPED";
 
@@ -112,8 +108,6 @@ export class Session {
   /** How every call went. Names and times only, never any text. */
   readonly log: CallLog[] = [];
   private readonly models = new Set<string>();
-  /** The first model's credit is gone, so later calls start with the second. */
-  private broke = false;
   private readonly own = new AbortController();
   private readonly signal: AbortSignal;
   private readonly maxCalls: number;
@@ -173,16 +167,14 @@ export class Session {
     const signal = spec.signal ? AbortSignal.any([this.signal, spec.signal]) : this.signal;
     const hasBackup = this.transport.hasBackup === true;
     let room = spec.maxTokens;
-    let backup = this.broke;
+    let backup = false;
     for (let attempt = 1; ; attempt += 1) {
       if (signal.aborted) throw this.abortError(spec.signal);
       if (this.used >= this.maxCalls || !allowed()) {
         throw new AiError("BAD_AI_OUTPUT", attempt === 1 ? SAY.limit : SAY.bad);
       }
       this.used += 1;
-      const final = attempt >= 2 && (backup || !hasBackup);
-      /** The second model is still there to ask. */
-      const other = hasBackup && !backup;
+      const final = backup || (attempt >= 2 && !hasBackup);
 
       const began = Date.now();
       const note = (end: string, reply?: AiReply) =>
@@ -206,11 +198,10 @@ export class Session {
         note(signal.aborted ? "dropped" : error instanceof AiError ? error.code : "too slow");
         if (signal.aborted) throw this.abortError(spec.signal);
         const known = error instanceof AiError ? error : new AiError("AI_DOWN", SAY.slow, true);
-        // No credit left. The second model helps only if it has an account of its own.
+        // No credit left: the second model is paid from the same account.
         const spent = (known.code === "RATE_LIMITED" && !known.transient) || known.code === "BAD_KEY";
-        if (spent && other && this.transport.backupPaysItself) this.broke = backup = true;
-        else if (final || spent || (!other && !known.transient)) throw known;
-        else if (other) backup = true;
+        if (final || spent || (!hasBackup && !known.transient)) throw known;
+        if (hasBackup) backup = true;
         else await this.pause(Math.min(known.retryAfterMs ?? this.retryDelayMs, 10_000));
         continue;
       }
@@ -228,7 +219,7 @@ export class Session {
         }
       } else note(reply.stopReason ?? "unknown", reply);
       if (reply.stopReason === "refusal") {
-        if (final || !other) throw new AiError("BAD_AI_OUTPUT", SAY.declined);
+        if (final || !hasBackup) throw new AiError("BAD_AI_OUTPUT", SAY.declined);
         backup = true;
         continue;
       } else if (reply.stopReason === "max_tokens") room *= 2;

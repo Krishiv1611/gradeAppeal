@@ -52,8 +52,6 @@ function toAiError(status: number, body: string, retryAfter: string | null, own:
   if (limit === "openrouter_in_flight_budget") return new AiError("RATE_LIMITED", SAY.busy, true, retryAfterMs);
   // No credit, or the key's own limit is spent. Trying again won't help.
   if (status === 402 || (status === 403 && limit)) return new AiError(own ? "BAD_KEY" : "RATE_LIMITED", own ? SAY.ownSpent : SAY.spent);
-  // Google's free allowance for the day. It comes back at midnight Pacific time.
-  if (status === 429 && /PerDay/.test(body)) return new AiError("RATE_LIMITED", SAY.spent);
   if (status === 429) return new AiError("RATE_LIMITED", SAY.busy, true, retryAfterMs);
   if (status === 408 || status >= 500) return new AiError("AI_DOWN", SAY.down, true, retryAfterMs);
   return new AiError("AI_DOWN", SAY.down);
@@ -78,19 +76,14 @@ export function requestBody(model: string, request: AiRequest) {
 
 /** `own` is true for a visitor's own key, so that they hear what is wrong with it. */
 export function openRouterTransport(key: string, model: string, own = false): Transport {
-  return chatTransport(`${API}/chat/completions`, key, model, (request) => requestBody(model, request), own);
-}
-
-/** One call to anything that speaks chat completions. */
-export function chatTransport(url: string, key: string, model: string, toBody: (request: AiRequest) => object, own = false): Transport {
   return async (request) => {
     let response: Response;
     let body: string;
     try {
-      response = await fetch(url, {
+      response = await fetch(`${API}/chat/completions`, {
         method: "POST",
         headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-        body: JSON.stringify(toBody(request)),
+        body: JSON.stringify(requestBody(model, request)),
         signal: AbortSignal.any([request.signal, AbortSignal.timeout(CALL_MS)]),
         cache: "no-store",
       });

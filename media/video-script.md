@@ -1,29 +1,73 @@
-# Grade Appeal demo video, FINAL wording (the voice says exactly the quoted words)
+# Grade Appeal demo video: the words you hear
 
-01 HOME, three students. "Same perfect homework. Two days late. Who gets the highest mark?"
-02 HOME, tap Skipped. "The student who came to class gets fifty at most. An F. The one who skipped gets seventy. A C."
-   small: On this homework. Assumes the work earns 100, the teacher accepts the make-up work, the make-up window is open, and there was no prior arrangement.
-03 HOME, tap One more day, same framing, no new transition. "One more day. Came to class: not accepted. Skipped: still seventy. Real school rules. Probably nobody meant this."
-   small: Real rules, US public high school handbook, 2025-26.
-04 HOME, moving line. "Most grading tools check the student's answers. Grade Appeal checks the teacher's rules, on students who don't exist, before a real one gets hurt."
-05 PLAYGROUND, school's own numbers. Big on screen: 837 of 1,111. "Can you fix it? With the school's own numbers, skipping beats coming to class in most of the pairs we tried."
-06 PLAYGROUND, Skipped to 50 percent and the box ticked: 0. Then who loses, 1,008 of 3,333 on screen. "Get stricter with skipping, and that drops to zero. But now a thousand invented students lose marks. So always check who pays."
-07 HANDBOOK CHECK, yellow words, tap No. "The full check shows the exact words at fault. It asks what you meant. Then it offers two fixes."
-08 HANDBOOK CHECK, two fixes. On screen: 479 of 2,000 lose marks / Nobody loses marks, but a deadline goes. "Two thousand invented students try both. One fix takes marks from hundreds of them. The other takes none, but drops a deadline. The teacher chooses."
-   small: Invented students, including some edge cases. Not a prediction about your class.
-09 HANDBOOK CHECK, tap Choose B. "The words change. Then code checks every day again. The gap is closed."
-10 OWN EXAMPLE, answer covered. "This real syllabus prints a worked example. We cover its answer, so the rule sits its own exam. Counting calendar days, the rule gives a D."
-   small: Assumes the free late pass is already used.
-11 OWN EXAMPLE, lift the strip. "The syllabus says a C."
-   small: Counting only class days would give C.
-12 PASTE PAGE, recorded live check. "Now your own rules. Paste them, or open a photo of the handout. We ran these made-up rules live. The rule gives sixty. Its own example says seventy."
-   caption: Live check, recorded earlier. Rules we made up.
-13 TEST RESULTS PAGE, comparison card. "Why not just ask a chatbot? We tested that. Same AI, same forty policies. One plain question raised seven false alarms. Our check raised one. The plain question did find one problem more: thirty, against our twenty-nine."
-   small, on screen for the whole shot: Claude Sonnet 5.6, one run, 40 policies we made up, 30 planted problems. The live site uses a different model.
-14 HOME, chalkboard numbers. "The AI reads. Code works out every invented student's mark. We wrote that calculator twice, and every result matched."
-   small: 813,540 of 813,540. This tests the calculation, not the AI's reading.
-15 TEST RESULTS PAGE, unfinished trial card. "It can still miss things. Our live model's trial isn't finished, so it gets no score. The misses are public."
-16 HANDBOOK CHECK, copy buttons. "Take away the corrected rules, a change memo, or a polite question for your teacher. No login. No student data needed."
-17 END CARD, hold 2.5 s. "Grade Appeal. We test grading rules on students who don't exist, so real ones don't pay for the mistake."
+Watch it: https://youtu.be/Mi28xLnIn9g (2:08).
 
-Every prepared sample keeps its on-screen tag "Prepared in advance, not a live AI run." If a shot can't be filmed in two tries, drop it (order to drop: 15, 10+11) but never drop 13's small print.
+The voice is synthetic (Kokoro). The screens are the live site, showing samples prepared in advance. The students are invented.
+
+## Scene A
+
+Two students hand in the same perfect homework, two days late.  
+One came to class. The other skipped.  
+Guess who gets the better mark.  
+The one who skipped! Seventy, a C.  
+The one who showed up gets fifty at most. That's an F.  
+Make it three days late, and the student who came to class can't hand it in at all.  
+Skipping still gets you seventy.  
+These are real rules, from a real high school handbook.  
+
+## Scene B
+
+Probably nobody meant that.  
+Each sentence looks fine on its own. The trouble starts when they meet.  
+
+## Scene C
+
+So we built Grade Appeal.  
+It tests grading rules on students who don't exist, so real ones don't pay for the mistake.  
+
+## Scene D
+
+Let's try to fix this handbook. Red is every case where skipping wins.  
+If we get stricter with skipping, the red disappears.  
+But look at the price. About a thousand invented students now lose marks.  
+
+## Scene E
+
+So the full check shows the exact words at fault, and asks the teacher what they meant.  
+Then it offers two fixes, and shows who pays for each one.  
+The first takes marks from four hundred and seventy-nine invented students.  
+The second takes none, but the teacher gives up a deadline.  
+The teacher decides. The wording changes, and code checks every day again.  
+
+## Scene F
+
+It also gives your rules an exam.  
+This real syllabus has a worked example. We cover the answer, and work it out from the rule.  
+Counting every day, the rule gives a D.  
+The example says C.  
+
+## Scene G
+
+Couldn't you just ask a chatbot? We tried that.  
+Same AI, same forty policies.  
+One plain question raised seven false alarms. We raised one.  
+To be fair, it also found one problem that we missed.  
+
+## Scene H
+
+And we don't take the AI's word for it.  
+The AI reads the rules. Code works out the students' marks.  
+We wrote that calculator twice, and compared over eight hundred thousand results. They all matched.  
+
+## Scene I
+
+It can still miss things, so we publish our misses, too.  
+
+## Scene J
+
+Now try your own rules. Paste them in, or take a photo of the handout.  
+There's no login, and no student data needed.  
+
+## Scene K
+
+Grade Appeal. Test your rules, before a student does.

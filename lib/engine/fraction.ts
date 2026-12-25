@@ -181,6 +181,11 @@ export function format(q: Q): string {
   const need = decimalsNeeded(q);
   return formatAt(q, need !== null && need <= 4 ? need : 2);
 }
+/** For a line of working. Two places would print a small number as 0, and nobody could follow the next line. */
+export function formatStep(q: Q): string {
+  const text = format(q);
+  return text === "0" ? formatAt(q, 4) : text;
+}
 export function isShownExactly(q: Q): boolean {
   if (q.d < 0) return true;
   const need = decimalsNeeded(q);

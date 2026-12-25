@@ -1,0 +1,214 @@
+{
+ "what": "The numbers the prepared samples show, worked out again by the second engine.",
+ "command": "npx tsx eval/samples.ts",
+ "at": "2026-12-25T21:10:11.217Z",
+ "handbook": {
+  "everyStudent": {
+   "students": 3333,
+   "evaluations": 3333,
+   "agreed": 3333
+  },
+  "homePage": {
+   "twoDaysLate": [
+    {
+     "student": {
+      "work_mark": 100,
+      "days_late": 2,
+      "status": "came_to_class"
+     },
+     "shown": "50",
+     "secondEngine": "50"
+    },
+    {
+     "student": {
+      "work_mark": 100,
+      "days_late": 2,
+      "status": "unexcused"
+     },
+     "shown": "70",
+     "secondEngine": "70"
+    },
+    {
+     "student": {
+      "work_mark": 100,
+      "days_late": 2,
+      "status": "suspended"
+     },
+     "shown": "100",
+     "secondEngine": "100"
+    }
+   ],
+   "threeDaysLate": [
+    {
+     "student": {
+      "work_mark": 100,
+      "days_late": 3,
+      "status": "came_to_class"
+     },
+     "shown": "Not accepted",
+     "secondEngine": "not accepted"
+    },
+    {
+     "student": {
+      "work_mark": 100,
+      "days_late": 3,
+      "status": "unexcused"
+     },
+     "shown": "70",
+     "secondEngine": "70"
+    },
+    {
+     "student": {
+      "work_mark": 100,
+      "days_late": 3,
+      "status": "suspended"
+     },
+     "shown": "100",
+     "secondEngine": "100"
+    }
+   ]
+  },
+  "fixes": [
+   {
+    "fix": "lower",
+    "students": 2000,
+    "changed": 479,
+    "gain": 0,
+    "lose": 479,
+    "nowRefused": 460,
+    "nowAccepted": 0,
+    "notCompared": 0,
+    "appSays": {
+     "students": 2000,
+     "changed": 479,
+     "gain": 0,
+     "lose": 479,
+     "nowRefused": 460,
+     "nowAccepted": 0,
+     "notCompared": 0
+    },
+    "largestGain": null,
+    "largestLoss": "20",
+    "exampleStudentsChecked": 101,
+    "sides": [
+     {
+      "student": {
+       "work_mark": 100,
+       "days_late": 2,
+       "status": "came_to_class"
+      },
+      "shown": "50",
+      "secondEngine": "50"
+     },
+     {
+      "student": {
+       "work_mark": 100,
+       "days_late": 2,
+       "status": "unexcused"
+      },
+      "shown": "50",
+      "secondEngine": "50"
+     },
+     {
+      "student": {
+       "work_mark": 100,
+       "days_late": 2,
+       "status": "suspended"
+      },
+      "shown": "100",
+      "secondEngine": "100"
+     }
+    ],
+    "skippedBeatsCame": {
+     "before": 837,
+     "after": 0
+    }
+   },
+   {
+    "fix": "raise",
+    "students": 2000,
+    "changed": 502,
+    "gain": 502,
+    "lose": 0,
+    "nowRefused": 0,
+    "nowAccepted": 467,
+    "notCompared": 0,
+    "appSays": {
+     "students": 2000,
+     "changed": 502,
+     "gain": 502,
+     "lose": 0,
+     "nowRefused": 0,
+     "nowAccepted": 467,
+     "notCompared": 0
+    },
+    "largestGain": "20",
+    "largestLoss": null,
+    "exampleStudentsChecked": 101,
+    "sides": [
+     {
+      "student": {
+       "work_mark": 100,
+       "days_late": 2,
+       "status": "came_to_class"
+      },
+      "shown": "70",
+      "secondEngine": "70"
+     },
+     {
+      "student": {
+       "work_mark": 100,
+       "days_late": 2,
+       "status": "unexcused"
+      },
+      "shown": "70",
+      "secondEngine": "70"
+     },
+     {
+      "student": {
+       "work_mark": 100,
+       "days_late": 2,
+       "status": "suspended"
+      },
+      "shown": "100",
+      "secondEngine": "100"
+     }
+    ],
+    "skippedBeatsCame": {
+     "before": 837,
+     "after": 0
+    }
+   }
+  ]
+ },
+ "ukPolicy": [
+  {
+   "reading": "5% of the maximum mark",
+   "student": {
+    "work_mark": 67,
+    "deductions": 4
+   },
+   "shown": "47",
+   "secondEngine": "47"
+  },
+  {
+   "reading": "5% of the mark achieved",
+   "student": {
+    "work_mark": 67,
+    "deductions": 4
+   },
+   "shown": "53.6",
+   "secondEngine": "268/5"
+  }
+ ],
+ "clean": {
+  "students": 1111,
+  "evaluations": 1111,
+  "agreed": 1111,
+  "problemsFound": 0
+ },
+ "notCovered": {
+  "own-example": "It uses letter grades and has no typed policy, so there is nothing for code to work out again."
+ },
+ "disagreements": []
+}

@@ -193,3 +193,17 @@ Nobody checked whether an example agrees with its rule. Whoever tunes prompts sh
 - 09: the first example gives a total of grade points. The later GPA example is outside the passage.
 - 15: one example in several stages, so the final result is used.
 - 19: the example does not state one of its conditions. `situation` says so.
+
+## Read again on 26 December 2026
+
+The texts were kept on another computer, so all 20 addresses were read again (plain `curl` with its own identity, one request each) and turned into text by script (`pdftotext -table`, an HTML script, mammoth). The passages, example quotes, stated answers and situations were taken again by an AI agent (Claude Sonnet 5.6) under `RULE.md`, so they may differ from the first set. All 20 addresses could be read.
+
+Test A was run once (Claude Sonnet 5.6, medium effort, Claude Code plan). No call failed. Nothing was changed or run again after seeing the results.
+
+Choices and faults seen afterwards:
+
+- 02: the hidden part included the prose that states which module is dropped, not only the calculation and result. This differs from the first reading and very likely caused the mismatch.
+- 06: the whole policy is over the limit, so the passage starts late and loses the "Standard penalty" section. The same rule is still there in the annex table and footnote.
+- 14: the hidden example includes the only explanation of how a P grade counts.
+- 15: the situation asks for the "honours level classification average", which can be read as the H level average.
+- The agent that wrote the situations had seen the examples and answers, and is the same model that was tested.

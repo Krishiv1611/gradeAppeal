@@ -1,0 +1,294 @@
+{
+  "test": "A",
+  "what": "Real policies with a worked example. The example was hidden, the answer worked out from the remaining rules and compared with the school's.",
+  "command": "npx tsx eval/test-a.ts --claude-code",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "at": "2026-12-25T21:14:26.305Z",
+  "usd": 0,
+  "summary": {
+    "policies": 20,
+    "match": 12,
+    "unclear": 2,
+    "mismatch": 5,
+    "uncompared": 1,
+    "failed": 0,
+    "answerFullyHidden": {
+      "policies": 18,
+      "match": 10,
+      "unclear": 2,
+      "mismatch": 5,
+      "uncompared": 1,
+      "failed": 0
+    },
+    "answerAppearsElsewhere": {
+      "policies": 2,
+      "match": 2,
+      "unclear": 0,
+      "mismatch": 0,
+      "uncompared": 0,
+      "failed": 0
+    },
+    "filesNotUsable": 0,
+    "aiCalls": 20
+  },
+  "labels": [
+    "disagreement",
+    "rule leaves something out",
+    "our error"
+  ],
+  "howToLabel": "Read the policy at sourceUrl, then fill in `label` on every case that has one. Publish all three counts.",
+  "cases": [
+    {
+      "id": "01",
+      "sourceUrl": "https://www.bristol.ac.uk/media-library/sites/academic-quality/documents/taught-code/annexes/calculating-marks-25-26.pdf",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student on an integrated MSci undergraduate programme takes a notional Level 4-6 unit (pass mark 40/100) assessed by an essay (40%), an unseen written exam (40%) and an oral presentation (20%). All are marked on the 0-100 scale. The student scores 68 for the essay, 59 for the written exam and 72 for the oral presentation. What is the final unit mark?",
+      "stated": "65",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "65.2"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "02",
+      "sourceUrl": "https://warwick.ac.uk/fac/sci/maths/currentstudents/ughandbook/course-specifications/introduction/worked_example.pdf",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student's first-year results (module, CATS, mark): MA124 (core) 10, 90; MA132 (core) 10, 80; MA139 (core) 15, 40; MA141 (core) 10, 75; MA144 (core) 10, 60; MA146 (core) 10, 80; MA150 (core) 15, 45; MA151 (core) 10, 80; ST120 (core) 10, 70; ST121 (optional) 10, 90; PH136 (optional) 15, 60; GD100 (optional) 15, 50. What is the student's end-of-first-year mark?",
+      "stated": "67.4",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "65.5"
+      ],
+      "outcome": "mismatch",
+      "label": ""
+    },
+    {
+      "id": "03",
+      "sourceUrl": "https://www.montgomeryschoolsmd.org/siteassets/schools/high-schools/a-j/blakehs/uploadedfiles/staff/finalgradecalc.pdf",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "In a course with a final exam, a student's Quarter 1 grade is C, Quarter 2 grade is B and Exam grade is E. What is the Semester Grade?",
+      "stated": "C",
+      "answerAppearsElsewhere": true,
+      "computed": [
+        "C"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "04",
+      "sourceUrl": "https://www.nottingham.ac.uk/qualitymanual/assessment-awards-and-deg-classification/pol-penalties-for-late-submission.aspx",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A piece of coursework has an original mark of 67%. It is submitted late, without an approved extenuating circumstances claim, within the first 24 hours after the deadline. What is the mark?",
+      "stated": "62%",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "62",
+        "63.65"
+      ],
+      "outcome": "unclear",
+      "label": ""
+    },
+    {
+      "id": "05",
+      "sourceUrl": "https://www.swinburne.edu.au/student-login/understanding-your-results/late-penalties",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student achieves 36/40 for an assessment task, but the task was submitted three days late, with no approved extension or special consideration. What is the student's final mark?",
+      "stated": "30/40",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "30/40"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "06",
+      "sourceUrl": "https://www.reading.ac.uk/cqsd/-/media/project/functions/cqsd/documents/qap/penaltiesforlatesubmission.pdf",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A piece of coursework contributes 25% of a Part 3 20-credit module. The deadline is Thursday at 12 noon. The work is marked out of 100 and has been marked as 64. It is submitted at 11am on Friday, with no extension. What is the mark for the assignment?",
+      "stated": "54",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "54"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "07",
+      "sourceUrl": "https://www.cps.edu/sites/cps-policy-rules/policies/600/605/605-13/",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A high school student takes five courses, each with 0.50 potential credit: American Literature (grade A), United States History (B), Chemistry (C), Geometry (C) and Spanish II (B). What is the student's standard GPA?",
+      "stated": "2.80",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "2.8"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "08",
+      "sourceUrl": "https://sfusd.edu/vi/node/7699",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student has these course grades: World Lit. 1, A, 5 credits attempted; Algebra 1, C, 5 credits attempted; PE 1, C, 5 credits attempted. What is the GPA?",
+      "stated": "2.66",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "2.67"
+      ],
+      "outcome": "mismatch",
+      "label": ""
+    },
+    {
+      "id": "09",
+      "sourceUrl": "https://dcps.dc.gov/sites/default/files/dc/sites/dcps/publication/attachments/Calculating%20High%20School%20GPAs_SY23-24_FINAL_0.pdf",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student's courses (course, credit, mark): E37 Honors English 3, 1.0, B; HC8 US Government, 0.5, A; SB9 AP Biology Part A, 0.5, B; VP3 Programming 1, 1.0, C+; U14 Bach to Rap, 0.5, B-; M41 Algebra 2, 1.0, F; P24 Personal Fitness, 0.5, C-; L13 French 3, 1.0, A-. What is the total of computed grade points for these courses?",
+      "stated": "15.7",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "15.7"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "10",
+      "sourceUrl": "https://www.csulb.edu/student-affairs/university-outreach-school-relations/calculating-your-gpa",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student has 5 units of A, 10 units of B, 2 units of C, 1 unit of D and 1 unit of F, none of them in honors courses. What is the GPA?",
+      "stated": "2.89",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "2.89",
+        "55"
+      ],
+      "outcome": "unclear",
+      "label": ""
+    },
+    {
+      "id": "11",
+      "sourceUrl": "https://www.odu.edu/academics/academic-records/grades/gpa-calculator",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "In a single semester a student takes five subjects (semester hours, grade): 1st 4 hours, A; 2nd 3 hours, B; 3rd 3 hours, C; 4th 3 hours, D; 5th 2 hours, F. What is the GPA?",
+      "stated": "2.26",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "2.00"
+      ],
+      "outcome": "mismatch",
+      "label": ""
+    },
+    {
+      "id": "12",
+      "sourceUrl": "https://advising.utah.edu/academic-standards/calculation.php",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student takes three classes: 4 hours with a grade of A, 3 hours with a grade of B+, and 5 hours with a grade of C. What is the GPA?",
+      "stated": "2.99",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "2.992"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "13",
+      "sourceUrl": "https://vpaa.unt.edu/advising/gpa/calculations.html",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student takes: HIST 2620, grade A, 3 credit hours attempted; ENGL 1310, B, 3; MATH 1710, C, 4; THEA 1340, D, 3; PSCI 1040, F, 3. What is the G.P.A.?",
+      "stated": "2.00",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "2.00"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "14",
+      "sourceUrl": "https://www.wcupa.edu/registrar/gpa.aspx",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student has six courses (credit hours, grade): 1st 3.0, A; 2nd 3.0, C+; 3rd 4.0, B-; 4th 2.0, F; 5th 3.0, A-; 6th a 3 credit course, P. What is the GPA for these six courses?",
+      "stated": "2.71",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "2.26"
+      ],
+      "outcome": "mismatch",
+      "label": ""
+    },
+    {
+      "id": "15",
+      "sourceUrl": "https://www.hud.ac.uk/media/assets/document/registry/studentinformation/Honoursleveldegreecalculation.pdf",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student's graded Intermediate (I) level modules, all passed (code, credit value, mark): AIB1234 20 credits, 67; AIB2345 30 credits, 65; AIB3456 30 credits, 42; AIB4567 40 credits, 41. Graded Honours (H) level modules, all passed: AHB9876 40 credits, 71; AHB8765 20 credits, 68; AHB7654 20 credits, 67; AHB4567 40 credits, 49. What is the honours level classification average?",
+      "stated": "61.37%",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "65.20"
+      ],
+      "outcome": "mismatch",
+      "label": ""
+    },
+    {
+      "id": "16",
+      "sourceUrl": "https://www.GOODWIN.EDU/files/docs/policies/grade-rounding-policy.pdf",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "In an ordinary Goodwin course (not a core course of a selective admissions program), a grade comes to 82.3. What is it rounded to?",
+      "stated": "82",
+      "answerAppearsElsewhere": true,
+      "computed": [
+        "82"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "17",
+      "sourceUrl": "https://students.brunel.ac.uk/documents/Policies/Rounding-Policy.pdf",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "An element of assessment has two equally weighted sub-elements with marks of 52 and 63. What is the overall assessment mark?",
+      "stated": "57.5",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "57.5"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "18",
+      "sourceUrl": "https://www.slchconline.com/pluginfile.php/63940/block_html/content/Final%20Course%20Grades%20-%20Rounding%20%20%286%29.docx",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student's final calculated course percentage is 79.1%. What is it rounded to before the letter grade is assigned?",
+      "stated": "79%",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "79"
+      ],
+      "outcome": "match"
+    },
+    {
+      "id": "19",
+      "sourceUrl": "https://lboro.ac.uk/students/handbook/assessments/progression/reassessment/ug/",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "A student has achieved 100 credits and also has a 20 credit module in which they have achieved 30%. The example does not say which programme they are on or what that programme requires. Do they have the option to resit the 20 credit module?",
+      "stated": "do not have the option to resit the 20 credit module",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "No"
+      ],
+      "outcome": "uncompared",
+      "label": ""
+    },
+    {
+      "id": "20",
+      "sourceUrl": "https://warwick.ac.uk/fac/sci/wmg/globalcontent/general/postmodulework/groupassessment",
+      "retrievedAt": "2026-12-25T21:11:47Z",
+      "situation": "For a groupwork assessment submission where the peer assessed mark forms 20% of the total mark, the overall (base) mark given is 60%. Based on the peer assessment scores, the calculated contribution grade is 70% for Student A and 50% for Student B. What is the final assessment mark for Student A?",
+      "stated": "62%",
+      "answerAppearsElsewhere": false,
+      "computed": [
+        "62"
+      ],
+      "outcome": "match"
+    }
+  ],
+  "notUsable": []
+}

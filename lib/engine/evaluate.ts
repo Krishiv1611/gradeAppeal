@@ -6,7 +6,7 @@
  */
 import type { Cond, Expr, Field, Outcome, Policy, Reading, Span, Student } from "../contract";
 import {
-  NOT_ACCEPTED, add, cmp, format, fromNumber, inverse, isShownExactly, isUndecided, isRefused, mul, notAccepted, round, sub, toFrac, undecided,
+  NOT_ACCEPTED, add, cmp, format, formatStep, fromNumber, inverse, isShownExactly, isUndecided, isRefused, mul, notAccepted, round, sub, toFrac, undecided,
   type Q, type Undecided,
 } from "./fraction";
 
@@ -213,9 +213,9 @@ type Walk = {
   notTaken: Span[];
 };
 
-const shown = (q: Q) => (cmp(q, { n: 0, d: 1, b: null }) < 0 ? `(${format(q)})` : format(q));
+const shown = (q: Q) => (cmp(q, { n: 0, d: 1, b: null }) < 0 ? `(${formatStep(q)})` : formatStep(q));
 /** "≈" when anything on the line had to be shortened, because then it cannot be redone exactly by hand. */
-const equals = (q: Q, ...from: Q[]) => `${[q, ...from].every(isShownExactly) ? "=" : "≈"} ${format(q)}`;
+const equals = (q: Q, ...from: Q[]) => `${[q, ...from].every(isShownExactly) ? "=" : "≈"} ${formatStep(q)}`;
 
 function walkExpr(e: Expr, w: Walk): Why<Q> {
   switch (e.op) {
@@ -257,10 +257,10 @@ function walkExpr(e: Expr, w: Walk): Why<Q> {
       }
       const lower = e.op === "min";
       const winner = parts.reduce((a, b) => ((lower ? cmp(b.v, a.v) < 0 : cmp(b.v, a.v) > 0) ? b : a));
-      const names = parts.map((p) => format(p.v));
+      const names = parts.map((p) => formatStep(p.v));
       const list = `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
       const word = parts.length === 2 ? (lower ? "lower" : "higher") : lower ? "lowest" : "highest";
-      lines.push(`The ${word} of ${list} is ${format(winner.v)}`);
+      lines.push(`The ${word} of ${list} is ${formatStep(winner.v)}`);
       return { v: winner.v, spans: winner.spans, lines };
     }
     case "sub": {

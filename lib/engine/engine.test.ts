@@ -76,6 +76,9 @@ describe("evaluateReading", () => {
     const third = value(policy([work], { op: "div", a: ref("work_mark"), by: 3 }), { work_mark: 200 });
     expect(third.value).toEqual({ n: 200n, d: 3n });
     expect(third.steps).toEqual(["200 ÷ 3 ≈ 66.67"]);
+    // A small number is never printed as 0 in the working.
+    const small = value(policy([work], { op: "div", a: ref("work_mark"), by: 900 }), { work_mark: 1 });
+    expect(small.steps).toEqual(["1 ÷ 900 ≈ 0.0011"]);
   });
 
   it("agrees with the fast evaluator on random policies", () => {

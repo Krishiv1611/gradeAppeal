@@ -14,7 +14,8 @@ const EXE = process.env.CLAUDE_EXE ?? "claude";
 
 export type PlanUse = { calls: number; failed: number; models: Set<string>; /** The plan's limit was reached. What follows is missing data. */ spent: boolean };
 
-export function claudeCode(model: string): { transport: Transport; use: PlanUse } {
+/** `effort` overrides what each call asks for. */
+export function claudeCode(model: string, effort?: "low" | "medium" | "high"): { transport: Transport; use: PlanUse } {
   const use: PlanUse = { calls: 0, failed: 0, models: new Set(), spent: false };
   // An empty folder, so that no project files or instructions reach the model.
   const cwd = mkdtempSync(join(tmpdir(), "grade-appeal-"));
@@ -24,7 +25,7 @@ export function claudeCode(model: string): { transport: Transport; use: PlanUse 
       use.calls += 1;
       const fail = (error: AiError) => { use.failed += 1; reject(error); };
       const child = spawn(EXE, [
-        "-p", "--safe-mode", "--model", model, "--effort", request.effort, "--tools", "", "--strict-mcp-config", "--no-session-persistence",
+        "-p", "--safe-mode", "--model", model, "--effort", effort ?? request.effort, "--tools", "", "--strict-mcp-config", "--no-session-persistence",
         "--system-prompt", SYSTEM, "--output-format", "json", "--json-schema", JSON.stringify(request.schema),
       ], { cwd, env: { ...process.env, CLAUDE_CODE_MAX_OUTPUT_TOKENS: String(request.maxTokens) }, signal: request.signal, windowsHide: true });
       let out = "";

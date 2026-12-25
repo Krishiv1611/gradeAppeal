@@ -3,10 +3,14 @@
  *
  *   npx tsx eval/test-c.ts [--seed 20261225] [--policies 2000] [--students 60]
  *
- * Writes evidence/results/test-c.json. Exits 1 if anything disagreed.
+ * Writes evidence/results/test-c.json, or the file named by --out. Exits 1 if anything disagreed.
+ *
+ *   npx tsx eval/test-c.ts --sum a.json b.json ...
+ *
+ * Adds up runs with other seeds into evidence/results/test-c-repeat.json.
  * The only file here that touches lib/engine, and only through its public functions.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { FindingSchema, MAX_FINDINGS, PolicySchema, type EngineApi, type Expr, type Finding, type FindingType, type Outcome, type Policy, type Student, type WhoPays } from "../lib/contract";
 import * as firstEngine from "../lib/engine";
 import { whoPaysStudents } from "../lib/engine/who-pays";
@@ -15,6 +19,47 @@ import { ALTERNATIVES, compilePolicy, DEFAULT, gapsMet, type Answer, type Conven
 import { makePolicy, nudge, rng, studentsFor } from "./second-engine/generate";
 import { COUNTS, effectOf, policyAnswer, recount } from "./second-engine/recount";
 import { compare, fromNumber } from "./second-engine/rational";
+
+const sumAt = process.argv.indexOf("--sum");
+if (sumAt >= 0) {
+  const files = process.argv.slice(sumAt + 1);
+  if (!files.length) throw new Error("--sum needs the result files of the runs to add up");
+  const runs = files.map((f) => JSON.parse(readFileSync(f, "utf8")));
+  if (new Set(runs.map((r) => r.seed)).size !== runs.length) throw new Error("--sum: the same seed twice");
+  const line = (r: (typeof runs)[number]) => ({
+    seed: r.seed as number, policies: r.policies as number, evaluations: r.evaluations as number, agreed: r.agreed as number,
+    disagreements: r.disagreements.total as number,
+    findingsReported: r.search.findingsTotal as number, findingsNotConfirmed: r.search.findingsNotConfirmed as number,
+    printedSumsChecked: r.search.printedSteps.sumsChecked as number, printedSumsWrong: r.search.printedSteps.wrong as number,
+    saidExhaustiveButWasNot: r.search.saidExhaustiveButWasNot as number, gapListsWrong: r.gapLists.wrong as number,
+    whoPaysStudents: r.whoPays.students as number, whoPaysWrong: r.whoPays.wrong as number,
+    smallPoliciesEveryStudentTried: r.everyStudentTried.policies as number,
+    problemsExisting: r.everyStudentTried.problemsExisting as number, problemsReported: r.everyStudentTried.problemsReported as number,
+    missed: r.everyStudentTried.missed as number, missedBecauseListWasFull: r.everyStudentTried.missedBecauseListWasFull as number,
+  });
+  const perSeed = runs.map(line);
+  const totals = perSeed.slice(1).reduce((t, x) => {
+    for (const k of Object.keys(t) as (keyof typeof t)[]) t[k] += x[k];
+    return t;
+  }, { ...perSeed[0] });
+  const { seed: _seed, ...total } = totals;
+  const firstFew = runs.flatMap((r) => ["disagreements", "findingsNotConfirmed", "wrongSteps", "wrongWhoPays", "wrongGaps", "falseExhaustive"]
+    .flatMap((kind) => r.details[kind].slice(0, 3).map((found: unknown) => ({ seed: r.seed as number, kind, found })))).slice(0, 10);
+  mkdirSync("evidence/results", { recursive: true });
+  writeFileSync("evidence/results/test-c-repeat.json", JSON.stringify({
+    test: "C, repeated",
+    what: "Test C run again with other seeds, chosen before the runs, and added up.",
+    commands: runs.map((r) => r.command as string),
+    seeds: perSeed.map((x) => x.seed),
+    at: new Date().toISOString(),
+    ...total,
+    perSeed,
+    firstFew,
+  }, null, 1) + "\n");
+  console.log(JSON.stringify({ ...total, perSeed, firstFew }, null, 1));
+  const wrong = total.disagreements + total.findingsNotConfirmed + total.printedSumsWrong + total.whoPaysWrong + total.gapListsWrong + total.saidExhaustiveButWasNot;
+  process.exit(wrong ? 1 : 0);
+}
 
 const engine: Pick<EngineApi, "evaluateReading" | "searchPolicy" | "whoPays"> = firstEngine;
 const arg = (name: string, fallback: number) => {
@@ -29,7 +74,10 @@ const STUDENTS = arg("students", 60);
 const BRUTE_LIMIT = 4000;
 const FULL_RUN = POLICIES >= 2000 && STUDENTS >= 60;
 /** A smaller run is never the published result: /how reads test-c.json only. */
-const OUT = FULL_RUN ? "evidence/results/test-c.json" : "evidence/results/test-c.partial.json";
+const outAt = process.argv.indexOf("--out");
+const outFile = outAt < 0 ? undefined : process.argv[outAt + 1];
+if (outAt >= 0 && !outFile) throw new Error("--out needs a file");
+const OUT = outFile ?? (FULL_RUN ? "evidence/results/test-c.json" : "evidence/results/test-c.partial.json");
 
 const printFirst = (o: Outcome) => o.kind === "undecided" ? `undecided (${o.why})` : o.kind === "not_accepted" ? "not accepted"
   : `${o.value.n}${o.value.d === 1n ? "" : `/${o.value.d}`}${o.passed === undefined ? "" : o.passed ? " pass" : " fail"}`;

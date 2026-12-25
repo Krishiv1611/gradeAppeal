@@ -46,7 +46,7 @@ type Row = {
 
 const PLAN_MODEL = "claude-sonnet-5-6";
 const { transport, spent, models } = process.argv.includes("--claude-code")
-  ? { transport: claudeCode(PLAN_MODEL).transport, spent: () => 0, models: () => [PLAN_MODEL] }
+  ? { transport: claudeCode(PLAN_MODEL, "medium").transport, spent: () => 0, models: () => [PLAN_MODEL] }
   : meterOrExit("A");
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : undefined;
 const FULL = "evidence/results/test-a.json";
@@ -115,7 +115,7 @@ mkdirSync("evidence/results", { recursive: true });
 writeFileSync(OUT, JSON.stringify({
   test: "A",
   what: "Real policies with a worked example. The example was hidden, the answer worked out from the remaining rules and compared with the school's.",
-  command: `npx tsx eval/test-a.ts${process.argv.includes("--claude-code") ? " --claude-code" : ""}`, model: models().join(", ") || "none answered", at: new Date().toISOString(),
+  command: `npx tsx eval/test-a.ts${process.argv.includes("--claude-code") ? " --claude-code" : ""}`, model: models().join(", ") || "none answered", ...(process.argv.includes("--claude-code") ? { effort: "medium" } : {}), at: new Date().toISOString(),
   usd: Number(spent().toFixed(4)),
   ...(only || limited ? { partial: only ? `Only ${only} was run.` : "A spending or rate limit stopped some calls." } : {}),
   summary, labels: LABELS, howToLabel: "Read the policy at sourceUrl, then fill in `label` on every case that has one. Publish all three counts.",

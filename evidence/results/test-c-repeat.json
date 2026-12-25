@@ -1,0 +1,530 @@
+{
+ "test": "C, repeated",
+ "what": "Test C run again with other seeds, chosen before the runs, and added up.",
+ "commands": [
+  "npx tsx eval/test-c.ts --seed 101 --policies 2000 --students 60",
+  "npx tsx eval/test-c.ts --seed 102 --policies 2000 --students 60",
+  "npx tsx eval/test-c.ts --seed 103 --policies 2000 --students 60",
+  "npx tsx eval/test-c.ts --seed 104 --policies 2000 --students 60"
+ ],
+ "seeds": [
+  101,
+  102,
+  103,
+  104
+ ],
+ "at": "2026-12-25T21:21:53.778Z",
+ "policies": 8000,
+ "evaluations": 652920,
+ "agreed": 652920,
+ "disagreements": 0,
+ "findingsReported": 7499,
+ "findingsNotConfirmed": 2,
+ "printedSumsChecked": 68014,
+ "printedSumsWrong": 0,
+ "saidExhaustiveButWasNot": 0,
+ "gapListsWrong": 0,
+ "whoPaysStudents": 2148398,
+ "whoPaysWrong": 1,
+ "smallPoliciesEveryStudentTried": 4626,
+ "problemsExisting": 3279,
+ "problemsReported": 3268,
+ "missed": 11,
+ "missedBecauseListWasFull": 11,
+ "perSeed": [
+  {
+   "seed": 101,
+   "policies": 2000,
+   "evaluations": 164640,
+   "agreed": 164640,
+   "disagreements": 0,
+   "findingsReported": 1905,
+   "findingsNotConfirmed": 0,
+   "printedSumsChecked": 17591,
+   "printedSumsWrong": 0,
+   "saidExhaustiveButWasNot": 0,
+   "gapListsWrong": 0,
+   "whoPaysStudents": 534870,
+   "whoPaysWrong": 0,
+   "smallPoliciesEveryStudentTried": 1170,
+   "problemsExisting": 866,
+   "problemsReported": 862,
+   "missed": 4,
+   "missedBecauseListWasFull": 4
+  },
+  {
+   "seed": 102,
+   "policies": 2000,
+   "evaluations": 162420,
+   "agreed": 162420,
+   "disagreements": 0,
+   "findingsReported": 1799,
+   "findingsNotConfirmed": 2,
+   "printedSumsChecked": 16247,
+   "printedSumsWrong": 0,
+   "saidExhaustiveButWasNot": 0,
+   "gapListsWrong": 0,
+   "whoPaysStudents": 537628,
+   "whoPaysWrong": 1,
+   "smallPoliciesEveryStudentTried": 1166,
+   "problemsExisting": 788,
+   "problemsReported": 786,
+   "missed": 2,
+   "missedBecauseListWasFull": 2
+  },
+  {
+   "seed": 103,
+   "policies": 2000,
+   "evaluations": 162540,
+   "agreed": 162540,
+   "disagreements": 0,
+   "findingsReported": 1925,
+   "findingsNotConfirmed": 0,
+   "printedSumsChecked": 17633,
+   "printedSumsWrong": 0,
+   "saidExhaustiveButWasNot": 0,
+   "gapListsWrong": 0,
+   "whoPaysStudents": 546080,
+   "whoPaysWrong": 0,
+   "smallPoliciesEveryStudentTried": 1122,
+   "problemsExisting": 800,
+   "problemsReported": 798,
+   "missed": 2,
+   "missedBecauseListWasFull": 2
+  },
+  {
+   "seed": 104,
+   "policies": 2000,
+   "evaluations": 163320,
+   "agreed": 163320,
+   "disagreements": 0,
+   "findingsReported": 1870,
+   "findingsNotConfirmed": 0,
+   "printedSumsChecked": 16543,
+   "printedSumsWrong": 0,
+   "saidExhaustiveButWasNot": 0,
+   "gapListsWrong": 0,
+   "whoPaysStudents": 529820,
+   "whoPaysWrong": 0,
+   "smallPoliciesEveryStudentTried": 1168,
+   "problemsExisting": 825,
+   "problemsReported": 822,
+   "missed": 3,
+   "missedBecauseListWasFull": 3
+  }
+ ],
+ "firstFew": [
+  {
+   "seed": 102,
+   "kind": "findingsNotConfirmed",
+   "found": {
+    "policyIndex": 1645,
+    "finding": {
+     "id": "drop-f532104e7075a379",
+     "type": "DROP",
+     "headline": "Maya handed the work in on time instead of 1 day late. The result fell from 1.25 to 0.",
+     "situation": "The work earned 100 marks. Only this differs: days late.",
+     "sides": [
+      {
+       "label": "Days late: 1 day",
+       "result": "1.25",
+       "passes": true,
+       "student": {
+        "work_mark": 100,
+        "days_late": 1
+       },
+       "spans": [
+        {
+         "quote": "the number 0.42 in place 26",
+         "start": 26,
+         "end": 53
+        },
+        {
+         "quote": "the number 0.5 in place 55",
+         "start": 55,
+         "end": 81
+        }
+       ],
+       "steps": [
+        "The lowest of 0.42, 100, 1 and 1 is 0.42",
+        "0.5 × 1 = 0.5",
+        "1 ÷ 3 ≈ 0.33",
+        "0.42 + 0.5 + 0.33 ≈ 1.25",
+        "Mark for the work (100) is at least 20",
+        "The lowest of 1, 100 and 100 is 1",
+        "1 is less than 4, so this is a pass"
+       ]
+      },
+      {
+       "label": "Days late: 0 days",
+       "result": "0",
+       "passes": true,
+       "student": {
+        "work_mark": 100,
+        "days_late": 0
+       },
+       "spans": [
+        {
+         "quote": "the number 0.5 in place 55",
+         "start": 55,
+         "end": 81
+        }
+       ],
+       "steps": [
+        "The lowest of 0.42, 100, 0 and 0 is 0",
+        "0.5 × 0 = 0",
+        "0 ÷ 3 = 0",
+        "0 + 0 + 0 = 0",
+        "Mark for the work (100) is at least 20",
+        "The lowest of 0, 100 and 100 is 0",
+        "0 is less than 4, so this is a pass"
+       ]
+      }
+     ],
+     "question": "Should handing work in earlier ever lower the result?",
+     "choices": [
+      {
+       "id": "no",
+       "label": "No",
+       "wishes": [
+        {
+         "id": "lower",
+         "label": "Lower the student who was 1 day late",
+         "wanted": "Handing work in earlier must never lower the result when everything else is the same. Fix it by lowering students like the one who was 1 day late, who now get more than they should. Do not change anything for students like the one who was on time."
+        },
+        {
+         "id": "raise",
+         "label": "Raise the student who was on time",
+         "wanted": "Handing work in earlier must never lower the result when everything else is the same. Fix it by raising students like the one who was on time, who now get less than they should. Do not lower anyone."
+        }
+       ],
+       "wanted": "Handing work in earlier must never lower the result when everything else is the same. Right now, 1 day gives 1.25 but 0 days gives 0, for example here: The work earned 100 marks. Every other student must keep exactly the same result as now."
+      },
+      {
+       "id": "intended",
+       "label": "Yes, that's intended",
+       "wanted": null
+      }
+     ],
+     "assumptions": [
+      "Assumes 4 for a number the rules do not state."
+     ],
+     "harm": 25.07,
+     "agreed": true
+    },
+    "why": "printed results 1.25 / 0 are not what the rules give: 1 pass vs 0 pass"
+   }
+  },
+  {
+   "seed": 102,
+   "kind": "findingsNotConfirmed",
+   "found": {
+    "policyIndex": 1645,
+    "finding": {
+     "id": "split-58abefc427f1850f",
+     "type": "SPLIT",
+     "headline": "Your rules can be read two ways. Sam could get 3 or 2.5.",
+     "situation": "The work earned 0 marks. It was handed in 3 days late.",
+     "sides": [
+      {
+       "label": "Reading 1",
+       "result": "3",
+       "passes": false,
+       "student": {
+        "work_mark": 0,
+        "days_late": 3
+       },
+       "spans": [],
+       "steps": [
+        "The result is 3",
+        "Mark for the work (0) is less than 20, so this is a fail"
+       ]
+      },
+      {
+       "label": "Reading 2",
+       "result": "2.5",
+       "passes": false,
+       "student": {
+        "work_mark": 0,
+        "days_late": 3
+       },
+       "spans": [
+        {
+         "quote": "the number 0.5 in place 55",
+         "start": 55,
+         "end": 81
+        }
+       ],
+       "steps": [
+        "The lowest of 0.42, 0, 3 and 3 is 0",
+        "0.5 × 3 = 1.5",
+        "3 ÷ 3 = 1",
+        "0 + 1.5 + 1 = 2.5",
+        "Mark for the work (0) is less than 20, so this is a fail"
+       ]
+      }
+     ],
+     "question": "Which did you mean?",
+     "choices": [
+      {
+       "id": "reading-1",
+       "label": "3",
+       "wanted": "The rules must allow only one reading: Reading 1. For example, this student must get 3. The work earned 0 marks. It was handed in 3 days late. Every other student must keep exactly the same result as now.",
+       "target": "3"
+      },
+      {
+       "id": "reading-2",
+       "label": "2.5",
+       "wanted": "The rules must allow only one reading: Reading 2. For example, this student must get 2.5. The work earned 0 marks. It was handed in 3 days late. Every other student must keep exactly the same result as now.",
+       "target": "2.5"
+      }
+     ],
+     "assumptions": [],
+     "harm": 25,
+     "agreed": true
+    },
+    "why": "no two surviving readings give this student different results"
+   }
+  },
+  {
+   "seed": 102,
+   "kind": "wrongWhoPays",
+   "found": {
+    "policyIndex": 1645,
+    "readings": 2,
+    "why": [
+     "notCompared: 105, second engine 0",
+     "says unknown for {\"work_mark\":50,\"days_late\":1} (The rules do not say to 1), second engine same (1 pass to 1 pass)",
+     "says unknown for {\"work_mark\":50,\"days_late\":2} (The rules do not say to 2), second engine same (2 pass to 2 pass)",
+     "says unknown for {\"work_mark\":50,\"days_late\":3} (The rules do not say to 3), second engine same (3 pass to 3 pass)",
+     "says unknown for {\"work_mark\":50,\"days_late\":4} (The rules do not say to 4), second engine same (4 fail to 4 fail)",
+     "says unknown for {\"work_mark\":50,\"days_late\":5} (The rules do not say to 5), second engine same (5 fail to 5 fail)"
+    ],
+    "after": {
+     "fields": [
+      {
+       "id": "work_mark",
+       "kind": "number",
+       "label": "Mark for the work",
+       "unit": "percent",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "better": "up"
+      },
+      {
+       "id": "days_late",
+       "kind": "number",
+       "label": "Days late",
+       "unit": "days",
+       "min": 0,
+       "max": 5,
+       "step": 1,
+       "better": "down"
+      }
+     ],
+     "readings": [
+      {
+       "id": "r1",
+       "label": "Reading 1",
+       "because": [],
+       "result": {
+        "op": "ref",
+        "id": "days_late"
+       },
+       "passed": {
+        "op": "and",
+        "xs": [
+         {
+          "op": "and",
+          "xs": [
+           {
+            "op": "or",
+            "xs": [
+             {
+              "op": "gte",
+              "a": {
+               "op": "ref",
+               "id": "work_mark"
+              },
+              "b": {
+               "op": "const",
+               "value": 20,
+               "span": {
+                "quote": "the number 20 in place 0",
+                "start": 0,
+                "end": 24
+               }
+              }
+             }
+            ]
+           },
+           {
+            "op": "lt",
+            "a": {
+             "op": "min",
+             "xs": [
+              {
+               "op": "ref",
+               "id": "days_late"
+              },
+              {
+               "op": "ref",
+               "id": "work_mark"
+              },
+              {
+               "op": "ref",
+               "id": "work_mark"
+              }
+             ]
+            },
+            "b": {
+             "op": "const",
+             "value": 4,
+             "assumed": true
+            }
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "id": "r2",
+       "label": "Reading 2",
+       "because": [],
+       "result": {
+        "op": "add",
+        "xs": [
+         {
+          "op": "min",
+          "xs": [
+           {
+            "op": "const",
+            "value": 1.42,
+            "span": {
+             "quote": "the number 0.42 in place 26",
+             "start": 26,
+             "end": 53
+            }
+           },
+           {
+            "op": "ref",
+            "id": "work_mark"
+           },
+           {
+            "op": "ref",
+            "id": "days_late"
+           },
+           {
+            "op": "ref",
+            "id": "days_late"
+           }
+          ]
+         },
+         {
+          "op": "mul",
+          "xs": [
+           {
+            "op": "const",
+            "value": 0.5,
+            "span": {
+             "quote": "the number 0.5 in place 55",
+             "start": 55,
+             "end": 81
+            }
+           },
+           {
+            "op": "ref",
+            "id": "days_late"
+           }
+          ]
+         },
+         {
+          "op": "div",
+          "a": {
+           "op": "ref",
+           "id": "days_late"
+          },
+          "by": 3
+         }
+        ]
+       },
+       "passed": {
+        "op": "and",
+        "xs": [
+         {
+          "op": "and",
+          "xs": [
+           {
+            "op": "or",
+            "xs": [
+             {
+              "op": "gte",
+              "a": {
+               "op": "ref",
+               "id": "work_mark"
+              },
+              "b": {
+               "op": "const",
+               "value": 20,
+               "span": {
+                "quote": "the number 20 in place 0",
+                "start": 0,
+                "end": 24
+               }
+              }
+             }
+            ]
+           },
+           {
+            "op": "lt",
+            "a": {
+             "op": "min",
+             "xs": [
+              {
+               "op": "ref",
+               "id": "days_late"
+              },
+              {
+               "op": "ref",
+               "id": "work_mark"
+              },
+              {
+               "op": "ref",
+               "id": "work_mark"
+              }
+             ]
+            },
+            "b": {
+             "op": "const",
+             "value": 4,
+             "assumed": true
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "examples": [
+      {
+       "span": {
+        "quote": "for example this student gets 1",
+        "start": 83,
+        "end": 114
+       },
+       "student": {
+        "work_mark": 70,
+        "days_late": 1
+       },
+       "expected": "1"
+      }
+     ],
+     "notModelled": []
+    }
+   }
+  }
+ ]
+}

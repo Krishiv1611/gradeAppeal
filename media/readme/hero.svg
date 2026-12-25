@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d">
+<title id="t">Same perfect homework, two days late. Who gets the highest mark?</title>
+<desc id="d">Under a real handbook, the student who came to class gets at most 50, the one who skipped gets 70, and the one who was suspended gets 100.</desc>
+<style>
+  .bg{fill:#fff;stroke:#d5d8de}.ink{fill:#15161a}.mut{fill:#555b67}.act{fill:#1c3f94}.ln{stroke:#d5d8de}.card{fill:#fff;stroke:#d5d8de}.wire{stroke:#aeb4c0}
+  @media (prefers-color-scheme:dark){.bg{fill:#0d1117;stroke:#30363d}.ink{fill:#f0f3f6}.mut{fill:#a5adb8}.act{fill:#9db8ff}.ln{stroke:#30363d}.card{fill:#161b22;stroke:#30363d}.wire{stroke:#57606a}}
+
+  text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.q{font-family:Charter,'Iowan Old Style',Georgia,'Times New Roman',serif}.onmark{fill:#15161a}
+  .pop{opacity:0;animation:pop .5s cubic-bezier(.2,.8,.3,1) both}
+  .mark{transform-box:fill-box;transform-origin:left;animation:sweep .7s 3.7s ease-out both}
+  @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes sweep{from{transform:scaleX(0)}to{transform:none}}
+  .late{animation:pop .6s 4.5s ease-out both}
+  @media (prefers-reduced-motion:reduce){.pop,.mark,.late{animation:none;opacity:1}}
+</style>
+<rect class="bg" x="1" y="1" width="898" height="398" rx="14"/>
+<text x="450" y="66" text-anchor="middle" font-size="34" font-weight="700" class="ink">Same perfect homework. Two days late.</text>
+<text x="450" y="106" text-anchor="middle" font-size="25" class="mut">Who gets the highest mark?</text>
+<path class="ln" d="M60 142H840M300 162V326M600 162V326"/>
+<g class="pop" style="animation-delay:1.2s"><text x="150" y="274" text-anchor="middle" font-size="72" font-weight="800" class="ink">50</text></g><text x="150" y="190" text-anchor="middle" font-size="21" font-weight="600" class="ink">Came to class</text><text x="150" y="318" text-anchor="middle" font-size="19" class="mut pop" style="animation-delay:1.4s">at most, F</text><g class="pop" style="animation-delay:2.0s"><rect class="mark" x="378" y="212" width="144" height="74" rx="3" fill="#ffe45c"/><text x="450" y="274" text-anchor="middle" font-size="72" font-weight="800" class="onmark">70</text></g><text x="450" y="190" text-anchor="middle" font-size="21" font-weight="600" class="ink">Skipped, no excuse</text><text x="450" y="318" text-anchor="middle" font-size="19" class="mut pop" style="animation-delay:2.2s">C</text><g class="pop" style="animation-delay:2.8s"><text x="750" y="274" text-anchor="middle" font-size="72" font-weight="800" class="ink">100</text></g><text x="750" y="190" text-anchor="middle" font-size="21" font-weight="600" class="ink">Suspended</text><text x="750" y="318" text-anchor="middle" font-size="19" class="mut pop" style="animation-delay:3.0s">A</text>
+<text x="450" y="368" text-anchor="middle" font-size="22" font-weight="600" class="act late">A real school handbook. Skipping class beats coming to class.</text>
+</svg>

@@ -1,0 +1,1905 @@
+{
+  "test": "B",
+  "what": "Hidden formulas with known problems, turned into prose and given to the app's own check. Then both ways to fix each reported problem, and who changed.",
+  "prose": "Written by templates, not by an AI. The earlier measurement in the plan used syllabuses written by a different AI, with scripts that are not in this repo. The two are different tests.",
+  "scoring": "By kind of problem per rule. A finding that the two AI readings disagreed on is not counted, because the app does not show it as fact.",
+  "command": "npx tsx eval/test-b.ts",
+  "usd": 0.9513,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "at": "2026-12-25T18:50:21.401Z",
+  "partial": "All rules were checked. A spending or rate limit stopped some calls.",
+  "summary": {
+    "rules": 40,
+    "planted": 30,
+    "found": 8,
+    "missed": 22,
+    "wrong": 0,
+    "cleanRules": 10,
+    "cleanLeftAlone": 6,
+    "errors": 14,
+    "couldNotRunFullSearch": 16,
+    "byType": {
+      "CONDUCT": {
+        "planted": 8,
+        "found": 7,
+        "wrong": 0
+      },
+      "DROP": {
+        "planted": 8,
+        "found": 0,
+        "wrong": 0
+      },
+      "CONTRADICTION": {
+        "planted": 8,
+        "found": 1,
+        "wrong": 0
+      },
+      "SPLIT": {
+        "planted": 4,
+        "found": 0,
+        "wrong": 0
+      },
+      "OMISSION": {
+        "planted": 2,
+        "found": 0,
+        "wrong": 0
+      }
+    },
+    "fixes": {
+      "tried": 14,
+      "passed": 5,
+      "notFixed": 2,
+      "errors": 7,
+      "counted": 5,
+      "brokeNobodyLoses": 0,
+      "secondEngineAgreed": 5,
+      "invented": {
+        "students": 10000,
+        "changed": 2792,
+        "gain": 427,
+        "lose": 2365,
+        "nowRefused": 0,
+        "nowAccepted": 0,
+        "notCompared": 1339
+      },
+      "lower": {
+        "tried": 7,
+        "passed": 4,
+        "notFixed": 1,
+        "errors": 2,
+        "counted": 4,
+        "brokeNobodyLoses": 0,
+        "secondEngineAgreed": 4,
+        "invented": {
+          "students": 8000,
+          "changed": 2402,
+          "gain": 37,
+          "lose": 2365,
+          "nowRefused": 0,
+          "nowAccepted": 0,
+          "notCompared": 1339
+        }
+      },
+      "raise": {
+        "tried": 7,
+        "passed": 1,
+        "notFixed": 1,
+        "errors": 5,
+        "counted": 1,
+        "brokeNobodyLoses": 0,
+        "secondEngineAgreed": 1,
+        "invented": {
+          "students": 2000,
+          "changed": 390,
+          "gain": 390,
+          "lose": 0,
+          "nowRefused": 0,
+          "nowAccepted": 0,
+          "notCompared": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "conduct-1",
+      "planted": [
+        "CONDUCT"
+      ],
+      "found": [
+        "CONDUCT"
+      ],
+      "missed": [],
+      "wrong": [],
+      "findings": [
+        {
+          "id": "conduct-ef03691f469f750c",
+          "type": "CONDUCT",
+          "headline": "“Missed without notice” beats “Notified in advance”. With everything else the same, it gets 9 instead of 8.",
+          "situation": "Midterm mark: 80%. Final exam mark: 90%. Make-up mark: 80%. Midterm weight: 10%. Final weight: 0%. Make-up penalty: 0%. Only this differs: situation.",
+          "sides": [
+            {
+              "label": "Notified in advance",
+              "result": "8",
+              "student": {
+                "midterm_mark": 80,
+                "final_exam_mark": 90,
+                "makeup_mark": 80,
+                "midterm_weight": 10,
+                "final_weight": 0,
+                "makeup_penalty": 0,
+                "status": "notified_in_advance"
+              },
+              "spans": [
+                {
+                  "quote": "lets the teacher know in advance that they will miss the midterm",
+                  "start": 304,
+                  "end": 368
+                }
+              ],
+              "steps": [
+                "80 - 0 = 80",
+                "The higher of 80 and 0 is 80",
+                "10 × 0.01 = 0.1",
+                "80 × 0.1 = 8",
+                "0 × 0.01 = 0",
+                "90 × 0 = 0",
+                "8 + 0 = 8"
+              ]
+            },
+            {
+              "label": "Missed without notice",
+              "result": "9",
+              "student": {
+                "midterm_mark": 80,
+                "final_exam_mark": 90,
+                "makeup_mark": 80,
+                "midterm_weight": 10,
+                "final_weight": 0,
+                "makeup_penalty": 0,
+                "status": "missed_without_notice"
+              },
+              "spans": [
+                {
+                  "quote": "misses it and gave no notice",
+                  "start": 477,
+                  "end": 505
+                }
+              ],
+              "steps": [
+                "10 × 0.01 = 0.1",
+                "90 × 0.1 = 9",
+                "0 × 0.01 = 0",
+                "90 × 0 = 0",
+                "9 + 0 = 9"
+              ]
+            }
+          ],
+          "question": "Should “Missed without notice” ever beat “Notified in advance”?",
+          "choices": [
+            {
+              "id": "no",
+              "label": "No",
+              "wanted": "A student marked \"Missed without notice\" must never get a better result than a student marked \"Notified in advance\" when everything else is the same. Every other student must keep exactly the same result as now.",
+              "wishes": [
+                {
+                  "id": "lower",
+                  "label": "Lower the student marked \"Missed without notice\"",
+                  "wanted": "A student marked \"Missed without notice\" must never get more than a student marked \"Notified in advance\" who handed in the same work with everything else the same. If the work would be refused from the student marked \"Notified in advance\", it is refused from the student marked \"Missed without notice\" too. Do not change anything for students marked \"Notified in advance\"."
+                },
+                {
+                  "id": "raise",
+                  "label": "Raise the student marked \"Notified in advance\"",
+                  "wanted": "A student marked \"Notified in advance\" must never get less than a student marked \"Missed without notice\" would get for the same work with everything else the same. Do not lower anyone."
+                }
+              ]
+            },
+            {
+              "id": "intended",
+              "label": "Yes, that's intended",
+              "wanted": null
+            }
+          ],
+          "assumptions": [],
+          "harm": 40.53,
+          "agreed": true
+        }
+      ],
+      "aiCalls": 5,
+      "text": "World History: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. All marks in this course are on a scale from 0 to 100. The midterm counts for 40% and the final exam counts for 60% of the course grade.\n\nMissed work. If a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, and 10 points are taken off the make-up mark (never below 0). If a student misses it and gave no notice, the student is given their final exam mark for it.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": [
+        {
+          "finding": {
+            "id": "conduct-ef03691f469f750c",
+            "type": "CONDUCT",
+            "headline": "“Missed without notice” beats “Notified in advance”. With everything else the same, it gets 9 instead of 8."
+          },
+          "planted": true,
+          "wish": "lower",
+          "outcome": "error",
+          "reason": "RATE_LIMITED: The script's own limit of $1 was reached.",
+          "aiCalls": 0
+        },
+        {
+          "finding": {
+            "id": "conduct-ef03691f469f750c",
+            "type": "CONDUCT",
+            "headline": "“Missed without notice” beats “Notified in advance”. With everything else the same, it gets 9 instead of 8."
+          },
+          "planted": true,
+          "wish": "raise",
+          "outcome": "error",
+          "reason": "RATE_LIMITED: The script's own limit of $1 was reached.",
+          "aiCalls": 0
+        }
+      ]
+    },
+    {
+      "id": "conduct-2",
+      "planted": [
+        "CONDUCT"
+      ],
+      "found": [
+        "CONDUCT"
+      ],
+      "missed": [],
+      "wrong": [],
+      "findings": [
+        {
+          "id": "conduct-0991335dbd02c289",
+          "type": "CONDUCT",
+          "headline": "“Unnotified miss” beats “Took midterm”. With everything else the same, it gets 5 instead of 4.",
+          "situation": "Midterm mark: 40%. Final exam mark: 80%. Midterm weight: 10%. Final exam weight: 0%. Only this differs: situation.",
+          "sides": [
+            {
+              "label": "Took midterm",
+              "result": "4",
+              "student": {
+                "midterm_mark": 40,
+                "final_exam_mark": 80,
+                "midterm_weight": 10,
+                "final_exam_weight": 0,
+                "status": "took_midterm"
+              },
+              "spans": [],
+              "steps": [
+                "40 × 10 × 0.01 = 4",
+                "80 × 0 × 0.01 = 0",
+                "4 + 0 = 4"
+              ]
+            },
+            {
+              "label": "Unnotified miss",
+              "result": "5",
+              "student": {
+                "midterm_mark": 40,
+                "final_exam_mark": 80,
+                "midterm_weight": 10,
+                "final_exam_weight": 0,
+                "status": "unnotified_miss"
+              },
+              "spans": [
+                {
+                  "quote": "receives a mark of 50 for it",
+                  "start": 482,
+                  "end": 510
+                }
+              ],
+              "steps": [
+                "50 × 10 × 0.01 = 5",
+                "80 × 0 × 0.01 = 0",
+                "5 + 0 = 5"
+              ]
+            }
+          ],
+          "question": "Should “Unnotified miss” ever beat “Took midterm”?",
+          "choices": [
+            {
+              "id": "no",
+              "label": "No",
+              "wanted": "A student marked \"Unnotified miss\" must never get a better result than a student marked \"Took midterm\" when everything else is the same. Every other student must keep exactly the same result as now.",
+              "wishes": [
+                {
+                  "id": "lower",
+                  "label": "Lower the student marked \"Unnotified miss\"",
+                  "wanted": "A student marked \"Unnotified miss\" must never get more than a student marked \"Took midterm\" who handed in the same work with everything else the same. Do not change anything for students marked \"Took midterm\"."
+                },
+                {
+                  "id": "raise",
+                  "label": "Raise the student marked \"Took midterm\"",
+                  "wanted": "A student marked \"Took midterm\" must never get less than a student marked \"Unnotified miss\" would get for the same work with everything else the same. Do not lower anyone."
+                }
+              ]
+            },
+            {
+              "id": "intended",
+              "label": "Yes, that's intended",
+              "wanted": null
+            }
+          ],
+          "assumptions": [],
+          "harm": 40.57,
+          "agreed": true
+        }
+      ],
+      "aiCalls": 5,
+      "text": "Introductory Biology: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. Your course grade is made up of the midterm (30%) and the final exam (70%).\n\nIf a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, which is marked in the usual way with no penalty. If a student misses it and gave no notice, the student receives a mark of 50 for it.\n\nThe final course grade is rounded to the nearest whole number, and a half is rounded up.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": [
+        {
+          "finding": {
+            "id": "conduct-0991335dbd02c289",
+            "type": "CONDUCT",
+            "headline": "“Unnotified miss” beats “Took midterm”. With everything else the same, it gets 5 instead of 4."
+          },
+          "planted": true,
+          "wish": "lower",
+          "outcome": "passed",
+          "edits": [
+            {
+              "old": "the student receives a mark of 50 for it",
+              "new": "the student receives a mark of 0 for it"
+            }
+          ],
+          "whoPays": {
+            "students": 2000,
+            "changed": 608,
+            "gain": 0,
+            "lose": 608,
+            "largestGain": null,
+            "largestLoss": "50",
+            "nowRefused": 0,
+            "nowAccepted": 0,
+            "notCompared": 671,
+            "simplestLoss": {
+              "student": {
+                "midterm_mark": 80,
+                "final_exam_mark": 80,
+                "midterm_weight": 50,
+                "final_exam_weight": 0,
+                "status": "unnotified_miss"
+              },
+              "before": "25",
+              "after": "0",
+              "effect": "lose"
+            }
+          },
+          "secondEngineAgrees": true,
+          "aiCalls": 4
+        },
+        {
+          "finding": {
+            "id": "conduct-0991335dbd02c289",
+            "type": "CONDUCT",
+            "headline": "“Unnotified miss” beats “Took midterm”. With everything else the same, it gets 5 instead of 4."
+          },
+          "planted": true,
+          "wish": "raise",
+          "outcome": "error",
+          "reason": "RATE_LIMITED: The script's own limit of $1 was reached.",
+          "aiCalls": 0
+        }
+      ]
+    },
+    {
+      "id": "conduct-3",
+      "planted": [
+        "CONDUCT"
+      ],
+      "found": [
+        "CONDUCT"
+      ],
+      "missed": [],
+      "wrong": [],
+      "findings": [
+        {
+          "id": "conduct-8df45b6ed03d2503",
+          "type": "CONDUCT",
+          "headline": "“Missed without notice” beats “Took midterm”. With everything else the same, it passes instead of failing.",
+          "situation": "Midterm mark: 40%. Final exam mark: 50%. Only this differs: situation.",
+          "sides": [
+            {
+              "label": "Took midterm",
+              "result": "Fail",
+              "passes": false,
+              "student": {
+                "midterm_mark": 40,
+                "final_exam_mark": 50,
+                "status": "took_midterm"
+              },
+              "spans": [
+                {
+                  "quote": "The midterm counts for 50%",
+                  "start": 227,
+                  "end": 253
+                },
+                {
+                  "quote": "and the final exam counts for 50%",
+                  "start": 254,
+                  "end": 287
+                },
+                {
+                  "quote": "The pass mark is 50",
+                  "start": 523,
+                  "end": 542
+                }
+              ],
+              "steps": [
+                "40 × 0.5 = 20",
+                "50 × 0.5 = 25",
+                "20 + 25 = 45",
+                "45 is less than 50, so this is a fail"
+              ]
+            },
+            {
+              "label": "Missed without notice",
+              "result": "Pass",
+              "passes": true,
+              "student": {
+                "midterm_mark": 40,
+                "final_exam_mark": 50,
+                "status": "missed_without_notice"
+              },
+              "spans": [
+                {
+                  "quote": "The midterm counts for 50%",
+                  "start": 227,
+                  "end": 253
+                },
+                {
+                  "quote": "and the final exam counts for 50%",
+                  "start": 254,
+                  "end": 287
+                },
+                {
+                  "quote": "the student receives a mark of 60 for it",
+                  "start": 480,
+                  "end": 520
+                },
+                {
+                  "quote": "The pass mark is 50",
+                  "start": 523,
+                  "end": 542
+                }
+              ],
+              "steps": [
+                "60 × 0.5 = 30",
+                "50 × 0.5 = 25",
+                "30 + 25 = 55",
+                "55 is at least 50, so this is a pass"
+              ]
+            }
+          ],
+          "question": "Should “Missed without notice” ever beat “Took midterm”?",
+          "choices": [
+            {
+              "id": "no",
+              "label": "No",
+              "wanted": "A student marked \"Missed without notice\" must never get a better result than a student marked \"Took midterm\" when everything else is the same. Every other student must keep exactly the same result as now.",
+              "wishes": [
+                {
+                  "id": "lower",
+                  "label": "Lower the student marked \"Missed without notice\"",
+                  "wanted": "A student marked \"Missed without notice\" must never get more than a student marked \"Took midterm\" who handed in the same work with everything else the same. Do not change anything for students marked \"Took midterm\"."
+                },
+                {
+                  "id": "raise",
+                  "label": "Raise the student marked \"Took midterm\"",
+                  "wanted": "A student marked \"Took midterm\" must never get less than a student marked \"Missed without notice\" would get for the same work with everything else the same. Do not lower anyone."
+                }
+              ]
+            },
+            {
+              "id": "intended",
+              "label": "Yes, that's intended",
+              "wanted": null
+            }
+          ],
+          "assumptions": [],
+          "harm": 150,
+          "agreed": true
+        }
+      ],
+      "aiCalls": 5,
+      "text": "Statistics I: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. All marks in this course are on a scale from 0 to 100. The midterm counts for 50% and the final exam counts for 50% of the course grade.\n\nIf a student lets the teacher know in advance that they will miss the midterm, the student has 55 recorded as the mark for it. If a student misses it and gave no notice, the student receives a mark of 60 for it.\n\nThe pass mark is 50: a course grade of 50 or more is a pass.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "fixes": [
+        {
+          "finding": {
+            "id": "conduct-8df45b6ed03d2503",
+            "type": "CONDUCT",
+            "headline": "“Missed without notice” beats “Took midterm”. With everything else the same, it passes instead of failing."
+          },
+          "planted": true,
+          "wish": "lower",
+          "outcome": "passed",
+          "edits": [
+            {
+              "old": "If a student misses it and gave no notice, the student receives a mark of 60 for it.",
+              "new": "If a student misses it and gave no notice, the student receives a mark of 0 for it."
+            }
+          ],
+          "whoPays": {
+            "students": 2000,
+            "changed": 651,
+            "gain": 0,
+            "lose": 651,
+            "largestGain": null,
+            "largestLoss": "30",
+            "nowRefused": 0,
+            "nowAccepted": 0,
+            "notCompared": 0,
+            "simplestLoss": {
+              "student": {
+                "midterm_mark": 80,
+                "final_exam_mark": 80,
+                "status": "missed_without_notice"
+              },
+              "before": "70 (pass)",
+              "after": "40 (fail)",
+              "effect": "lose"
+            }
+          },
+          "secondEngineAgrees": true,
+          "aiCalls": 4
+        },
+        {
+          "finding": {
+            "id": "conduct-8df45b6ed03d2503",
+            "type": "CONDUCT",
+            "headline": "“Missed without notice” beats “Took midterm”. With everything else the same, it passes instead of failing."
+          },
+          "planted": true,
+          "wish": "raise",
+          "outcome": "passed",
+          "edits": [
+            {
+              "old": "The midterm counts for 50% and the final exam counts for 50% of the course grade.",
+              "new": "The midterm counts for 50% and the final exam counts for 50% of the course grade. For a student who took the midterm, replace their midterm mark with the higher of their actual midterm mark and 60 before applying the 50% weight."
+            }
+          ],
+          "whoPays": {
+            "students": 2000,
+            "changed": 390,
+            "gain": 390,
+            "lose": 0,
+            "largestGain": "30",
+            "largestLoss": null,
+            "nowRefused": 0,
+            "nowAccepted": 0,
+            "notCompared": 0,
+            "simplestGain": {
+              "student": {
+                "midterm_mark": 35,
+                "final_exam_mark": 80,
+                "status": "took_midterm"
+              },
+              "before": "57.5",
+              "after": "70",
+              "effect": "gain"
+            }
+          },
+          "secondEngineAgrees": true,
+          "nobodyLoses": true,
+          "aiCalls": 4
+        }
+      ]
+    },
+    {
+      "id": "conduct-4",
+      "planted": [
+        "CONDUCT"
+      ],
+      "found": [
+        "CONDUCT"
+      ],
+      "missed": [],
+      "wrong": [],
+      "findings": [
+        {
+          "id": "conduct-ae598eff54adc732",
+          "type": "CONDUCT",
+          "headline": "“Missed without telling” beats “Told before missing”. With everything else the same, it gets 10 instead of 9.",
+          "situation": "The work earned 90 marks. Lab report weight: 10%. Written exam weight: 0%. Make-up deduction: 0%. Unnotified miss mark: 100%. Only this differs: situation.",
+          "sides": [
+            {
+              "label": "Told before missing",
+              "result": "9",
+              "student": {
+                "work_mark": 90,
+                "lab_report_weight": 10,
+                "written_exam_weight": 0,
+                "makeup_penalty": 0,
+                "unnotified_miss_mark": 100,
+                "status": "told_before_missing"
+              },
+              "spans": [
+                {
+                  "quote": "misses the lab report and tells the teacher beforehand",
+                  "start": 316,
+                  "end": 370
+                }
+              ],
+              "steps": [
+                "90 - 0 = 90",
+                "The higher of 90 and 0 is 90",
+                "90 × 10 × 0.01 = 9",
+                "90 × 0 × 0.01 = 0",
+                "9 + 0 = 9"
+              ]
+            },
+            {
+              "label": "Missed without telling",
+              "result": "10",
+              "student": {
+                "work_mark": 90,
+                "lab_report_weight": 10,
+                "written_exam_weight": 0,
+                "makeup_penalty": 0,
+                "unnotified_miss_mark": 100,
+                "status": "missed_without_telling"
+              },
+              "spans": [
+                {
+                  "quote": "misses it without telling anyone",
+                  "start": 467,
+                  "end": 499
+                }
+              ],
+              "steps": [
+                "100 × 10 × 0.01 = 10",
+                "90 × 0 × 0.01 = 0",
+                "10 + 0 = 10"
+              ]
+            }
+          ],
+          "question": "Should “Missed without telling” ever beat “Told before missing”?",
+          "choices": [
+            {
+              "id": "no",
+              "label": "No",
+              "wanted": "A student marked \"Missed without telling\" must never get a better result than a student marked \"Told before missing\" when everything else is the same. Every other student must keep exactly the same result as now.",
+              "wishes": [
+                {
+                  "id": "lower",
+                  "label": "Lower the student marked \"Missed without telling\"",
+                  "wanted": "A student marked \"Missed without telling\" must never get more than a student marked \"Told before missing\" who handed in the same work with everything else the same. Do not change anything for students marked \"Told before missing\"."
+                },
+                {
+                  "id": "raise",
+                  "label": "Raise the student marked \"Told before missing\"",
+                  "wanted": "A student marked \"Told before missing\" must never get less than a student marked \"Missed without telling\" would get for the same work with everything else the same. Do not lower anyone."
+                }
+              ]
+            },
+            {
+              "id": "intended",
+              "label": "Yes, that's intended",
+              "wanted": null
+            }
+          ],
+          "assumptions": [
+            "Assumes 0 for a number the rules do not state."
+          ],
+          "harm": 40.5,
+          "agreed": true
+        }
+      ],
+      "aiCalls": 5,
+      "text": "Chemistry with Lab: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Every piece of work is marked out of 100. Your course grade is made up of the lab report (35%) and the written exam (65%).\n\nA student who misses the lab report and tells the teacher beforehand may take a make-up, and 20 points are taken off the make-up mark (never below 0). A student who misses it without telling anyone receives a mark of 65 for it.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "fixes": [
+        {
+          "finding": {
+            "id": "conduct-ae598eff54adc732",
+            "type": "CONDUCT",
+            "headline": "“Missed without telling” beats “Told before missing”. With everything else the same, it gets 10 instead of 9."
+          },
+          "planted": true,
+          "wish": "lower",
+          "outcome": "not_fixed",
+          "reason": "This rewrite didn't pass. Nothing was changed.",
+          "aiCalls": 8
+        },
+        {
+          "finding": {
+            "id": "conduct-ae598eff54adc732",
+            "type": "CONDUCT",
+            "headline": "“Missed without telling” beats “Told before missing”. With everything else the same, it gets 10 instead of 9."
+          },
+          "planted": true,
+          "wish": "raise",
+          "outcome": "error",
+          "reason": "RATE_LIMITED: The script's own limit of $1 was reached.",
+          "aiCalls": 0
+        }
+      ]
+    },
+    {
+      "id": "conduct-5",
+      "planted": [
+        "CONDUCT"
+      ],
+      "found": [
+        "CONDUCT"
+      ],
+      "missed": [],
+      "wrong": [],
+      "findings": [
+        {
+          "id": "conduct-e9ec8d4ee8ec8147",
+          "type": "CONDUCT",
+          "headline": "“Missed without telling” beats “Homework completed”. With everything else the same, it passes instead of failing.",
+          "situation": "Homework mark: 10%. Final exam mark: 70%. Only this differs: situation.",
+          "sides": [
+            {
+              "label": "Homework completed",
+              "result": "Fail",
+              "passes": false,
+              "student": {
+                "homework_mark": 10,
+                "final_exam_mark": 70,
+                "status": "homework_completed"
+              },
+              "spans": [
+                {
+                  "quote": "homework 20%",
+                  "start": 193,
+                  "end": 205
+                },
+                {
+                  "quote": "final exam 80%",
+                  "start": 210,
+                  "end": 224
+                },
+                {
+                  "quote": "a course grade of 60 or more is a pass",
+                  "start": 499,
+                  "end": 537
+                }
+              ],
+              "steps": [
+                "10 × 0.2 = 2",
+                "70 × 0.8 = 56",
+                "2 + 56 = 58",
+                "58 is less than 60, so this is a fail"
+              ]
+            },
+            {
+              "label": "Missed without telling",
+              "result": "Pass",
+              "passes": true,
+              "student": {
+                "homework_mark": 10,
+                "final_exam_mark": 70,
+                "status": "missed_without_notice"
+              },
+              "spans": [
+                {
+                  "quote": "homework 20%",
+                  "start": 193,
+                  "end": 205
+                },
+                {
+                  "quote": "final exam 80%",
+                  "start": 210,
+                  "end": 224
+                },
+                {
+                  "quote": "less 5 points",
+                  "start": 462,
+                  "end": 475
+                },
+                {
+                  "quote": "a course grade of 60 or more is a pass",
+                  "start": 499,
+                  "end": 537
+                }
+              ],
+              "steps": [
+                "70 - 5 = 65",
+                "65 × 0.2 = 13",
+                "70 × 0.8 = 56",
+                "13 + 56 = 69",
+                "69 is at least 60, so this is a pass"
+              ]
+            }
+          ],
+          "question": "Should “Missed without telling” ever beat “Homework completed”?",
+          "choices": [
+            {
+              "id": "no",
+              "label": "No",
+              "wanted": "A student marked \"Missed without telling\" must never get a better result than a student marked \"Homework completed\" when everything else is the same. Every other student must keep exactly the same result as now.",
+              "wishes": [
+                {
+                  "id": "lower",
+                  "label": "Lower the student marked \"Missed without telling\"",
+                  "wanted": "A student marked \"Missed without telling\" must never get more than a student marked \"Homework completed\" who handed in the same work with everything else the same. Do not change anything for students marked \"Homework completed\"."
+                },
+                {
+                  "id": "raise",
+                  "label": "Raise the student marked \"Homework completed\"",
+                  "wanted": "A student marked \"Homework completed\" must never get less than a student marked \"Missed without telling\" would get for the same work with everything else the same. Do not lower anyone."
+                }
+              ]
+            },
+            {
+              "id": "intended",
+              "label": "Yes, that's intended",
+              "wanted": null
+            }
+          ],
+          "assumptions": [],
+          "harm": 150.89,
+          "agreed": true
+        }
+      ],
+      "aiCalls": 6,
+      "text": "Spanish II: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. Marks run from 0 to 100. We weight your work as follows: homework 20% and final exam 80%.\n\nA student who misses the homework and tells the teacher beforehand may take a make-up, and 15 points are taken off the make-up mark (never below 0). A student who misses it without telling anyone is given their final exam mark for it, less 5 points.\n\nThe pass mark is 60: a course grade of 60 or more is a pass.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": [
+        {
+          "finding": {
+            "id": "conduct-e9ec8d4ee8ec8147",
+            "type": "CONDUCT",
+            "headline": "“Missed without telling” beats “Homework completed”. With everything else the same, it passes instead of failing."
+          },
+          "planted": true,
+          "wish": "lower",
+          "outcome": "passed",
+          "edits": [
+            {
+              "old": "is given their final exam mark for it, less 5 points",
+              "new": "is given a mark of 0 for it"
+            }
+          ],
+          "whoPays": {
+            "students": 2000,
+            "changed": 654,
+            "gain": 37,
+            "lose": 617,
+            "largestGain": "1",
+            "largestLoss": "19",
+            "nowRefused": 0,
+            "nowAccepted": 0,
+            "notCompared": 668,
+            "simplestGain": {
+              "student": {
+                "homework_mark": 80,
+                "final_exam_mark": 0,
+                "status": "missed_without_notice"
+              },
+              "before": "-1",
+              "after": "0",
+              "effect": "gain"
+            },
+            "simplestLoss": {
+              "student": {
+                "homework_mark": 80,
+                "final_exam_mark": 80,
+                "status": "missed_without_notice"
+              },
+              "before": "79",
+              "after": "64",
+              "effect": "lose"
+            }
+          },
+          "secondEngineAgrees": true,
+          "aiCalls": 4
+        },
+        {
+          "finding": {
+            "id": "conduct-e9ec8d4ee8ec8147",
+            "type": "CONDUCT",
+            "headline": "“Missed without telling” beats “Homework completed”. With everything else the same, it passes instead of failing."
+          },
+          "planted": true,
+          "wish": "raise",
+          "outcome": "error",
+          "reason": "RATE_LIMITED: The script's own limit of $1 was reached.",
+          "aiCalls": 0
+        }
+      ]
+    },
+    {
+      "id": "conduct-6",
+      "planted": [
+        "CONDUCT"
+      ],
+      "found": [
+        "CONDUCT"
+      ],
+      "missed": [],
+      "wrong": [],
+      "findings": [
+        {
+          "id": "conduct-da31354faeb92522",
+          "type": "CONDUCT",
+          "headline": "“Missed without telling” beats “Took midterm”. With everything else the same, it gets 77.5 instead of 75.",
+          "situation": "Midterm mark: 60%. Final exam mark: 80%. Only this differs: situation.",
+          "sides": [
+            {
+              "label": "Took midterm",
+              "result": "75",
+              "student": {
+                "midterm_mark": 60,
+                "final_exam_mark": 80,
+                "status": "took_midterm"
+              },
+              "spans": [
+                {
+                  "quote": "25%",
+                  "start": 210,
+                  "end": 213
+                },
+                {
+                  "quote": "75%",
+                  "start": 244,
+                  "end": 247
+                }
+              ],
+              "steps": [
+                "60 × 0.25 = 15",
+                "80 × 0.75 = 60",
+                "15 + 60 = 75"
+              ]
+            },
+            {
+              "label": "Missed without telling",
+              "result": "77.5",
+              "student": {
+                "midterm_mark": 60,
+                "final_exam_mark": 80,
+                "status": "missed_without_telling"
+              },
+              "spans": [
+                {
+                  "quote": "25%",
+                  "start": 210,
+                  "end": 213
+                },
+                {
+                  "quote": "75%",
+                  "start": 244,
+                  "end": 247
+                },
+                {
+                  "quote": "less 10 points",
+                  "start": 486,
+                  "end": 500
+                }
+              ],
+              "steps": [
+                "80 - 10 = 70",
+                "The higher of 0 and 70 is 70",
+                "70 × 0.25 = 17.5",
+                "80 × 0.75 = 60",
+                "17.5 + 60 = 77.5"
+              ]
+            }
+          ],
+          "question": "Should “Missed without telling” ever beat “Took midterm”?",
+          "choices": [
+            {
+              "id": "no",
+              "label": "No",
+              "wanted": "A student marked \"Missed without telling\" must never get a better result than a student marked \"Took midterm\" when everything else is the same. Every other student must keep exactly the same result as now.",
+              "wishes": [
+                {
+                  "id": "lower",
+                  "label": "Lower the student marked \"Missed without telling\"",
+                  "wanted": "A student marked \"Missed without telling\" must never get more than a student marked \"Took midterm\" who handed in the same work with everything else the same. Do not change anything for students marked \"Took midterm\"."
+                },
+                {
+                  "id": "raise",
+                  "label": "Raise the student marked \"Took midterm\"",
+                  "wanted": "A student marked \"Took midterm\" must never get less than a student marked \"Missed without telling\" would get for the same work with everything else the same. Do not lower anyone."
+                }
+              ]
+            },
+            {
+              "id": "intended",
+              "label": "Yes, that's intended",
+              "wanted": null
+            }
+          ],
+          "assumptions": [],
+          "harm": 42.5,
+          "agreed": true
+        }
+      ],
+      "aiCalls": 5,
+      "text": "Civics: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. All marks in this course are on a scale from 0 to 100. The midterm counts for 25% and the final exam counts for 75% of the course grade.\n\nAbsence. A student who misses the midterm and tells the teacher beforehand is given their final exam mark for it, less 20 points. A student who misses it without telling anyone is given their final exam mark for it, less 10 points.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": [
+        {
+          "finding": {
+            "id": "conduct-da31354faeb92522",
+            "type": "CONDUCT",
+            "headline": "“Missed without telling” beats “Took midterm”. With everything else the same, it gets 77.5 instead of 75."
+          },
+          "planted": true,
+          "wish": "lower",
+          "outcome": "passed",
+          "edits": [
+            {
+              "old": "A student who misses it without telling anyone is given their final exam mark for it, less 10 points.",
+              "new": "A student who misses it without telling anyone is given, as their midterm mark, whichever is lower: their final exam mark minus 10 points, or the mark they would have received on the midterm if they had taken it."
+            }
+          ],
+          "whoPays": {
+            "students": 2000,
+            "changed": 489,
+            "gain": 0,
+            "lose": 489,
+            "largestGain": null,
+            "largestLoss": "22.5",
+            "nowRefused": 0,
+            "nowAccepted": 0,
+            "notCompared": 0,
+            "simplestLoss": {
+              "student": {
+                "midterm_mark": 20,
+                "final_exam_mark": 80,
+                "status": "missed_without_telling"
+              },
+              "before": "77.5",
+              "after": "65",
+              "effect": "lose"
+            }
+          },
+          "secondEngineAgrees": true,
+          "aiCalls": 4
+        },
+        {
+          "finding": {
+            "id": "conduct-da31354faeb92522",
+            "type": "CONDUCT",
+            "headline": "“Missed without telling” beats “Took midterm”. With everything else the same, it gets 77.5 instead of 75."
+          },
+          "planted": true,
+          "wish": "raise",
+          "outcome": "not_fixed",
+          "reason": "This rewrite didn't pass. Nothing was changed.",
+          "aiCalls": 8
+        }
+      ]
+    },
+    {
+      "id": "conduct-7",
+      "planted": [
+        "CONDUCT"
+      ],
+      "found": [],
+      "missed": [
+        "CONDUCT"
+      ],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 6,
+      "text": "Art History: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. This unit is graded on the unit test alone.\n\nA student who misses the unit test and tells the teacher beforehand may take a make-up, and 10 points are taken off the make-up mark (never below 0). A student who misses it without telling anyone receives a mark of 40 for it.\n\nThe pass mark is 40: a unit test mark of 40 or more is a pass.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": []
+    },
+    {
+      "id": "conduct-8",
+      "planted": [
+        "CONDUCT"
+      ],
+      "found": [
+        "CONDUCT"
+      ],
+      "missed": [],
+      "wrong": [],
+      "findings": [
+        {
+          "id": "conduct-0fdd225909015582",
+          "type": "CONDUCT",
+          "headline": "“Missed exam unnotified” beats “Took written exam”. With everything else the same, it gets 80 instead of 74.",
+          "situation": "Lab report mark: 80%. Written exam mark: 70%. Only this differs: situation.",
+          "sides": [
+            {
+              "label": "Took written exam",
+              "result": "74",
+              "student": {
+                "lab_report_mark": 80,
+                "written_exam_mark": 70,
+                "status": "took_written_exam"
+              },
+              "spans": [
+                {
+                  "quote": "The lab report counts for 40% and the written exam counts for 60% of the course grade.",
+                  "start": 194,
+                  "end": 280
+                }
+              ],
+              "steps": [
+                "80 × 0.4 = 32",
+                "70 × 0.6 = 42",
+                "32 + 42 = 74"
+              ]
+            },
+            {
+              "label": "Missed exam unnotified",
+              "result": "80",
+              "student": {
+                "lab_report_mark": 80,
+                "written_exam_mark": 70,
+                "status": "missed_exam_unnotified"
+              },
+              "spans": [
+                {
+                  "quote": "The lab report counts for 40% and the written exam counts for 60% of the course grade.",
+                  "start": 194,
+                  "end": 280
+                }
+              ],
+              "steps": [
+                "80 × 0.4 = 32",
+                "80 × 0.6 = 48",
+                "32 + 48 = 80"
+              ]
+            }
+          ],
+          "question": "Should “Missed exam unnotified” ever beat “Took written exam”?",
+          "choices": [
+            {
+              "id": "no",
+              "label": "No",
+              "wanted": "A student marked \"Missed exam unnotified\" must never get a better result than a student marked \"Took written exam\" when everything else is the same. Every other student must keep exactly the same result as now.",
+              "wishes": [
+                {
+                  "id": "lower",
+                  "label": "Lower the student marked \"Missed exam unnotified\"",
+                  "wanted": "A student marked \"Missed exam unnotified\" must never get more than a student marked \"Took written exam\" who handed in the same work with everything else the same. Do not change anything for students marked \"Took written exam\"."
+                },
+                {
+                  "id": "raise",
+                  "label": "Raise the student marked \"Took written exam\"",
+                  "wanted": "A student marked \"Took written exam\" must never get less than a student marked \"Missed exam unnotified\" would get for the same work with everything else the same. Do not lower anyone."
+                }
+              ]
+            },
+            {
+              "id": "intended",
+              "label": "Yes, that's intended",
+              "wanted": null
+            }
+          ],
+          "assumptions": [],
+          "harm": 46,
+          "agreed": true
+        }
+      ],
+      "aiCalls": 5,
+      "text": "Physics I: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Marks run from 0 to 100. The lab report counts for 40% and the written exam counts for 60% of the course grade.\n\nAbsence. A student who misses the written exam and tells the teacher beforehand may take a make-up, which is marked in the usual way with no penalty. A student who misses it without telling anyone is given their lab report mark for it.\n\nThe final course grade is always rounded down to a whole number.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": [
+        {
+          "finding": {
+            "id": "conduct-0fdd225909015582",
+            "type": "CONDUCT",
+            "headline": "“Missed exam unnotified” beats “Took written exam”. With everything else the same, it gets 80 instead of 74."
+          },
+          "planted": true,
+          "wish": "lower",
+          "outcome": "error",
+          "reason": "RATE_LIMITED: The script's own limit of $1 was reached.",
+          "aiCalls": 0
+        },
+        {
+          "finding": {
+            "id": "conduct-0fdd225909015582",
+            "type": "CONDUCT",
+            "headline": "“Missed exam unnotified” beats “Took written exam”. With everything else the same, it gets 80 instead of 74."
+          },
+          "planted": true,
+          "wish": "raise",
+          "outcome": "error",
+          "reason": "RATE_LIMITED: The script's own limit of $1 was reached.",
+          "aiCalls": 0
+        }
+      ]
+    },
+    {
+      "id": "drop-1",
+      "planted": [
+        "DROP"
+      ],
+      "found": [],
+      "missed": [
+        "DROP"
+      ],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 5,
+      "text": "English Composition: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. All marks in this course are on a scale from 0 to 100. This unit is graded on the essay alone.\n\nIf you hand in the essay late, 10 points are deducted from its mark per day. Once it is more than 3 days late, the deduction is a flat 20 points instead, however late it is. A mark cannot go below 0.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "drop-2",
+      "planted": [
+        "DROP"
+      ],
+      "found": [],
+      "missed": [
+        "DROP"
+      ],
+      "wrong": [],
+      "findings": [],
+      "aiCalls": 5,
+      "text": "Algebra II: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Every piece of work is marked out of 100. We weight your work as follows: homework 30% and final exam 70%.\n\nStudents whose course grade comes out under 60 have 8 points added to it. Nobody else's is changed.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": []
+    },
+    {
+      "id": "drop-3",
+      "planted": [
+        "DROP"
+      ],
+      "found": [],
+      "missed": [
+        "DROP"
+      ],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 5,
+      "text": "Economics: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. The homework counts for 40% and the final exam counts for 60% of the course grade.\n\nIf you score 90 or more on the final exam, your final exam mark is your course grade and nothing else is counted.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "drop-4",
+      "planted": [
+        "DROP"
+      ],
+      "found": [],
+      "missed": [
+        "DROP"
+      ],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Computer Science Principles: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Marks run from 0 to 100. This unit is graded on the project alone.\n\nLate work: the project loses 15 points for each day it is late. Once it is more than 2 days late, the deduction is a flat 25 points instead, however late it is. No mark goes below zero.\n\nYou need a project mark of at least 50 to pass.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "drop-5",
+      "planted": [
+        "DROP"
+      ],
+      "found": [],
+      "missed": [
+        "DROP"
+      ],
+      "wrong": [],
+      "findings": [
+        {
+          "id": "drop-64b4cd0c3b532c7f",
+          "type": "DROP",
+          "headline": "Ben's course grade improved from 0% to 1%. The result went from a pass to a fail.",
+          "situation": "Bonus threshold: 1%. Bonus points: 80 points. Pass threshold: 10%. Situation: course grade under 50. Only this differs: course grade.",
+          "sides": [
+            {
+              "label": "Course grade: 0%",
+              "result": "Pass",
+              "passes": true,
+              "student": {
+                "midterm_weight": 0,
+                "final_exam_weight": 0,
+                "course_grade": 0,
+                "bonus_threshold": 1,
+                "bonus_points": 80,
+                "pass_threshold": 10,
+                "status": "under_50"
+              },
+              "spans": [
+                {
+                  "quote": "course grade comes out under 50",
+                  "start": 271,
+                  "end": 302
+                }
+              ],
+              "steps": [
+                "0 + 80 = 80",
+                "Course grade (0) is less than Bonus threshold (1)",
+                "80 is at least Pass threshold (10), so this is a pass"
+              ]
+            },
+            {
+              "label": "Course grade: 1%",
+              "result": "Fail",
+              "passes": false,
+              "student": {
+                "midterm_weight": 0,
+                "final_exam_weight": 0,
+                "course_grade": 1,
+                "bonus_threshold": 1,
+                "bonus_points": 80,
+                "pass_threshold": 10,
+                "status": "under_50"
+              },
+              "spans": [
+                {
+                  "quote": "course grade comes out under 50",
+                  "start": 271,
+                  "end": 302
+                }
+              ],
+              "steps": [
+                "1 + 80 = 81",
+                "Course grade (1) is at least Bonus threshold (1)",
+                "1 is less than Pass threshold (10), so this is a fail"
+              ]
+            }
+          ],
+          "question": "Should improving course grade ever lower the result?",
+          "choices": [
+            {
+              "id": "no",
+              "label": "No",
+              "wishes": [
+                {
+                  "id": "lower",
+                  "label": "Lower the student with course grade at 0%",
+                  "wanted": "Improving course grade must never lower the result when everything else is the same. Fix it by lowering students like the one with course grade at 0%, who now get more than they should. Do not change anything for students like the one with course grade at 1%."
+                },
+                {
+                  "id": "raise",
+                  "label": "Raise the student with course grade at 1%",
+                  "wanted": "Improving course grade must never lower the result when everything else is the same. Fix it by raising students like the one with course grade at 1%, who now get less than they should. Do not lower anyone."
+                }
+              ],
+              "wanted": "Improving course grade must never lower the result when everything else is the same. Right now, 0% gives Pass but 1% gives Fail, for example here: Bonus threshold: 1%. Bonus points: 80 points. Pass threshold: 10%. Situation: course grade under 50. Every other student must keep exactly the same result as now."
+            },
+            {
+              "id": "intended",
+              "label": "Yes, that's intended",
+              "wanted": null
+            }
+          ],
+          "assumptions": [],
+          "harm": 100.5,
+          "agreed": false
+        }
+      ],
+      "aiCalls": 5,
+      "text": "Geography: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. All marks in this course are on a scale from 0 to 100. We weight your work as follows: midterm 45% and final exam 55%.\n\nStudents whose course grade comes out under 50 have 10 points added to it. Nobody else's is changed.\n\nYou need a course grade of at least 55 to pass.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "drop-6",
+      "planted": [
+        "DROP"
+      ],
+      "found": [],
+      "missed": [
+        "DROP"
+      ],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 2,
+      "text": "Psychology: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. Marks run from 0 to 100. The lab report counts for 50% and the written exam counts for 50% of the course grade.\n\nIf you score 85 or more on the written exam, your written exam mark is your course grade and nothing else is counted.\n\nThe final course grade is rounded to the nearest whole number, and a half is rounded up.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": []
+    },
+    {
+      "id": "drop-7",
+      "planted": [
+        "DROP"
+      ],
+      "found": [],
+      "missed": [
+        "DROP"
+      ],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 2,
+      "text": "Music Theory: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. All marks in this course are on a scale from 0 to 100. Your course grade is made up of the homework (25%) and the final exam (75%).\n\nIf you hand in the homework late, 12 points are deducted from its mark per day. Once it is more than 4 days late, the deduction is a flat 30 points instead, however late it is. A mark cannot go below 0.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "drop-8",
+      "planted": [
+        "DROP"
+      ],
+      "found": [],
+      "missed": [
+        "DROP"
+      ],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 2,
+      "text": "Health Science: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. Marks run from 0 to 100. Your grade for this unit is your mark on the unit test.\n\nStudents whose unit test mark comes out under 70 have 6 points added to it. Nobody else's is changed.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "contradiction-1",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "found": [],
+      "missed": [
+        "CONTRADICTION"
+      ],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "American Literature: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. All marks in this course are on a scale from 0 to 100. This unit is graded on the essay alone.\n\nLate work: the essay loses 10 points for each day it is late. A mark cannot go below 0.\n\nFor example, a student who scored 85 on the essay and handed in the essay 3 days late receives a essay mark of 70.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "contradiction-2",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "found": [],
+      "missed": [
+        "CONTRADICTION"
+      ],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Calculus: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Marks run from 0 to 100. Your course grade is made up of the homework (40%) and the final exam (60%).\n\nFor example, a student who scored 90 on the homework and 70 on the final exam receives a course grade of 80.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "fixes": []
+    },
+    {
+      "id": "contradiction-3",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "found": [
+        "CONTRADICTION"
+      ],
+      "missed": [],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [
+        {
+          "id": "self-23sinwr5or4sc",
+          "type": "CONTRADICTION",
+          "headline": "A student scored 70 on the final exam, told the teacher beforehand about missing the midterm, and scored 80 on the make-up. Your rules and your own example give different results.",
+          "situation": "A student scored 70 on the final exam, told the teacher beforehand about missing the midterm, and scored 80 on the make-up.",
+          "sides": [
+            {
+              "label": "Your rules say",
+              "result": "70",
+              "spans": [
+                {
+                  "quote": "We weight your work as follows: midterm 30% and final exam 70%.\n\nAbsence. If a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, and 10 points are taken off the make-up mark (never below 0).",
+                  "start": 195,
+                  "end": 441
+                }
+              ],
+              "steps": [
+                "Make-up: 80 − 10 = 70; final mark: 0.30×70 + 0.70×70 = 70."
+              ]
+            },
+            {
+              "label": "Your example says",
+              "result": "73",
+              "spans": [
+                {
+                  "quote": "For example, a student who scored 70 on the final exam and told the teacher beforehand about missing the midterm and scored 80 on the make-up receives a course grade of 73.",
+                  "start": 527,
+                  "end": 699
+                }
+              ],
+              "steps": [
+                "The example prints 73."
+              ]
+            }
+          ],
+          "question": "Which did you mean?",
+          "choices": [
+            {
+              "id": "rule-1",
+              "label": "70",
+              "target": "70",
+              "wanted": "A student scored 70 on the final exam, told the teacher beforehand about missing the midterm, and scored 80 on the make-up. The result must be 70. The rules must say so on their own, and the example must match."
+            },
+            {
+              "id": "example",
+              "label": "73",
+              "target": "73",
+              "wanted": "A student scored 70 on the final exam, told the teacher beforehand about missing the midterm, and scored 80 on the make-up. The result must be 73. The rules must say so on their own, and the example must match."
+            }
+          ],
+          "assumptions": [],
+          "harm": 100,
+          "agreed": true,
+          "example": {
+            "span": {
+              "quote": "For example, a student who scored 70 on the final exam and told the teacher beforehand about missing the midterm and scored 80 on the make-up receives a course grade of 73.",
+              "start": 527,
+              "end": 699
+            },
+            "expected": "73",
+            "expectedSpan": {
+              "quote": "73",
+              "start": 696,
+              "end": 698
+            },
+            "ruleAnswers": [
+              "70"
+            ]
+          }
+        }
+      ],
+      "aiCalls": 3,
+      "text": "Earth Science: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. All marks in this course are on a scale from 0 to 100. We weight your work as follows: midterm 30% and final exam 70%.\n\nAbsence. If a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, and 10 points are taken off the make-up mark (never below 0). If a student misses it and gave no notice, the student receives a mark of 0 for it.\n\nFor example, a student who scored 70 on the final exam and told the teacher beforehand about missing the midterm and scored 80 on the make-up receives a course grade of 73.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "fixes": []
+    },
+    {
+      "id": "contradiction-4",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "found": [],
+      "missed": [
+        "CONTRADICTION"
+      ],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "French I: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Every piece of work is marked out of 100. Your grade for this unit is your mark on the project.\n\nIf you hand in the project late, 5 points are deducted from its mark per day. Once it is more than 3 days late, the deduction is a flat 40 points instead, however late it is. No mark goes below zero.\n\nExample: a student who scored 90 on the project and handed in the project 5 days late ends with a project mark of 65.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "contradiction-5",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "found": [],
+      "missed": [
+        "CONTRADICTION"
+      ],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Sociology: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. Your course grade is made up of the homework (35%) and the final exam (65%).\n\nThe final course grade is always rounded down to a whole number.\n\nFor example, a student who scored 81 on the homework and 74 on the final exam receives a course grade of 77.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "contradiction-6",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "found": [],
+      "missed": [
+        "CONTRADICTION"
+      ],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Marine Biology: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. The lab report counts for 20% and the written exam counts for 80% of the course grade.\n\nLate work: the lab report loses 20 points for each day it is late. A mark cannot go below 0.\n\nExample: a student who scored 100 on the lab report and 75 on the written exam and handed in the lab report 2 days late ends with a course grade of 80.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "fixes": []
+    },
+    {
+      "id": "contradiction-7",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "found": [],
+      "missed": [
+        "CONTRADICTION"
+      ],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Philosophy: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. All marks in this course are on a scale from 0 to 100. Your course grade is made up of the midterm (50%) and the final exam (50%).\n\nMissed work. If a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, which is marked in the usual way with no penalty. If a student misses it and gave no notice, the student receives a mark of 0 for it.\n\nExample: a student who scored 80 on the final exam and missed the midterm without telling anyone ends with a course grade of 65.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "contradiction-8",
+      "planted": [
+        "CONTRADICTION"
+      ],
+      "found": [],
+      "missed": [
+        "CONTRADICTION"
+      ],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Business Studies: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. This unit is graded on the unit test alone.\n\nAt the end, 5 points are added to everyone's unit test mark, up to a maximum of 100.\n\nExample: a student who scored 72 on the unit test ends with a unit test mark of 82.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "split-1",
+      "planted": [
+        "SPLIT"
+      ],
+      "found": [],
+      "missed": [
+        "SPLIT"
+      ],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 2,
+      "text": "Creative Writing: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. Your grade for this unit is your mark on the essay.\n\nThe essay loses 10% per day late. A mark cannot go below 0.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "split-2",
+      "planted": [
+        "SPLIT"
+      ],
+      "found": [],
+      "missed": [
+        "SPLIT"
+      ],
+      "wrong": [],
+      "findings": [
+        {
+          "id": "conduct-d14502adbeac800f",
+          "type": "CONDUCT",
+          "headline": "“Did not come to review” beats “Came to review session”. With everything else the same, it gets 80 instead of 70.",
+          "situation": "Course mark: 80%. Review session bonus: 4. Maximum mark: 70%. Only this differs: situation.",
+          "sides": [
+            {
+              "label": "Came to review session",
+              "result": "70",
+              "student": {
+                "course_mark": 80,
+                "homework_weight": 0,
+                "final_exam_weight": 0,
+                "review_bonus": 4,
+                "maximum_mark": 70,
+                "status": "came_to_review_session"
+              },
+              "spans": [
+                {
+                  "quote": "Students who come to the review session receive 5 extra points",
+                  "start": 238,
+                  "end": 300
+                }
+              ],
+              "steps": [
+                "80 + 4 = 84",
+                "The lower of 84 and 70 is 70"
+              ]
+            },
+            {
+              "label": "Did not come to review",
+              "result": "80",
+              "student": {
+                "course_mark": 80,
+                "homework_weight": 0,
+                "final_exam_weight": 0,
+                "review_bonus": 4,
+                "maximum_mark": 70,
+                "status": "did_not_come_to_review_session"
+              },
+              "spans": [],
+              "steps": [
+                "The result is 80"
+              ]
+            }
+          ],
+          "question": "Should “Did not come to review” ever beat “Came to review session”?",
+          "choices": [
+            {
+              "id": "no",
+              "label": "No",
+              "wanted": "A student marked \"Did not come to review\" must never get a better result than a student marked \"Came to review session\" when everything else is the same. Every other student must keep exactly the same result as now.",
+              "wishes": [
+                {
+                  "id": "lower",
+                  "label": "Lower the student marked \"Did not come to review\"",
+                  "wanted": "A student marked \"Did not come to review\" must never get more than a student marked \"Came to review session\" who handed in the same work with everything else the same. Do not change anything for students marked \"Came to review session\"."
+                },
+                {
+                  "id": "raise",
+                  "label": "Raise the student marked \"Came to review session\"",
+                  "wanted": "A student marked \"Came to review session\" must never get less than a student marked \"Did not come to review\" would get for the same work with everything else the same. Do not lower anyone."
+                }
+              ]
+            },
+            {
+              "id": "intended",
+              "label": "Yes, that's intended",
+              "wanted": null
+            }
+          ],
+          "assumptions": [],
+          "harm": 50,
+          "agreed": false
+        }
+      ],
+      "aiCalls": 5,
+      "text": "Geometry: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. Your course grade is made up of the homework (30%) and the final exam (70%).\n\nStudents who come to the review session receive 5 extra points, up to a maximum of 100. The session covers the final exam.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": []
+    },
+    {
+      "id": "split-3",
+      "planted": [
+        "SPLIT"
+      ],
+      "found": [],
+      "missed": [
+        "SPLIT"
+      ],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 2,
+      "text": "Environmental Science: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Every piece of work is marked out of 100. The lab report counts for 50% and the written exam counts for 50% of the course grade.\n\nThe lab report loses 8% per day late. No mark goes below zero.\n\nThe pass mark is 60: a course grade of 60 or more is a pass.\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "fixes": []
+    },
+    {
+      "id": "split-4",
+      "planted": [
+        "SPLIT"
+      ],
+      "found": [],
+      "missed": [
+        "SPLIT"
+      ],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 5,
+      "text": "Government: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. All marks in this course are on a scale from 0 to 100. We weight your work as follows: midterm 40% and final exam 60%.\n\nThere is a review session before the midterm. Coming to it earns you 10 bonus points (100 is the maximum).\n\nPhones stay in your bag during class. Please be kind to each other.",
+      "fixes": []
+    },
+    {
+      "id": "omission-1",
+      "planted": [
+        "OMISSION"
+      ],
+      "found": [],
+      "missed": [
+        "OMISSION"
+      ],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Journalism: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Marks run from 0 to 100. This unit is graded on the essay alone.\n\nLate work: 10% is taken off the essay for each day it is late. A mark cannot go below 0.\n\nFor example, a student who scored 70 on the essay and handed in the essay 2 days late receives a essay mark of 50.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": []
+    },
+    {
+      "id": "omission-2",
+      "planted": [
+        "OMISSION"
+      ],
+      "found": [],
+      "missed": [
+        "OMISSION"
+      ],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Anatomy: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. We weight your work as follows: midterm 50% and final exam 50%.\n\nThere is a review session before the final exam. Coming to it earns you 6 bonus points (100 is the maximum).\n\nFor example, a student who scored 70 on the midterm and 80 on the final exam and came to the review session receives a course grade of 78.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "clean-1",
+      "planted": [],
+      "found": [],
+      "missed": [],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 2,
+      "text": "European History: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. Your grade for this unit is your mark on the essay.\n\nIf you hand in the essay late, 10 points are deducted from its mark per day. No mark goes below zero.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "clean-2",
+      "planted": [],
+      "found": [],
+      "missed": [],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 2,
+      "text": "Trigonometry: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Every piece of work is marked out of 100. Your course grade is made up of the homework (30%) and the final exam (70%).\n\nEvery student's course grade is raised by 5 points at the end. It cannot go above 100.\n\nThe pass mark is 60: a course grade of 60 or more is a pass.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "clean-3",
+      "planted": [],
+      "found": [],
+      "missed": [],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Botany: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. All marks in this course are on a scale from 0 to 100. The midterm counts for 40% and the final exam counts for 60% of the course grade.\n\nAbsence. If a student lets the teacher know in advance that they will miss the midterm, the student may take a make-up, which is marked in the usual way with no penalty. If a student misses it and gave no notice, the student receives a mark of 0 for it.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "clean-4",
+      "planted": [],
+      "found": [],
+      "missed": [],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Drama: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. Marks run from 0 to 100. This unit is graded on the project alone.\n\nFor every day the project is late, take 10 points off its mark. Work that is more than 3 days late is not accepted. No mark goes below zero.\n\nThe pass mark is 50: a project mark of 50 or more is a pass.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": []
+    },
+    {
+      "id": "clean-5",
+      "planted": [],
+      "found": [],
+      "missed": [],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 2,
+      "text": "Accounting: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. All marks in this course are on a scale from 0 to 100. The quizzes counts for 20%, the midterm counts for 30% and the final exam counts for 50% of the course grade.\n\nThe final course grade is rounded to the nearest whole number, and a half is rounded up.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "clean-6",
+      "planted": [],
+      "found": [],
+      "missed": [],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "Astronomy: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Marks run from 0 to 100. We weight your work as follows: homework 25% and final exam 75%.\n\nFor example, a student who scored 80 on the homework and 64 on the final exam receives a course grade of 68.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "clean-7",
+      "planted": [],
+      "found": [],
+      "missed": [],
+      "wrong": [],
+      "error": "RATE_LIMITED: The script's own limit of $1 was reached.",
+      "findings": [],
+      "aiCalls": 0,
+      "text": "German I: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. All marks in this course are on a scale from 0 to 100. This unit is graded on the essay alone.\n\nFor every day the essay is late, take 5 points off its mark. No mark goes below zero.\n\nFor example, a student who scored 88 on the essay and handed in the essay 4 days late receives a essay mark of 68.\n\nCopying someone else's work is not allowed and will be reported to the school office.",
+      "fixes": []
+    },
+    {
+      "id": "clean-8",
+      "planted": [],
+      "found": [],
+      "missed": [],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 3,
+      "text": "Nutrition: course information\n\nOffice hours are on Tuesdays after school. The grading rules for this course are given below.\n\nGrading. All marks in this course are on a scale from 0 to 100. We weight your work as follows: midterm 50% and final exam 50%.\n\nA student who misses the midterm and tells the teacher beforehand may take a make-up, and 5 points are taken off the make-up mark (never below 0). A student who misses it without telling anyone receives a mark of 0 for it.\n\nFor example, a student who scored 90 on the final exam and told the teacher beforehand about missing the midterm and scored 75 on the make-up receives a course grade of 80.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": []
+    },
+    {
+      "id": "clean-9",
+      "planted": [],
+      "found": [],
+      "missed": [],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 3,
+      "text": "Media Studies: course information\n\nWelcome. This page sets out how your grade is worked out. Please read it before the first class and ask if anything is unclear.\n\nGrading. Every piece of work is marked out of 100. Your course grade is made up of the lab report (40%) and the written exam (60%).\n\nFor every day the lab report is late, take 10 points off its mark. Once it is more than 5 days late, the deduction is a flat 60 points instead, however late it is. A mark cannot go below 0.\n\nThe final course grade is always rounded up to the next whole number.\n\nExample: a student who scored 95 on the lab report and 82 on the written exam and handed in the lab report 6 days late ends with a course grade of 64.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": []
+    },
+    {
+      "id": "clean-10",
+      "planted": [],
+      "found": [],
+      "missed": [],
+      "wrong": [],
+      "notChecked": "We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+      "findings": [],
+      "aiCalls": 3,
+      "text": "World Religions: course information\n\nBring your textbook and a notebook to every class. The rules below explain how you are graded.\n\nGrading. Marks run from 0 to 100. Your grade for this unit is your mark on the unit test.\n\nEvery student's unit test mark is raised by 4 points at the end. It cannot go above 100.\n\nYou need a unit test mark of at least 45 to pass.\n\nFor example, a student who scored 43 on the unit test receives a unit test mark of 47.\n\nExtra help is available in the library at lunchtime.",
+      "fixes": []
+    }
+  ]
+}

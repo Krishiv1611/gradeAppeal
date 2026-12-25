@@ -125,8 +125,8 @@
 /* The teacher's pen goes round the mark once it has landed. */
 .circle {
   position: absolute;
-  inset: calc(var(--hero) * -0.14) calc(var(--hero) * -0.13) calc(var(--hero) * -0.12)
-    calc(var(--hero) * (0.62 * (3 - var(--digits)) - 0.09));
+  inset: calc(var(--hero) * -0.14) calc(var(--hero) * -0.19) calc(var(--hero) * -0.12)
+    calc(var(--hero) * (0.62 * (3 - var(--digits)) - 0.13));
   pointer-events: none;
 }
 .circle svg {

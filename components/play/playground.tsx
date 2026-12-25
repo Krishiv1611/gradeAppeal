@@ -25,7 +25,7 @@ export function Playground({ policy, heading: Heading = "h2" }: { policy: Policy
   const price =
     pays.changed === 0
       ? isSchool(settled) ? "These are the school's own numbers. Move one to start." : "Nobody's marks change."
-      : `${pays.lose === 0 ? "Nobody loses" : `${count(pays.lose)} lose`} marks and ${pays.gain === 0 ? "nobody gains" : `${count(pays.gain)} gain`}.`;
+      : `Of 3,333 invented students, ${pays.lose === 0 ? "nobody loses" : `${count(pays.lose)} lose`} marks and ${pays.gain === 0 ? "nobody gains" : `${count(pays.gain)} gain`}.`;
   const result = `${unfair === 0 ? "Fixed. Nobody gains by skipping." : `${count(unfair)} of ${PAIRS} pairs: skipping gets more.`} ${price}`;
 
   return (
@@ -46,7 +46,7 @@ export function Playground({ policy, heading: Heading = "h2" }: { policy: Policy
             {pays.changed > 0 ? <strong>Who pays? </strong> : null}
             {price}
           </p>
-          {pays.changed > 0 ? <p className="text-sm max-sm:hidden">{beyondMarks(pays).join(" ")}</p> : null}
+          {pays.changed > 0 ? <p className="text-sm leading-snug">{beyondMarks(pays).join(" ")}</p> : null}
         </div>
       </div>
 

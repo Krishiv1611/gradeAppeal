@@ -4,6 +4,7 @@ import { SampleSchema, type Sample } from "@/lib/contract";
 
 /** Null when the file is missing or doesn't match the contract. The screen then says so. */
 export async function loadSample(id: Sample["id"]): Promise<Sample | null> {
+  "use cache"; // so a link can load a whole sample before anyone taps it
   const folder = join(process.cwd(), "evidence", "samples");
   // Written out in full, so the build can see which files to ship.
   const files: Record<Sample["id"], string> = {

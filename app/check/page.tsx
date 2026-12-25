@@ -13,7 +13,13 @@ const IDS: Sample["id"][] = ["handbook", "own-example", "uk-policy", "clean"];
 
 export default function CheckPage({ searchParams }: PageProps<"/check">) {
   return (
-    <Suspense fallback={<div className="min-h-dvh" aria-busy="true" />}>
+    <Suspense
+      fallback={
+        <p role="status" className="grid min-h-dvh place-items-center text-2xl font-bold">
+          Opening the rules&hellip;
+        </p>
+      }
+    >
       <Check searchParams={searchParams} />
     </Suspense>
   );

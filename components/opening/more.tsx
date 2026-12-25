@@ -11,7 +11,7 @@ export type Proof = { value: string; label: string };
 const REASONS = [
   ["Your exact words, or nothing", "If the AI quotes words that aren’t in your text, code rejects them."],
   ["Two readings must agree", "If no two do, we show the result as a question, not as fact."],
-  ["Code does the sums", "The AI never adds up a mark. Code does, with exact fractions, and shows every step."],
+  ["Code does the sums", "Code works out every invented student’s mark with exact fractions, and shows every step."],
   ["It can still miss things", "“Nothing found” doesn’t mean that a policy is fair. You decide what was meant."],
 ];
 
@@ -106,6 +106,7 @@ export function More({
                 <p className="mt-auto text-sm text-muted">{rule.caveat}</p>
                 <Link
                   href={`/check?sample=${rule.id}`}
+                  prefetch
                   className="mt-2 inline-flex min-h-11 items-center self-start font-semibold text-action underline underline-offset-4"
                 >
                   Open this rule

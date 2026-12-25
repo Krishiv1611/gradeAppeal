@@ -33,7 +33,7 @@ export function LinkButton({
   children: ReactNode;
 }) {
   return (
-    <Link href={href} className="ga-button" data-variant={variant} data-full={full}>
+    <Link href={href} prefetch className="ga-button" data-variant={variant} data-full={full}>
       {children}
     </Link>
   );

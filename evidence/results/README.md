@@ -14,4 +14,9 @@
 | `test-a.json` | `npx tsx eval/test-a.ts` |
 | `test-b.json` | `npx tsx eval/test-b.ts` |
 | `versus-plain.json` | `npx tsx eval/versus-plain.ts` |
+| `injection.json` | `npx tsx eval/injection.ts` |
 | `test-c.json` | `npx tsx eval/test-c.ts` |
+| `test-c-repeat.json` | `npx tsx eval/test-c.ts --sum` with the result files of the repeat runs. It adds up four more runs of test C with other seeds |
+| `samples.json` | `npx tsx eval/samples.ts`. The numbers the prepared samples show, worked out again by the second engine |
+
+In the first try of the repeat, 2 of the 68,014 printed sums were wrong, because a very small number was printed as 0 in the working. We fixed that and ran all four seeds again, so `test-c-repeat.json` shows only the second try.

@@ -218,6 +218,7 @@ export function SampleLinks({ wide = false }: { /** Room for two in a row. */ wi
           <li key={id}>
             <Link
               href={`/check?sample=${id}`}
+              prefetch
               className="ga-tile block"
               aria-labelledby={`sample-${id}`}
               aria-describedby={`sample-${id}-line`}

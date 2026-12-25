@@ -41,5 +41,5 @@ Fonts: `--font-policy` Source Serif 4, `--font-app` Bricolage Grotesque, both th
 - Everything works with reduced motion (show the end state) and forced colours.
 - No school names anywhere in the app.
 - Desktop is a single centred column, larger. Not two panes.
-- Samples that are not recorded say: "Prepared in advance, not a live AI run. Marks worked out by code."
+- Samples that are not recorded say: "Prepared in advance, not a live AI run. Results worked out by code, or by hand when there is no typed policy."
 - Never show invented numbers. If data is missing, say what is missing.

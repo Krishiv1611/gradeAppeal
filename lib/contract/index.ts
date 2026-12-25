@@ -385,7 +385,7 @@ export type RepairEvent = z.infer<typeof RepairEventSchema>;
  * How a sample came to exist. The UI must say so.
  *  recorded      : a saved real AI run. Label "Recorded run, [date], [model]".
  *  hand_encoded  : typed out in advance by us, results computed by the engine.
- *                  Label "Prepared in advance, not a live AI run. Marks worked out by code."
+ *                  Label "Prepared in advance, not a live AI run. Results worked out by code, or by hand when there is no typed policy."
  * Never label a hand_encoded sample as a recorded run.
  */
 export const SampleSchema = z.object({

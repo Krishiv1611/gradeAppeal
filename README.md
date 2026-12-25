@@ -55,16 +55,16 @@ Full credit after a suspension may be deliberate. The result we ask about is the
 
 | The question | Our answer, with the proof |
 |---|---|
-| **Innovation & Creativity** · 30 points | |
+| **Innovation & Creativity** | **30 points** |
 | Is it original, creative and unique? | It tests grading rules like software, on [students who don't exist](lib/engine/search.ts). A policy's own worked example becomes [an exam it has to pass](lib/ai/self-exam.ts). Every fix shows [who pays for it](#who-pays-for-the-fix). The work that came before us is [credited](#related-work) |
 | Does it solve a real problem in a fresh way? | It starts from [a real handbook](evidence/sources/handbook.md) where skipping class can beat coming to class. Marking tools check students. This checks the rules, before anyone is graded |
-| **Technical Execution & Complexity** · 30 points | |
+| **Technical Execution & Complexity** | **30 points** |
 | Is the code functional, well-structured and robust? | [Typed contract, engine, AI and screens](#run-it) are kept apart, with over 500 tests on every push. Two engines, written separately, gave [the same 813,540 results](#what-we-measured). If a fix fails its re-check, nothing is changed |
 | How well does it use APIs, frameworks and algorithms? | AI turns prose into [a small typed language](lib/contract/index.ts) under a strict schema. [Quotes that aren't in the text are rejected](lib/ai/spans.ts). Code searches with [exact fractions](lib/engine/fraction.ts), in a Web Worker, and never runs what the AI wrote. There is no database on purpose, so our server stores nothing you paste |
-| **Design & User Experience** · 20 points | |
+| **Design & User Experience** | **20 points** |
 | Is it intuitive, responsive and appealing? | [One question, one tap](https://grade-appeal.vercel.app), [on a phone or a laptop](#the-screens). Yellow means one thing: these exact words caused this result |
 | Is the journey seamless from start to finish? | Paste or open a file, see the clash, choose who pays, copy the new wording. No login and no key. [A playground](https://grade-appeal.vercel.app/play) lets you change the rules yourself |
-| **Presentation & Impact** · 20 points | |
+| **Presentation & Impact** | **20 points** |
 | Are the problem, solution and impact clear? | The problem is the first screen: same homework, three marks. [Who it helps](#who-it-helps) and [what it can't do](#limits) are written down, and [we publish our misses](#results) |
 | Is it deployable and practical? | [It is live](https://grade-appeal.vercel.app), and [five steps](#run-it) put your own copy on Vercel. It ends in something to use: corrected wording, a change memo, a PDF report or a polite question for a teacher |
 

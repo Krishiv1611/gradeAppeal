@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FindingSchema, PolicySchema, SampleSchema, type Finding, type Policy } from "@/lib/contract";
 import { CONDUCT, CONTRADICTION, EXAM_FIX, EXAM_TEXT, LATE_TEXT, OMISSION, PAYS_LOWER, PAYS_RAISE, POLICY, SAMPLE, STATES, UNSURE, NOTHING } from "./__fixtures__";
-import { combineEdits, correctedRules, currentFinding, emptyState, isSoft, marksOf, notChecked, rank, reduce, repairKey, sampleState, screenOf, splitExample, stepOf } from "./model";
+import { combineEdits, correctedRules, currentFinding, emptyState, isSoft, marksOf, nextProblem, notChecked, rank, reduce, repairKey, sampleState, screenOf, splitExample, stepOf, type CheckState } from "./model";
 import { isMark, splitResult } from "./result";
 import { everyDay } from "./days";
 import { LIVE_EXAMPLES } from "./live-examples";
@@ -111,6 +111,16 @@ describe("text", () => {
     expect(stepOf(state, CONTRADICTION)).toBe("fixed");
     const fixed = EXAM_FIX.find((e) => e.type === "fixed");
     expect(correctedRules(state, CONTRADICTION.id)).toEqual({ text: fixed?.newText, fixes: 1 });
+  });
+  it("stops offering a problem as the next one once it is fixed or intended", () => {
+    let state: CheckState = { ...withExam, findings: [CONDUCT, CONTRADICTION], currentId: CONDUCT.id };
+    expect(nextProblem(state, [])?.id).toBe(CONTRADICTION.id);
+    expect(nextProblem(state, [CONTRADICTION.id])).toBeUndefined();
+    const key = repairKey(CONTRADICTION.id, "rule");
+    state = reduce(state, { do: "answer", id: CONTRADICTION.id, choiceId: "rule" });
+    state = reduce(state, { do: "repair_started", key });
+    for (const event of EXAM_FIX) state = reduce(state, { do: "repair_event", key, event });
+    expect(nextProblem({ ...state, currentId: CONDUCT.id }, [])).toBeUndefined();
   });
   it("separates a limit from its number", () => {
     expect(splitResult("at most 50")).toEqual({ before: "at most", main: "50" });

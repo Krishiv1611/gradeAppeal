@@ -126,6 +126,7 @@ describe("printed sums", () => {
     ["The lowest of 0.72, 80 and 2.31 is 0.72", "right"], ["The higher of 0 and 47.5 is 0", "wrong"],
     ["3333.33 \u00d7 0.1425 = 475", "shortened_input"], ["3333.33 \u00d7 0.1425 = 480", "wrong"],
     ["80 \u00d7 62.9 \u2248 5032.3", "shortened_input"], ["0.0038 \u00f7 3 \u2248 0", "right"], ["80 \u00d7 62.9 \u2248 5040", "wrong"],
+    ["The lower of 62.9 and 80 is about 62.904", "right"], ["The lower of 62.9 and 80 is about 63", "wrong"],
     ["45 is at least 45, so this is a pass", "not_a_sum"],
   ])("%s: %s", (line, verdict) => expect(checkStep(line)).toBe(verdict));
 });

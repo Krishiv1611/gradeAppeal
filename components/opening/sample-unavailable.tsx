@@ -6,7 +6,7 @@ export function SampleUnavailable() {
   return (
     <main className={styles.page}>
       <h1 className={styles.question}>
-        <span>Find the unfair grade</span> <span>before a student does.</span>
+        <span>Find the unintended grade</span> <span>before a student does.</span>
       </h1>
       <div className={styles.unavailable}>
         <Notice title="Sample unavailable">

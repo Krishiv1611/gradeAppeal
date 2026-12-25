@@ -10,7 +10,7 @@ import { CoverUp } from "./cover-up";
 import { NotChecked, WhatWeTried } from "./coverage";
 import { FindingView } from "./finding-view";
 import {
-  chosenFix, currentFinding, marksOf, notChecked, playsCoverUp, repairKey, screenOf, stepOf, type CheckState, type Tag,
+  chosenFix, currentFinding, marksOf, nextProblem, notChecked, playsCoverUp, repairKey, screenOf, stepOf, type CheckState, type Tag,
 } from "./model";
 import { PasteForm, SampleLinks } from "./paste-form";
 import { useCheck } from "./use-check";
@@ -393,9 +393,7 @@ function WhatNext({
   intended: readonly string[];
   onSelect: (id: string) => void;
 }) {
-  const waiting = state.findings.find(
-    (f) => f.id !== state.currentId && !intended.includes(f.id) && state.repairs[f.id]?.kind !== "fixed",
-  );
+  const waiting = nextProblem(state, intended);
   const toNext = waiting ? (
     <Button variant={sample?.id === "handbook" ? "quiet" : "secondary"} onClick={() => onSelect(waiting.id)}>
       See the next problem

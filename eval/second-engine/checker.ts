@@ -269,7 +269,7 @@ export function checkStep(line: string): StepCheck {
   const unit = (places: number): Q => ({ p: 1n, q: 10n ** BigInt(places) });
   const said = read(right);
   // With "about equal", numbers are cut to two or three places and trailing zeros are dropped, so 62.9 may be 62.904.
-  const about = text.includes("\u2248");
+  const about = text.includes("\u2248") || text.includes("is about");
   const slack = about ? unit(2) : decimals(right) ? unit(decimals(right)) : fromNumber(0);
   const values = inputs.map(read);
   const exact = work(values);

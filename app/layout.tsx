@@ -16,9 +16,9 @@ const sourceSerif = Source_Serif_4({
   display: "swap",
 });
 
-const title = "Grade Appeal: find the unfair grade before a student does";
+const title = "Grade Appeal: find the unintended grade before a student does";
 const description =
-  "Paste a grading policy. Grade Appeal finds the student it treats unfairly, shows the exact words that cause it, and helps you fix them.";
+  "Paste a grading policy. Grade Appeal finds results you may not have meant, shows the exact words that cause them, and helps you fix them.";
 
 export const metadata: Metadata = {
   title,

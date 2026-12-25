@@ -111,7 +111,7 @@ export function Opening({ rows }: { rows: OpeningRow[] }) {
 
       <div className={styles.next}>
         <p className={styles.about} data-shown={!revealed}>
-          Grade Appeal tries grading rules on invented students, to find the unfair grade before a
+          Grade Appeal tries grading rules on invented students, to find the unintended grade before a
           real student gets it.
         </p>
         <div ref={conclusion} className={styles.conclusion}>

@@ -293,6 +293,10 @@ export function chosenFix(state: CheckState, findingId: string): { key: string; 
   return repair?.kind === "fixed" ? { key, repair } : null;
 }
 
+/** Another finding that is neither fixed nor marked as intended. */
+export const nextProblem = (state: CheckState, intended: readonly string[]): Finding | undefined =>
+  state.findings.find((f) => f.id !== state.currentId && !intended.includes(f.id) && !chosenFix(state, f.id));
+
 /* ---------------------------- findings ---------------------------- */
 
 /** A softer note: shown as a question about the wording, never as a fact. */

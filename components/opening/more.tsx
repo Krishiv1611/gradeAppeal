@@ -208,7 +208,11 @@ export function More({
           No account and no key needed.{" "}
           <Link href="/how" className="font-semibold underline underline-offset-4">
             See how we tested it
-          </Link>
+          </Link>{" "}
+          or{" "}
+          <a href="https://youtu.be/Mi28xLnIn9g" className="font-semibold underline underline-offset-4">
+            watch the video
+          </a>
         </p>
       </section>
     </>

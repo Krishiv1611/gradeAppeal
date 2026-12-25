@@ -6,7 +6,7 @@
 
 In one real school handbook, late homework can get more marks if you skipped class than if you came.
 
-[![Try it live](https://img.shields.io/badge/Try_it_live-2446d6?style=for-the-badge)](https://grade-appeal.vercel.app) [![Fix the rules yourself](https://img.shields.io/badge/Fix_the_rules_yourself-12382f?style=for-the-badge)](https://grade-appeal.vercel.app/play)
+[![Try it live](https://img.shields.io/badge/Try_it_live-2446d6?style=for-the-badge)](https://grade-appeal.vercel.app) [![Fix the rules yourself](https://img.shields.io/badge/Fix_the_rules_yourself-12382f?style=for-the-badge)](https://grade-appeal.vercel.app/play) [![Watch the video](https://img.shields.io/badge/Watch_the_video-cf2222?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/Mi28xLnIn9g)
 
 No login, no key.
 

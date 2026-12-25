@@ -2,7 +2,7 @@
 
 - **Tagline:** We test grading rules on students who don't exist, so real ones don't pay for the mistake.
 - **Live link:** https://grade-appeal.vercel.app
-- **Video:** [PLACEHOLDER: video link]
+- **Video:** https://youtu.be/Mi28xLnIn9g
 - **Built with:** Next.js, React, TypeScript, Tailwind CSS, Zod, Tesseract.js, OpenRouter, Vercel
 
 ---

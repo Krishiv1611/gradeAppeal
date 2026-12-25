@@ -12,7 +12,7 @@ No login, no key.
 
 <a href="https://grade-appeal.vercel.app"><img src="media/readme/hero.svg" width="820" alt="Same perfect homework, two days late. Came to class: at most 50, an F. Skipped with no excuse: 70. Suspended: 100."></a>
 
-[![Tests](https://github.com/Krishiv1611/gradeAppeal/actions/workflows/test.yml/badge.svg)](https://github.com/Krishiv1611/gradeAppeal/actions/workflows/test.yml) [![Two engines agree](https://img.shields.io/badge/two_engines_agree-160%2C620_of_160%2C620-15161a)](evidence/results/test-c.json) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-555b67)](LICENSE)
+[![Tests](https://github.com/Krishiv1611/gradeAppeal/actions/workflows/test.yml/badge.svg)](https://github.com/Krishiv1611/gradeAppeal/actions/workflows/test.yml) [![Two engines agree](https://img.shields.io/badge/two_engines_agree-813%2C540_of_813%2C540-15161a)](#what-we-measured) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-555b67)](LICENSE)
 
 [For judges](#for-judges) · [How it works](#how-it-works) · [Results](#results) · [Limits](#limits) · [Run it](#run-it)
 

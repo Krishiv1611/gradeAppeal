@@ -11,24 +11,25 @@ const never = () => () => {};
  * PDF. The report is only on the page while it prints, and nothing is sent.
  */
 export function SaveReport({ memo, rules }: { memo: string; rules: string }) {
-  const [printing, setPrinting] = useState(false);
+  // Counts taps. Some in-app browsers never say they have finished printing, and a second tap must still work.
+  const [taps, setTaps] = useState(0);
   const ready = useSyncExternalStore(never, () => true, () => false);
 
   useEffect(() => {
-    if (!printing) return;
-    const done = () => setPrinting(false);
+    if (taps === 0) return;
+    const done = () => setTaps(0);
     window.addEventListener("afterprint", done);
     window.print();
     return () => window.removeEventListener("afterprint", done);
-  }, [printing]);
+  }, [taps]);
 
   const [title, ...sections] = memo.split("\n\n");
   return (
     <>
-      <Button variant="secondary" onClick={() => setPrinting(true)}>
+      <Button variant="secondary" onClick={() => setTaps((n) => n + 1)}>
         Save a report (PDF)
       </Button>
-      {ready && printing
+      {ready && taps > 0
         ? createPortal(
             <article className="ga-report">
               <h1>{title}</h1>

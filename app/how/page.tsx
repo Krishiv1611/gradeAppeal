@@ -24,6 +24,7 @@ const TESTS: { file: string; name: string; what: string; caution?: string; rows:
     file: "test-a.json",
     name: "Schools' own answers",
     what: "We found published policies that contain a worked example. We hid the example, worked it out from the rules that were left, and compared our answer with the printed one. Nobody on the team wrote those answers. Many of the policies are grade-point calculations, so this is not a survey of schools.",
+    caution: "The AI model used is named under the numbers. The live site may use a different one.",
     rows: [
       { label: "Policies tested", at: "summary.policies" },
       { label: "Reached the printed answer", at: "summary.match" },
@@ -35,22 +36,6 @@ const TESTS: { file: string; name: string; what: string; caution?: string; rows:
       { label: "Read by a person: the rule leaves something out", at: "cases", count: labelled("rule leaves something out") },
       { label: "Read by a person: our mistake", at: "cases", count: labelled("our error") },
       { label: "Not yet read by a person", at: "cases", count: labelled("") },
-    ],
-  },
-  {
-    file: "test-b.json",
-    name: "Hidden formulas",
-    what: "We made grading formulas, planted a problem in some of them, and turned them into sentences with templates. The app saw only the sentences. The wording is tidier than a real syllabus, so expect real rules to be harder.",
-    rows: [
-      { label: "Policies tested", at: "summary.rules" },
-      { label: "Problems planted", at: "summary.planted" },
-      { label: "Planted problems found", at: "summary.found" },
-      { label: "Planted problems missed", at: "summary.missed" },
-      { label: "Problems reported that were not planted", at: "summary.wrong" },
-      { label: "Clean policies", at: "summary.cleanRules" },
-      { label: "Clean policies left alone", at: "summary.cleanLeftAlone" },
-      { label: "Checks that failed", at: "summary.errors" },
-      { label: "Full search could not run", at: "summary.couldNotRunFullSearch" },
     ],
   },
   {
@@ -143,7 +128,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 }
 
 function Result({ result }: { result: TestResult }) {
-  if (result.state === "not_run") return <p className="mt-3 font-bold">Not run yet</p>;
+  if (result.state === "not_run") return null;
   if (result.state === "unreadable") {
     return <p className="mt-3 font-bold">There is a results file, but this page could not read it.</p>;
   }
@@ -165,6 +150,7 @@ function Result({ result }: { result: TestResult }) {
 }
 
 export default function HowItWorksPage() {
+  const tests = TESTS.map((test) => ({ ...test, result: readResult(test.file, test.rows) }));
   return (
     <main className="mx-auto w-full max-w-2xl px-5 pb-24 pt-10 text-lg leading-relaxed">
       <h1 className="text-3xl font-bold leading-tight sm:text-4xl">How it works</h1>
@@ -214,20 +200,34 @@ export default function HowItWorksPage() {
           These numbers are read from the result files in our public repository when this page is
           built. Nobody types them in.
         </p>
-        {TESTS.map((test) => (
+        {tests.filter((test) => test.result.state !== "not_run").map((test) => (
           <div key={test.file} className="pt-4">
             <h3 className="font-bold">{test.name}</h3>
             <p className="mt-1">{test.what}</p>
             {test.caution ? <p className="mt-3 font-bold">{test.caution}</p> : null}
-            <Result result={readResult(test.file, test.rows)} />
+            <Result result={test.result} />
           </div>
         ))}
         <div className="pt-4">
+          <h3 className="font-bold">Not finished</h3>
+          <p className="mt-1">
+            We have no score for the AI model on the live site. We started the test with 40 made-up
+            policies on it twice, and the cost cut both runs short.{" "}
+            <a className={link} href={`${REPO}/blob/main/evidence/results/test-b.partial.json`}>
+              The unfinished run is public
+            </a>
+            .
+            {tests.some((test) => test.result.state === "not_run")
+              ? ` Not run yet: ${tests.filter((test) => test.result.state === "not_run").map((test) => test.name.toLowerCase()).join(", ")}.`
+              : null}
+          </p>
+        </div>
+        <div className="pt-4">
           <Disclosure summary="Why not just ask a chatbot?">
             <p>
-              You can ask a chatbot. In our earlier scripts, which are not in our repository, a plain
-              AI that was asked the right question tied with our method at finding these problems.
-              Grade Appeal adds what comes next. It runs the same invented students through the old and
+              You can, and it is good at finding these problems. In the comparison above, one plain
+              question found as many as our method did, with more false alarms. Grade Appeal adds what
+              comes next. It runs the same invented students through the old and
               new rules and shows who gains and who loses. Code does the sums with exact fractions and
               shows every step. A quote that isn&apos;t word for word in the policy is rejected. We have
               not measured how well a chatbot does these three things.

@@ -35,12 +35,12 @@ Deadline: Saturday 26 December, 3:30 AM IST. Aim to submit by 2:45 AM.
 
 ## Text
 
-- [ ] The Devpost text opens with "Two students hand in the same perfect homework, two days late" and has the tagline
+- [ ] The Devpost text opens with the link to try, then "Two students hand in the same perfect homework, two days late" and has the tagline
 - [ ] The assumptions are in the Devpost text: the work earns 100, the teacher accepts the make-up work, the make-up window is open, there was no prior arrangement
 - [ ] Every number matches a file in `evidence/results/`
 - [ ] No placeholder is left: `grep -rnE "PLACEHOLDER|\[MODEL\]" media README.md`
 - [ ] AI models, reused code and AI-written code are disclosed
-- [ ] The three related projects are credited
+- [ ] The four related projects are credited
 - [ ] No school is named in the app or the video, including the address bar
 - [ ] Every mention of test C says it tests the calculation, not whether the AI reads a policy correctly
 - [ ] Nothing says "first", "only", that a school is unfair, or that one homework decides a course grade

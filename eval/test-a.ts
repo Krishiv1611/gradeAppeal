@@ -1,7 +1,9 @@
 /**
  * Test A: the schools' own answers.
  *
- *   npx tsx eval/test-a.ts [--only <id>] [--force] [--max-usd 0.50]
+ *   npx tsx eval/test-a.ts [--only <id>] [--force] [--max-usd 0.50] [--claude-code]
+ *
+ * --claude-code runs it on Claude Sonnet 5.6 through a Claude Code sign-in, not on the live site's model.
  *
  * eval/schools/*.json holds real policies that contain a worked example. For each:
  * cut the example out of the text, ask the app's own self-exam step what the
@@ -16,6 +18,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { AiError, Session } from "../lib/ai/client";
 import { askRules } from "../lib/ai/self-exam";
 import { prepare } from "../lib/ai/spans";
+import { claudeCode } from "./claude-code";
 import { compareAnswers } from "./compare-answers";
 import { meterOrExit } from "./needs-key";
 import { answerLeft, hiddenRanges, loadSchools, SCHOOLS_DIR as DIR } from "./schools-data";
@@ -41,7 +44,10 @@ type Row = {
   label?: "";
 };
 
-const { transport, spent, models } = meterOrExit("A");
+const PLAN_MODEL = "claude-sonnet-5-6";
+const { transport, spent, models } = process.argv.includes("--claude-code")
+  ? { transport: claudeCode(PLAN_MODEL).transport, spent: () => 0, models: () => [PLAN_MODEL] }
+  : meterOrExit("A");
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : undefined;
 const FULL = "evidence/results/test-a.json";
 
@@ -109,7 +115,7 @@ mkdirSync("evidence/results", { recursive: true });
 writeFileSync(OUT, JSON.stringify({
   test: "A",
   what: "Real policies with a worked example. The example was hidden, the answer worked out from the remaining rules and compared with the school's.",
-  command: "npx tsx eval/test-a.ts", model: models().join(", ") || "none answered", at: new Date().toISOString(),
+  command: `npx tsx eval/test-a.ts${process.argv.includes("--claude-code") ? " --claude-code" : ""}`, model: models().join(", ") || "none answered", at: new Date().toISOString(),
   usd: Number(spent().toFixed(4)),
   ...(only || limited ? { partial: only ? `Only ${only} was run.` : "A spending or rate limit stopped some calls." } : {}),
   summary, labels: LABELS, howToLabel: "Read the policy at sourceUrl, then fill in `label` on every case that has one. Publish all three counts.",

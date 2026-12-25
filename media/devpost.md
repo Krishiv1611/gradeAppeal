@@ -13,6 +13,8 @@ Paste each section into the matching field. Replace every `[PLACEHOLDER: ...]` f
 
 **Grade Appeal**
 
+**Try it in 90 seconds, with no login and no key:** [open the handbook sample](https://grade-appeal.vercel.app/check?sample=handbook), press **No**, and see who pays for each fix.
+
 Two students hand in the same perfect homework, two days late. Under a real US public high school handbook, the one who came to class gets at most 50, an F on that school's scale. The one who skipped without an excuse gets 70, a C. Grade Appeal finds results like that, shows the words that cause them, and shows who pays for each way of fixing it.
 
 This assumes that the work earns 100, the teacher accepts the make-up work, the make-up window is open, and there was no prior arrangement. The letters are for this homework, not for a course. The handbook lets teachers publish their own late-work policy, so a real class may differ.
@@ -39,13 +41,13 @@ Some teachers are already told to look for this. The University of Maryland's te
 
 A teacher leaves with corrected rules to copy, and a change memo that lists what changed and who pays. If the result was intended, they can copy a note that tells students so. A student can copy or email a short, polite question for their teacher.
 
-Every finding shows the exact words and the sums, so anyone can add it up by hand. On most findings, you can also change the student and watch the mark move. The result can be saved as a PDF report.
+Every finding shows the exact words and the sums, so anyone can add it up by hand. On most findings, you can also change the student and watch the mark move, or read the rules as the code that was tested. A fix marks only the words that changed. The result can be saved as a PDF report.
 
 ## AI implementation
 
 A neuro-symbolic design: AI translates the rules into a small typed language, and exact code tests them.
 
-The app calls DeepSeek V4.1 Flash through OpenRouter, for reading and writing. Amazon Ergo is the backup if that fails or is too slow. Code does the arithmetic and the comparing.
+The app calls DeepSeek V4.1 Flash (`deepseek/deepseek-v4.1-flash-1214`) through OpenRouter, for reading and writing. Amazon Ergo is the backup if that fails or is too slow. Code does the arithmetic and the comparing.
 
 - **Finding examples.** AI copies the policy's worked example and its printed answer. Code confirms that those words are in the text, word for word. Only line breaks and repeated spaces are ignored.
 - **Answering with the example hidden.** A separate call gets the rules without the example. It never sees the printed answer.

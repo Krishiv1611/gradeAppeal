@@ -18,6 +18,8 @@
 
 Those three marks come from the published rules of a real US public high school. We doubt anyone set out to reward skipping class. Two rules did it when they met.
 
+A marking tool checks one answer. A grading policy is different: it ranks every student against every other, so closing a gap for one can quietly take marks from another.
+
 **Paste your grading rules, and Grade Appeal looks for a student they would treat in a way you did not mean.** It shows the exact words that cause it, offers fixes, and shows who gains and who loses under each one. It tests the rules, not the students, so it needs no student data.
 
 ## See it work
@@ -140,9 +142,9 @@ We wrote the engine twice, separately, from one contract, and ran both on 2,000 
 | Results for invented students | 160,620 | **0** |
 | Problems reported by the search | 1,955 | **0** |
 | Printed sums, added up again | 18,060 | **0** |
-| "Who pays" counts, recounted | 2,000 policy pairs | **0** |
+| "Who pays" counts, recounted | 546,708 students, 2,000 policy pairs | **0** |
 
-**This tests the calculation, not whether the AI reads a policy correctly.** It is the final run. Earlier runs found bugs on both sides, and we fixed them first. On 1,146 small policies where every possible student was tried, the search reported 822 of 825 problems. The other 3 were left out because the app shows three findings at most.
+**This tests the calculation, not whether the AI reads a policy correctly.** It is the final run. Earlier runs found bugs on both sides, and we fixed them first. On 1,146 small policies, where all 720,609 possible students were tried, the search reported 822 of 825 problems. The other 3 were left out because the app shows three findings at most.
 
 To repeat it, with no key: `npx tsx eval/test-c.ts`
 
@@ -158,7 +160,7 @@ We gave the same 40 made-up policies to Claude Sonnet 5.6 two ways: through this
 
 **A plain question finds just as much. Ours raised fewer false alarms.** Four of its seven were a real problem given a second label, so the clean policies are the fairer comparison. This is one run, on policies written by templates, and we had tried ten of them on this model before. Everything both sides said is in [`versus-plain.json`](evidence/results/versus-plain.json).
 
-**This is not the live site's score.** The site uses DeepSeek V4.1 Flash, and there the same test is still unfinished. The first try stopped after 10 policies, with 5 of 10 problems found. In the second, our spending cap cut many checks short. Of the checks that finished, it did well on "worse conduct, higher mark" (7 of 8) and found none of the "better work, lower grade" or "one student, two grades" problems. That run is published as it is, in [`test-b.partial.json`](evidence/results/test-b.partial.json).
+**This is not the live site's score.** The site uses DeepSeek V4.1 Flash, and there the same test is still unfinished. We stopped the first try early because of its cost. In the second, our spending cap cut 14 of the 40 checks short, and 16 more could not be searched in full. Of the checks that finished, it did well on "worse conduct, higher mark" (7 of 8) and found none of the "better work, lower grade" or "one student, two grades" problems. It is a trial run, not a score, and it is published as it is in [`test-b.partial.json`](evidence/results/test-b.partial.json).
 
 ### Why not just ask a chatbot?
 

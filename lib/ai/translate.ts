@@ -1,7 +1,7 @@
 /**
- * Prose to the typed policy language. Vocabulary first, then two translations
- * in parallel. Code owns `work_mark` and `days_late`, builds the tree from the
- * model's flat list, and decides whether the two translations agree by working
+ * Prose to the typed policy language. Vocabulary first, then three
+ * translations at once. Code owns `work_mark` and `days_late`, builds the tree from the
+ * model's flat list, and decides whether two of them agree by working
  * out many students with both, never by comparing their text.
  */
 import { z } from "zod";
@@ -26,8 +26,8 @@ import { locate, overlaps, uniqueSpans, type Range, type Source } from "./spans"
 
 export type Evaluate = EngineApi["evaluateReading"];
 
-/** Vocabulary, two translations, one spare for a retry. */
-export const TRANSLATE_CALLS = 4;
+/** Vocabulary, three translations, one spare for a retry. */
+export const TRANSLATE_CALLS = 5;
 
 /* ------------------------------------------------------------------ */
 /* Vocabulary                                                          */
@@ -161,7 +161,10 @@ export async function readVocabulary(source: Source, ask: Ask): Promise<Vocabula
         const { id, min, max, step, better } = f;
         const label = f.label.trim();
         if (!ID.test(id) || id === "status" || label === "") throw new BadOutput("bad quantity");
-        if (!(min < max) || !(step > 0) || step > max - min) throw new BadOutput("bad range");
+        if (!(min < max) || !(step > 0) || step > max - min) {
+          if (last) continue;
+          throw new BadOutput("bad range");
+        }
         fields.push({ id, kind: "number", label, unit: unitOf(label, max), min, max, step, better, ...spanOf(f.quote) });
       }
       const values = reply.status?.values ?? [];
@@ -458,8 +461,15 @@ function buildPolicy(source: Source, fields: Field[], reply: TranslationReply, l
   return { policy, evidence: uniqueSpans(evidence) };
 }
 
-export async function translateOnce(source: Source, scope: Scope, fields: Field[], ask: Ask): Promise<Translation> {
+export async function translateOnce(
+  source: Source,
+  scope: Scope,
+  fields: Field[],
+  ask: Ask,
+  signal?: AbortSignal,
+): Promise<Translation> {
   return ask({
+    signal,
     ...translatePrompt(source.shown, scope, fields),
     parse: (raw, last) => buildPolicy(source, fields, TranslationReply.parse(raw), last),
   });
@@ -537,39 +547,62 @@ export function neverDecided(policy: Policy, evaluate: Evaluate): { why: string;
 }
 
 /* ------------------------------------------------------------------ */
-/* Twice, in parallel                                                  */
+/* Three at once, until two agree                                      */
 /* ------------------------------------------------------------------ */
 
-export type TwiceResult = Translation & { agreed: boolean };
+export type AgreedTranslation = Translation & { agreed: boolean };
 
-export async function translateTwice(
+/**
+ * Three independent translations. As soon as two of them give every student the
+ * same results, that pair is the reading and the third is dropped. If no two
+ * agree, the first one is returned and marked as not agreed.
+ */
+export async function translateAgreed(
   source: Source,
   scope: Scope,
   fields: Field[],
   ask: Ask,
   evaluate: Evaluate,
-): Promise<TwiceResult> {
-  const settled = await Promise.allSettled([
-    translateOnce(source, scope, fields, ask),
-    translateOnce(source, scope, fields, ask),
-  ]);
-  const [first, second] = settled.flatMap((s) => (s.status === "fulfilled" ? [s.value] : []));
+): Promise<AgreedTranslation> {
+  const enough = new AbortController();
+  const arrived: Translation[] = [];
+  const failures: unknown[] = [];
+  const pair = await new Promise<[Translation, Translation] | null>((resolve) => {
+    let left = 3;
+    const settled = () => {
+      left -= 1;
+      if (left === 0) resolve(null);
+    };
+    for (let i = 0; i < 3; i += 1) {
+      translateOnce(source, scope, fields, ask, enough.signal)
+        .then((next) => {
+          const twin = arrived.find((t) => sameOnManyStudents(t.policy, next.policy, evaluate));
+          arrived.push(next);
+          if (twin) resolve([twin, next]);
+        })
+        .catch((error: unknown) => failures.push(error))
+        .finally(settled);
+    }
+  });
+  enough.abort();
+
+  const [first] = pair ?? arrived;
   if (!first) {
-    const failure = settled.find((s) => s.status === "rejected");
-    throw failure?.reason instanceof AiError ? failure.reason : new AiError("BAD_AI_OUTPUT", "The reading failed.");
+    const known = failures.find((f) => f instanceof AiError);
+    throw known ?? new AiError("BAD_AI_OUTPUT", "The reading failed.");
   }
-  // One reading alone can't confirm itself.
-  if (!second) return { ...first, agreed: false };
+  // One reading alone, or readings that differ, can't confirm anything.
+  if (!pair) return { ...first, agreed: false };
   const seen = first.policy.notModelled;
   return {
     policy: {
       ...first.policy,
       notModelled: [
         ...seen,
-        ...second.policy.notModelled.filter((n) => !seen.some((m) => overlaps(m.span, n.span))),
+        ...pair[1].policy.notModelled.filter((n) => !seen.some((m) => overlaps(m.span, n.span))),
       ],
     },
-    evidence: uniqueSpans([...first.evidence, ...second.evidence]),
-    agreed: sameOnManyStudents(first.policy, second.policy, evaluate),
+    evidence: uniqueSpans([...first.evidence, ...pair[1].evidence]),
+    agreed: true,
   };
 }

@@ -50,7 +50,7 @@ export function metered(inner: Transport, price: Price, purse: Purse, log: (line
   };
   return {
     spent: () => mine,
-    transport: async (request) => {
+    transport: Object.assign(async (request: AiRequest) => {
       const worst = worstCase(request, price);
       if (purse.spent + purse.held + worst > purse.maxUsd) {
         purse.empty = true;
@@ -58,6 +58,7 @@ export function metered(inner: Transport, price: Price, purse: Purse, log: (line
         throw new AiError("RATE_LIMITED", `The script's own limit of $${purse.maxUsd} was reached.`);
       }
       purse.held += worst;
+      const started = Date.now();
       try {
         const reply = await inner(request);
         const usd = reply.usd ?? worst;
@@ -68,14 +69,15 @@ export function metered(inner: Transport, price: Price, purse: Purse, log: (line
         );
         return reply;
       } catch (error) {
-        // A cut-off call may still be charged, so count the most it can have cost.
-        if (request.signal.aborted) pay(worst);
+        // A cut-off call may still be charged for what it had written. No host writes 400 tokens a second.
+        const written = Math.min(request.maxTokens, ((Date.now() - started) / 1000) * 400);
+        if (request.signal.aborted) pay(worstCase({ ...request, maxTokens: written }, price));
         log(`  ${request.name}: failed. Total up to $${purse.spent.toFixed(4)}`);
         throw error;
       } finally {
         purse.held -= worst;
       }
-    },
+    }, { hasBackup: inner.hasBackup }),
   };
 }
 

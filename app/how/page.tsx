@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { MAX_POLICY_CHARS } from "@/lib/contract";
-import { Disclosure, LinkButton } from "@/components/ui";
+import { BACKUP_MODEL, modelId } from "@/lib/ai/models";
+import { MAX_FINDINGS, MAX_POLICY_CHARS } from "@/lib/contract";
+import { Disclosure, LinkButton, Notice } from "@/components/ui";
 import { readResult, type RowSpec, type TestResult } from "./results";
 
 export const metadata: Metadata = {
@@ -17,7 +18,8 @@ const link = "text-action underline underline-offset-4";
 const labelled = (label: string) => (item: unknown) =>
   typeof item === "object" && item !== null && (item as { label?: unknown }).label === label;
 
-const TESTS: { file: string; name: string; what: string; rows: RowSpec[] }[] = [
+/** `caution` is shown right above the numbers, so nobody reads them without it. */
+const TESTS: { file: string; name: string; what: string; caution?: string; rows: RowSpec[] }[] = [
   {
     file: "test-a.json",
     name: "Schools' own answers",
@@ -54,7 +56,8 @@ const TESTS: { file: string; name: string; what: string; rows: RowSpec[] }[] = [
   {
     file: "test-c.json",
     name: "A second calculator",
-    what: "We wrote the calculator twice, separately, and ran both on the same random policies. No AI is involved. If the two disagree, at least one has a bug, or the rules of the language are unclear.",
+    what: "We wrote the calculator twice, separately, and ran both on the same random policies. Earlier runs found bugs on both sides. We fixed them before this one.",
+    caution: "This tests the calculation, not whether the AI reads a policy correctly.",
     rows: [
       { label: "Random policies", at: "policies" },
       { label: "Results compared", at: "evaluations" },
@@ -69,7 +72,13 @@ const TESTS: { file: string; name: string; what: string; rows: RowSpec[] }[] = [
       { label: "Reported problems the second calculator did not confirm", at: "search.findingsNotConfirmed" },
       { label: "Sums shown to the reader, checked again", at: "search.printedSteps.sumsChecked", optional: true },
       { label: "Sums shown to the reader that were wrong", at: "search.printedSteps.wrong", optional: true },
-      { label: "Problems the search missed in small policies, where every student was tried", at: "everyStudentTried.missed" },
+      { label: "Times the two disagreed on who gains or loses from a change", at: "whoPays.wrong", optional: true },
+      { label: "Problems the search left out in small policies, where every student was tried", at: "everyStudentTried.missed" },
+      {
+        label: `Of those, left out because we show ${MAX_FINDINGS} findings at most and the list was full`,
+        at: "everyStudentTried.missedBecauseListWasFull",
+        optional: true,
+      },
     ],
   },
 ];
@@ -81,7 +90,7 @@ const STEPS: { title: string; body: string }[] = [
   },
   {
     title: "AI turns your sentences into a small typed language",
-    body: "The language can only say simple things, such as add, take the smaller, or if absent then. AI has to point to the exact words behind each step. If those words are not in your text, code rejects them. This is done twice. If the two readings disagree, we do not show the result as fact.",
+    body: "The language can only say simple things, such as add, take the smaller, or if absent then. AI has to point to the exact words behind each step. If those words are not in your text, word for word, code rejects them. Only line breaks and repeated spaces are ignored. This is done several times at once, until two readings give every student the same result. If no two agree, we do not show the result as fact.",
   },
   {
     title: "Code tries students who do not exist",
@@ -101,7 +110,7 @@ const STEPS: { title: string; body: string }[] = [
   },
   {
     title: "You take the words with you",
-    body: "A teacher can copy the corrected rules. A student can copy a short, polite question for their teacher.",
+    body: "A teacher can copy the corrected rules, and a change memo that lists what changed and who pays. If the result was intended, they can copy a note that tells students so. A student can copy a short, polite question for their teacher.",
   },
 ];
 
@@ -159,6 +168,13 @@ export default function HowItWorksPage() {
       </Section>
 
       <Section id="limits" title="What it can't check">
+        <Notice title="What this cannot verify">
+          <ul className="list-disc space-y-2 pl-6">
+            <li>The AI can misread a rule, so the exact words and sums are always shown.</li>
+            <li>&ldquo;Nothing found&rdquo; does not mean a policy is fair.</li>
+            <li>Rules that depend on a teacher&apos;s judgement are listed, not checked.</li>
+          </ul>
+        </Notice>
         <ul className="list-disc space-y-3 pl-6">
           <li>
             Rules that depend on someone&apos;s judgement, such as &ldquo;at the teacher&apos;s
@@ -170,18 +186,10 @@ export default function HowItWorksPage() {
             relies on your worked example. If there isn&apos;t one, it may find very little.
           </li>
           <li>
-            Anything it misread. AI makes mistakes. Read the marked words and add up the sums before
-            you change a rule.
-          </li>
-          <li>
             PDFs, photos, other languages, or text longer than{" "}
             {MAX_POLICY_CHARS.toLocaleString("en-GB")} characters.
           </li>
         </ul>
-        <p>
-          If it finds nothing, that does not mean your rules are fair. It means these checks found
-          nothing.
-        </p>
       </Section>
 
       <Section id="results" title="How we tested it">
@@ -193,19 +201,19 @@ export default function HowItWorksPage() {
           <div key={test.file} className="pt-4">
             <h3 className="font-bold">{test.name}</h3>
             <p className="mt-1">{test.what}</p>
+            {test.caution ? <p className="mt-3 font-bold">{test.caution}</p> : null}
             <Result result={readResult(test.file, test.rows)} />
           </div>
         ))}
         <div className="pt-4">
-          <Disclosure summary="Why not just ask ChatGPT?">
+          <Disclosure summary="Why not just ask a chatbot?">
             <p>
-              You can. A plain AI that is asked the right question can find and fix these problems
-              too. In our earlier tests it tied with our method at finding them. Those test scripts
-              are not in the repository, so take that as our word.
-            </p>
-            <p className="mt-3">
-              What a chat answer doesn&apos;t show by itself is the bill: whose grade also changed, and
-              by how much. We have not tested how well a chatbot could estimate it.
+              You can ask a chatbot. In our earlier scripts, which are not in our repository, a plain
+              AI that was asked the right question tied with our method at finding these problems.
+              Grade Appeal adds what comes next. It runs the same invented students through the old and
+              new rules and shows who gains and who loses. Code does the sums with exact fractions and
+              shows every step. A quote that isn&apos;t word for word in the policy is rejected. We have
+              not measured how well a chatbot does these three things.
             </p>
           </Disclosure>
         </div>
@@ -252,13 +260,14 @@ export default function HowItWorksPage() {
 
       <Section id="privacy" title="What happens to what you paste">
         <p>
-          There is no account and no database. We do not store or log your text. If you mark a result as intended, only your own browser remembers that. To check it, our
-          server sends it to Anthropic, the company that makes the AI model, and{" "}
-          <a className={link} href="https://privacy.claude.com/">
-            its privacy rules
-          </a>{" "}
-          apply there. The search for invented students runs in your own browser. If you mark a
-          result as intended, only that browser remembers it.
+          There is no account and no database. Your text goes to OpenRouter, a service that passes it
+          to an AI model, and to the company hosting that model. Our server does not store it. The
+          model this site is set to use is {modelId()}. If that one fails or is too slow,{" "}
+          {BACKUP_MODEL} answers instead.
+        </p>
+        <p>
+          The search for invented students runs in your own browser. If you mark a result as intended,
+          only that browser remembers it.
         </p>
         <p>
           Please don&apos;t paste names or student records. The app only needs the rules.

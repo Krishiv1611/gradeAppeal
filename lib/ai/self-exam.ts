@@ -10,9 +10,9 @@ import { applyRulesPrompt, findExamplesPrompt } from "./prompts";
 import { compareResults } from "./results";
 import { cut, locate, uniqueSpans, type Range, type Source } from "./spans";
 
-/** Keeps one check inside the ten-call limit: 1 to find, 4 to answer, 1 spare. */
-export const MAX_CASES = 4;
-export const SELF_EXAM_CALLS = 6;
+/** Keeps one check inside the ten-call limit: 1 to find, 3 to answer, 1 spare. */
+export const MAX_CASES = 3;
+export const SELF_EXAM_CALLS = 5;
 
 export type ExampleCase = {
   situation: string;
@@ -56,6 +56,12 @@ function placeResults(source: Source, example: Range, expected: string[]): (Span
   });
 }
 
+/** "your A will become a C" -> "C": the strip covers the result, not the sentence before it. */
+export function resultOnly(words: string): string {
+  const tail = /^.*\b(?:becomes?|is|gets?|receives?|earns?|(?:reduced|lowered|changed) to|an?)\s+(\S+?)[.,;)]*$/is.exec(words.trim())?.[1];
+  return tail && /^(?:[A-F][+\u2212-]?|\d+(?:\.\d+)?%?)$/.test(tail) ? tail : words;
+}
+
 function occurrences(text: string, words: string): number {
   const hit = locate({ original: text, shown: text }, words);
   return hit.ok ? 1 : hit.spans.length;
@@ -79,7 +85,7 @@ export async function findExamples(source: Source, ask: Ask): Promise<Examples> 
         }
         ranges.push(...spans);
         found += item.cases.length;
-        const places = placeResults(source, example, item.cases.map((c) => c.expected));
+        const places = placeResults(source, example, item.cases.map((c) => resultOnly(c.expected)));
         item.cases.forEach((c, i) => {
           const expected = places[i] ?? "missing";
           // Not the model's mistake: the case counts as found, not as checked.

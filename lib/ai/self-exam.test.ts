@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { FindingSchema } from "@/lib/contract";
 import { Session } from "./client";
 import { EXAMPLE, fakeModel, LETTERS } from "./fake";
-import { findExamples, runSelfExam } from "./self-exam";
+import { findExamples, resultOnly, runSelfExam } from "./self-exam";
 import { prepare } from "./spans";
 
 const RULE = "lowers the final grade by one third of a letter";
@@ -20,6 +20,11 @@ async function exam(text: string, script: Parameters<typeof fakeModel>[0]) {
   const examples = await findExamples(source, session.ask);
   return { model, examples, result: await runSelfExam(source, examples, session.ask) };
 }
+
+it.each([
+  ["your A will become a C", "C"], ["becomes a B+.", "B+"], ["an 80", "80"], ["reduced to 62%", "62%"],
+  ["B+", "B+"], ["loses 10 points", "loses 10 points"], ["passes the course", "passes the course"],
+])("takes the result out of %j", (words, result) => expect(resultOnly(words)).toBe(result));
 
 describe("self-exam", () => {
   it("reports a contradiction with both causes marked", async () => {

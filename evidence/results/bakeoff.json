@@ -1,0 +1,717 @@
+{
+  "what": "Selection test on the four samples, which the prompts were developed on. Not an accuracy result.",
+  "rule": "See the top of eval/bakeoff.ts",
+  "at": "2026-12-25T17:58:14.063Z",
+  "usd": 0.1916,
+  "summary": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "passed": 2,
+      "ran": 2,
+      "planned": 18,
+      "falseAlarms": 0,
+      "wrongFacts": 0,
+      "medianCheckSeconds": 110,
+      "usdPerCheck": 0.05306,
+      "qualifies": false,
+      "stopped": "the script's money limit was reached"
+    },
+    {
+      "model": "mistralai/mistral-5-flash",
+      "passed": 3,
+      "ran": 3,
+      "planned": 18,
+      "falseAlarms": 0,
+      "wrongFacts": 0,
+      "medianCheckSeconds": 49.7,
+      "usdPerCheck": 0.00352,
+      "qualifies": false,
+      "stopped": "the script's money limit was reached"
+    },
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "passed": 1,
+      "ran": 1,
+      "planned": 18,
+      "falseAlarms": 0,
+      "wrongFacts": 0,
+      "medianCheckSeconds": 4.4,
+      "usdPerCheck": 0.00062,
+      "qualifies": false,
+      "stopped": "the script's money limit was reached"
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "passed": 1,
+      "ran": 1,
+      "planned": 18,
+      "falseAlarms": 0,
+      "wrongFacts": 0,
+      "medianCheckSeconds": 6.5,
+      "usdPerCheck": 0.00092,
+      "qualifies": false,
+      "stopped": "the script's money limit was reached"
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "passed": 1,
+      "ran": 1,
+      "planned": 18,
+      "falseAlarms": 0,
+      "wrongFacts": 0,
+      "medianCheckSeconds": 6.5,
+      "usdPerCheck": 0.00071,
+      "qualifies": false,
+      "stopped": "the script's money limit was reached"
+    }
+  ],
+  "runs": [
+    {
+      "model": "z-ai/glm-5.3-flash",
+      "task": "own-example",
+      "round": 1,
+      "ok": true,
+      "note": "CONTRADICTION: printed C, rules give D",
+      "served": "z-ai/glm-5.3-flash",
+      "aiCalls": 5,
+      "hosts": [
+        "Mistral",
+        "Together",
+        "Friendli"
+      ],
+      "seconds": 4.358,
+      "usd": 0.0006192000000000001
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "task": "own-example",
+      "round": 1,
+      "ok": true,
+      "note": "CONTRADICTION: printed C, rules give D",
+      "served": "anthropic/claude-haiku-5.5",
+      "aiCalls": 5,
+      "hosts": [
+        "Anthropic"
+      ],
+      "seconds": 6.452,
+      "usd": 0.0009181
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "task": "own-example",
+      "round": 1,
+      "ok": true,
+      "note": "CONTRADICTION: printed C, rules give D",
+      "served": "openai/gpt-6-luna",
+      "aiCalls": 5,
+      "hosts": [
+        "Google"
+      ],
+      "seconds": 6.52,
+      "usd": 0.0007136
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "fix-lower",
+      "round": 1,
+      "ok": true,
+      "note": "\"The grade for late work after an unexcused absence shall be 70 percent of the original score.\" -> \"Late work after an unexcused absence shall be graded and accepted under the same rules as late work from a student who came to class, as described above.\"",
+      "served": "deepseek/deepseek-v4.1-flash-1214",
+      "aiCalls": 2,
+      "hosts": [
+        "Alchemy",
+        "Perplexity"
+      ],
+      "seconds": 43.563,
+      "usd": 0.0060447366
+    },
+    {
+      "model": "mistralai/mistral-5-flash",
+      "task": "clean",
+      "round": 1,
+      "ok": true,
+      "note": "no findings",
+      "served": "mistralai/mistral-5-flash",
+      "aiCalls": 5,
+      "hosts": [
+        "Mistral"
+      ],
+      "seconds": 49.709,
+      "usd": 0.00351933
+    },
+    {
+      "model": "mistralai/mistral-5-flash",
+      "task": "fix-lower",
+      "round": 1,
+      "ok": true,
+      "note": "\"The grade for late work after an unexcused absence shall be 70 percent of the original score.\" -> \"Late work after an unexcused absence is subject to the same maximum grades and deadlines as late work from a student who attended class.\"",
+      "served": "mistralai/mistral-5-flash",
+      "aiCalls": 2,
+      "hosts": [
+        "Mistral"
+      ],
+      "seconds": 54.691,
+      "usd": 0.00286632
+    },
+    {
+      "model": "mistralai/mistral-5-flash",
+      "task": "fix-raise",
+      "round": 1,
+      "ok": true,
+      "note": "\"Fifty (50) is the maximum grade for work that is submitted two days late.\" -> \"Seventy (70) is the maximum grade for work that is submitted two days late.\"; \"Work will not be accepted late starting the third day unless prior arrangements have been made with the teacher.\" -> \"Starting the third day, late work will be accepted with a maximum grade of seventy (70), unless prior arrangements have been made with the teacher.\"",
+      "served": "mistralai/mistral-5-flash",
+      "aiCalls": 2,
+      "hosts": [
+        "Mistral"
+      ],
+      "seconds": 79.02,
+      "usd": 0.003321085
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "task": "own-example",
+      "round": 1,
+      "ok": true,
+      "note": "CONTRADICTION: printed C, rules give D",
+      "served": "deepseek/deepseek-v4.1-flash-1214",
+      "aiCalls": 6,
+      "hosts": [
+        "Doubleword",
+        "Reka",
+        "PrimeIntellect",
+        "Perplexity"
+      ],
+      "seconds": 110.035,
+      "usd": 0.053056046999999995
+    }
+  ],
+  "earlier": [
+    {
+      "what": "Selection test on the four samples, which the prompts were developed on. Not an accuracy result.",
+      "rule": "See the top of eval/bakeoff.ts",
+      "at": "2026-12-25T17:51:14.126Z",
+      "usd": 0.2745,
+      "summary": [
+        {
+          "model": "deepseek/deepseek-v4.1-flash-1214",
+          "passed": 2,
+          "ran": 6,
+          "planned": 18,
+          "falseAlarms": 0,
+          "wrongFacts": 0,
+          "medianCheckSeconds": 49.1,
+          "usdPerCheck": 0.01179,
+          "qualifies": false,
+          "stopped": "4 misses"
+        },
+        {
+          "model": "mistralai/mistral-5-flash",
+          "passed": 2,
+          "ran": 6,
+          "planned": 18,
+          "falseAlarms": 0,
+          "wrongFacts": 0,
+          "medianCheckSeconds": 79.3,
+          "usdPerCheck": 0.00819,
+          "qualifies": false,
+          "stopped": "4 misses"
+        },
+        {
+          "model": "z-ai/glm-5.3-flash",
+          "passed": 1,
+          "ran": 6,
+          "planned": 18,
+          "falseAlarms": 0,
+          "wrongFacts": 0,
+          "medianCheckSeconds": 14.4,
+          "usdPerCheck": 0.00433,
+          "qualifies": false,
+          "stopped": "5 misses"
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "passed": 0,
+          "ran": 6,
+          "planned": 18,
+          "falseAlarms": 0,
+          "wrongFacts": 0,
+          "medianCheckSeconds": 43.4,
+          "usdPerCheck": 0.01027,
+          "qualifies": false,
+          "stopped": "6 misses"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "passed": 0,
+          "ran": 6,
+          "planned": 18,
+          "falseAlarms": 0,
+          "wrongFacts": 0,
+          "medianCheckSeconds": 54.1,
+          "usdPerCheck": 0.00821,
+          "qualifies": false,
+          "stopped": "6 misses"
+        }
+      ],
+      "runs": [
+        {
+          "model": "z-ai/glm-5.3-flash",
+          "task": "uk-policy",
+          "round": 1,
+          "ok": false,
+          "note": "no policy. We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+          "served": "z-ai/glm-5.3-flash",
+          "aiCalls": 4,
+          "hosts": [
+            "BaseTen",
+            "Together",
+            "DigitalOcean",
+            "Friendli"
+          ],
+          "seconds": 5.664,
+          "usd": 0.001026039
+        },
+        {
+          "model": "z-ai/glm-5.3-flash",
+          "task": "clean",
+          "round": 1,
+          "ok": false,
+          "note": "no findings, but the two translations disagreed",
+          "served": "z-ai/glm-5.3-flash",
+          "aiCalls": 6,
+          "hosts": [
+            "BaseTen",
+            "Friendli",
+            "Ionstream",
+            "Together",
+            "Mistral"
+          ],
+          "seconds": 8.327,
+          "usd": 0.0020283565
+        },
+        {
+          "model": "deepseek/deepseek-v4.1-flash-1214",
+          "task": "clean",
+          "round": 1,
+          "ok": true,
+          "note": "no findings",
+          "served": "deepseek/deepseek-v4.1-flash-1214",
+          "aiCalls": 5,
+          "hosts": [
+            "PrimeIntellect",
+            "Perplexity",
+            "Particle AI"
+          ],
+          "seconds": 12.842,
+          "usd": 0.0037167980000000003
+        },
+        {
+          "model": "z-ai/glm-5.3-flash",
+          "task": "own-example",
+          "round": 1,
+          "ok": false,
+          "note": "the self-exam reported nothing",
+          "served": "z-ai/glm-5.3-flash",
+          "aiCalls": 6,
+          "hosts": [
+            "BaseTen",
+            "Together",
+            "Fireworks",
+            "CoreWeave"
+          ],
+          "seconds": 20.435,
+          "usd": 0.0029761045
+        },
+        {
+          "model": "z-ai/glm-5.3-flash",
+          "task": "fix-lower",
+          "round": 1,
+          "ok": true,
+          "note": "\"The grade for late work after an unexcused absence shall be 70 percent of the original score.\" -> \"The grade for late work after an unexcused absence shall follow the same late assignment penalties that apply to students who attended class.\"",
+          "served": "z-ai/glm-5.3-flash",
+          "aiCalls": 3,
+          "hosts": [
+            "Together",
+            "Fireworks",
+            "BaseTen"
+          ],
+          "seconds": 23.757,
+          "usd": 0.0021688245
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "task": "own-example",
+          "round": 1,
+          "ok": false,
+          "note": "the self-exam reported nothing",
+          "served": "anthropic/claude-haiku-5.5",
+          "aiCalls": 5,
+          "hosts": [
+            "Anthropic"
+          ],
+          "seconds": 27.465,
+          "usd": 0.006212199999999999
+        },
+        {
+          "model": "deepseek/deepseek-v4.1-flash-1214",
+          "task": "own-example",
+          "round": 1,
+          "ok": false,
+          "note": "the self-exam reported nothing",
+          "served": "deepseek/deepseek-v4.1-flash-1214",
+          "aiCalls": 5,
+          "hosts": [
+            "PrimeIntellect",
+            "CoreWeave",
+            "Particle AI"
+          ],
+          "seconds": 30.286,
+          "usd": 0.0082683385
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "task": "uk-policy",
+          "round": 1,
+          "ok": false,
+          "note": "67 gives 62 or 63.65, shown as nothing",
+          "served": "anthropic/claude-haiku-5.5",
+          "aiCalls": 6,
+          "hosts": [
+            "Anthropic"
+          ],
+          "seconds": 39.043,
+          "usd": 0.010615900000000001
+        },
+        {
+          "model": "z-ai/glm-5.3-flash",
+          "task": "handbook",
+          "round": 1,
+          "ok": false,
+          "note": "no policy. We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+          "served": "z-ai/glm-5.3-flash",
+          "aiCalls": 9,
+          "hosts": [
+            "BaseTen",
+            "Fireworks",
+            "Mistral",
+            "CoreWeave",
+            "Friendli"
+          ],
+          "seconds": 40.067,
+          "usd": 0.0112837855
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "task": "handbook",
+          "round": 1,
+          "ok": false,
+          "note": "attended day 3: undecided, not Not accepted",
+          "served": "openai/gpt-6-luna",
+          "aiCalls": 4,
+          "hosts": [
+            "OpenAI",
+            "Google"
+          ],
+          "seconds": 40.72,
+          "usd": 0.006738335
+        },
+        {
+          "model": "z-ai/glm-5.3-flash",
+          "task": "fix-raise",
+          "round": 1,
+          "ok": false,
+          "note": "the re-check refused both tries",
+          "served": "z-ai/glm-5.3-flash",
+          "aiCalls": 6,
+          "hosts": [
+            "BaseTen",
+            "Together",
+            "Friendli"
+          ],
+          "seconds": 44.697,
+          "usd": 0.0053125576
+        },
+        {
+          "model": "mistralai/mistral-5-flash",
+          "task": "clean",
+          "round": 1,
+          "ok": true,
+          "note": "no findings",
+          "served": "mistralai/mistral-5-flash",
+          "aiCalls": 5,
+          "hosts": [
+            "Mistral"
+          ],
+          "seconds": 46.036,
+          "usd": 0.003148095
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "task": "clean",
+          "round": 1,
+          "ok": false,
+          "note": "no findings, but the two translations disagreed",
+          "served": "anthropic/claude-haiku-5.5",
+          "aiCalls": 6,
+          "hosts": [
+            "Anthropic"
+          ],
+          "seconds": 47.664,
+          "usd": 0.007816199999999999
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "task": "clean",
+          "round": 1,
+          "ok": false,
+          "note": "no findings, but the two translations disagreed",
+          "served": "openai/gpt-6-luna",
+          "aiCalls": 6,
+          "hosts": [
+            "Google",
+            "OpenAI"
+          ],
+          "seconds": 51.571,
+          "usd": 0.00786499
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "task": "uk-policy",
+          "round": 1,
+          "ok": false,
+          "note": "no policy. The number of chargeable penalty periods cannot be determined from days_late alone: it counts calendar days, but the dates needed to exclude weekends and University closure days are not supplied.",
+          "served": "openai/gpt-6-luna",
+          "aiCalls": 6,
+          "hosts": [
+            "Google",
+            "OpenAI"
+          ],
+          "seconds": 56.688,
+          "usd": 0.00848773
+        },
+        {
+          "model": "mistralai/mistral-5-flash",
+          "task": "own-example",
+          "round": 1,
+          "ok": false,
+          "note": "the self-exam reported nothing",
+          "served": "mistralai/mistral-5-flash",
+          "aiCalls": 5,
+          "hosts": [
+            "Mistral"
+          ],
+          "seconds": 59.102,
+          "usd": 0.00487212
+        },
+        {
+          "model": "mistralai/mistral-5-flash",
+          "task": "fix-raise",
+          "round": 1,
+          "ok": true,
+          "note": "\"Fifty (50) is the maximum grade for work that is submitted two days late.\" -> \"Seventy (70) is the maximum grade for work that is submitted two days late.\"; \"Work will not be accepted late starting the third day unless prior arrangements have been made with the teacher.\" -> \"Seventy (70) is the maximum grade for work submitted three or more days late.\"",
+          "served": "mistralai/mistral-5-flash",
+          "aiCalls": 2,
+          "hosts": [
+            "Mistral"
+          ],
+          "seconds": 64.693,
+          "usd": 0.00294523
+        },
+        {
+          "model": "deepseek/deepseek-v4.1-flash-1214",
+          "task": "uk-policy",
+          "round": 1,
+          "ok": false,
+          "note": "67 gives 62 or 63.65, shown as SPLIT 50 / 56, but the two translations disagreed",
+          "served": "deepseek/deepseek-v4.1-flash-1214",
+          "aiCalls": 6,
+          "hosts": [
+            "PrimeIntellect",
+            "Perplexity",
+            "CoreWeave"
+          ],
+          "seconds": 67.909,
+          "usd": 0.01726128
+        },
+        {
+          "model": "deepseek/deepseek-v4.1-flash-1214",
+          "task": "fix-lower",
+          "round": 1,
+          "ok": true,
+          "note": "\"The grade for late work after an unexcused absence shall be 70 percent of the original score.\" -> \"Late work after an unexcused absence gets the same maximum grade, or is refused, under the same conditions as late work from a student who attended class.\"; \"The allotted time to make up work for excessive unexcused absences will be at the discretion of the principal.\" -> \"The allotted time to make up work for excessive unexcused absences will be at the discretion of the principal, but may not allow a grade or acceptance that a student who attended class would not get.\"",
+          "served": "deepseek/deepseek-v4.1-flash-1214",
+          "aiCalls": 3,
+          "hosts": [
+            "PrimeIntellect",
+            "Perplexity"
+          ],
+          "seconds": 70.883,
+          "usd": 0.012244867199999999
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "task": "own-example",
+          "round": 1,
+          "ok": false,
+          "note": "the self-exam reported nothing",
+          "served": "openai/gpt-6-luna",
+          "aiCalls": 6,
+          "hosts": [
+            "OpenAI",
+            "Google",
+            "Amazon Bedrock"
+          ],
+          "seconds": 72.276,
+          "usd": 0.009744595
+        },
+        {
+          "model": "deepseek/deepseek-v4.1-flash-1214",
+          "task": "handbook",
+          "round": 1,
+          "ok": false,
+          "note": "no policy. We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+          "served": "deepseek/deepseek-v4.1-flash-1214",
+          "aiCalls": 8,
+          "hosts": [
+            "PrimeIntellect",
+            "Perplexity",
+            "Morph"
+          ],
+          "seconds": 72.837,
+          "usd": 0.017902020199999997
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "task": "fix-raise",
+          "round": 1,
+          "ok": false,
+          "note": "the re-check refused both tries",
+          "served": "anthropic/claude-haiku-5.5",
+          "aiCalls": 4,
+          "hosts": [
+            "Anthropic"
+          ],
+          "seconds": 80.967,
+          "usd": 0.0097868
+        },
+        {
+          "model": "deepseek/deepseek-v4.1-flash-1214",
+          "task": "fix-raise",
+          "round": 1,
+          "ok": false,
+          "note": "error AI_DOWN",
+          "served": "none",
+          "aiCalls": 0,
+          "hosts": [
+            "Perplexity",
+            "CoreWeave"
+          ],
+          "seconds": 86.517,
+          "usd": 0.019352725
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "task": "handbook",
+          "round": 1,
+          "ok": false,
+          "note": "unexcused day 2: 70 or 35, not 70; unexcused day 3: 70 or Not accepted, not 70",
+          "served": "anthropic/claude-haiku-5.5",
+          "aiCalls": 5,
+          "hosts": [
+            "Anthropic"
+          ],
+          "seconds": 92.946,
+          "usd": 0.0164302
+        },
+        {
+          "model": "mistralai/mistral-5-flash",
+          "task": "handbook",
+          "round": 1,
+          "ok": false,
+          "note": "no policy. We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+          "served": "mistralai/mistral-5-flash",
+          "aiCalls": 10,
+          "hosts": [
+            "Mistral"
+          ],
+          "seconds": 99.555,
+          "usd": 0.012588964999999999
+        },
+        {
+          "model": "mistralai/mistral-5-flash",
+          "task": "fix-lower",
+          "round": 1,
+          "ok": false,
+          "note": "error AI_DOWN",
+          "served": "none",
+          "aiCalls": 0,
+          "hosts": [
+            "Mistral"
+          ],
+          "seconds": 105.982,
+          "usd": 0.006901305
+        },
+        {
+          "model": "mistralai/mistral-5-flash",
+          "task": "uk-policy",
+          "round": 1,
+          "ok": false,
+          "note": "no policy. We couldn't turn these rules into steps that code can check, so no invented students were tried.",
+          "served": "mistralai/mistral-5-flash",
+          "aiCalls": 9,
+          "hosts": [
+            "Mistral"
+          ],
+          "seconds": 110.048,
+          "usd": 0.012157530000000001
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "task": "fix-lower",
+          "round": 1,
+          "ok": false,
+          "note": "error AI_DOWN",
+          "served": "none",
+          "aiCalls": 0,
+          "hosts": [
+            "Anthropic"
+          ],
+          "seconds": 110.082,
+          "usd": 0.015514666666666666
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "task": "fix-lower",
+          "round": 1,
+          "ok": false,
+          "note": "error AI_DOWN",
+          "served": "none",
+          "aiCalls": 0,
+          "hosts": [
+            "Amazon Bedrock",
+            "Google"
+          ],
+          "seconds": 110.142,
+          "usd": 0.015293851666666667
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "task": "fix-raise",
+          "round": 1,
+          "ok": false,
+          "note": "error AI_DOWN",
+          "served": "none",
+          "aiCalls": 0,
+          "hosts": [
+            "OpenAI",
+            "Google"
+          ],
+          "seconds": 110.17,
+          "usd": 0.01382665
+        }
+      ],
+      "partial": "First attempt. Every model was cut off mid-answer by token limits set too low for models that think, so this says little about the models."
+    }
+  ],
+  "partial": "Stopped: the script held back money for the worst case of every call at once and ran out. No model was judged on this attempt."
+}

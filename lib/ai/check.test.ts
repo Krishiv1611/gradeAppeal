@@ -31,7 +31,7 @@ describe("runCheck", () => {
     expect(of("self_exam")).toMatchObject([{ examplesFound: 0, checked: 0, findings: [] }]);
     expect(of("policy")).toMatchObject([{ agreed: true }]);
     expect(of("coverage")[0]?.sentences.map((s) => s.status)).toEqual(["checked", "checked", "checked"]);
-    expect(events.at(-1)).toMatchObject({ type: "done", model: MODEL, aiCalls: 4 });
+    expect(events.at(-1)).toMatchObject({ type: "done", model: MODEL, aiCalls: 5 });
     const open = new Set<string>();
     for (const e of of("stage")) {
       if (e.status === "start") open.add(e.stage);
@@ -64,9 +64,9 @@ describe("runCheck", () => {
     expect(events.at(-1)?.type).toBe("done");
   });
 
-  it("marks nothing as checked by two readings that disagree", async () => {
-    const other = reply(NODES.map((n) => (n.id === "cap" ? { ...n, value: 40 } : n)));
-    const { of } = await check(TEXT, { find_examples: [NONE], vocabulary: [vocabulary()], translate: [reply(), other] });
+  it("marks nothing as checked when no two readings agree", async () => {
+    const other = (value: number) => reply(NODES.map((n) => (n.id === "cap" ? { ...n, value } : n)));
+    const { of } = await check(TEXT, { find_examples: [NONE], vocabulary: [vocabulary()], translate: [reply(), other(40), other(30)] });
     expect(of("policy")).toMatchObject([{ agreed: false }]);
     expect(of("coverage")[0]?.sentences.every((s) => s.status !== "checked")).toBe(true);
   });

@@ -1,6 +1,6 @@
 /**
  * One session per check or repair. It counts every call, stops hard at the
- * limit, times each call and the whole run, and retries a bad answer once.
+ * limit, times each call and the whole run, and retries a bad answer.
  *
  * The transport is injected, so tests run with a fake model and no key.
  */
@@ -9,7 +9,8 @@ import { modelId } from "./models";
 
 /** The routes allow 120 s. Stop earlier, so the last event still gets out. */
 export const TOTAL_MS = 110_000;
-export const CALL_MS = 50_000;
+/** Three tries of one call still fit in the total. */
+export const CALL_MS = 25_000;
 
 export type Effort = "low" | "medium" | "high";
 export type JsonSchema = Record<string, unknown>;
@@ -21,6 +22,8 @@ export type AiRequest = {
   effort: Effort;
   maxTokens: number;
   signal: AbortSignal;
+  /** Ask the second model instead of the first. */
+  backup?: boolean;
 };
 /** `model` is what the provider says it ran. Results are labelled with it. */
 export type AiReply = {
@@ -34,7 +37,7 @@ export type AiReply = {
   usdIsExact?: boolean;
   tokens?: { in: number; out: number };
 };
-export type Transport = (request: AiRequest) => Promise<AiReply>;
+export type Transport = ((request: AiRequest) => Promise<AiReply>) & { hasBackup?: boolean };
 
 export type AiErrorCode = Extract<ErrorCode, "AI_DOWN" | "RATE_LIMITED" | "BAD_AI_OUTPUT"> | "STOPPED";
 
@@ -71,7 +74,9 @@ export type Ask = <T>(spec: {
   schema: JsonSchema;
   effort: Effort;
   maxTokens: number;
-  /** `last` is true on the final attempt, so a parser may drop a bad item instead of the whole answer. */
+  /** Lets the caller drop this call, for example once two others agree. */
+  signal?: AbortSignal;
+  /** `last` is true from the second try on, so a parser may drop a bad item instead of the whole answer. */
   parse: (raw: unknown, last: boolean) => T;
 }) => Promise<T>;
 
@@ -98,7 +103,7 @@ function untilAborted<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
 
 export class Session {
   private used = 0;
-  private reported: string | undefined;
+  private readonly models = new Set<string>();
   private readonly own = new AbortController();
   private readonly signal: AbortSignal;
   private readonly maxCalls: number;
@@ -123,8 +128,9 @@ export class Session {
     return this.used;
   }
 
+  /** Every model that really answered: "a", or "a + b" if the second one had to step in. */
   get model(): string {
-    return this.reported ?? modelId();
+    return [...this.models].join(" + ") || modelId();
   }
 
   /** True when the visitor left or `stop` was called. Nobody is waiting for more events. */
@@ -149,19 +155,26 @@ export class Session {
 
   readonly ask: Ask = (spec) => this.run(spec, () => true);
 
+  /**
+   * Two tries with the first model, then one with the second if there is one. If
+   * the first model is down or too slow, it isn't asked twice.
+   */
   private async run<T>(spec: Parameters<Ask>[0], allowed: () => boolean): Promise<T> {
+    const signal = spec.signal ? AbortSignal.any([this.signal, spec.signal]) : this.signal;
+    const hasBackup = this.transport.hasBackup === true;
     let room = spec.maxTokens;
-    for (let attempt = 0; attempt < 2; attempt += 1) {
-      const last = attempt === 1;
-      if (this.signal.aborted) throw this.abortError();
+    let backup = false;
+    for (let attempt = 1; ; attempt += 1) {
+      if (signal.aborted) throw this.abortError(spec.signal);
       if (this.used >= this.maxCalls || !allowed()) {
-        throw attempt === 0 ? new AiError("BAD_AI_OUTPUT", SAY.limit) : new AiError("BAD_AI_OUTPUT", SAY.bad);
+        throw new AiError("BAD_AI_OUTPUT", attempt === 1 ? SAY.limit : SAY.bad);
       }
       this.used += 1;
+      const final = backup || (attempt >= 2 && !hasBackup);
 
       let reply: AiReply;
       try {
-        const signal = AbortSignal.any([this.signal, AbortSignal.timeout(this.callMs)]);
+        const timed = AbortSignal.any([signal, AbortSignal.timeout(this.callMs)]);
         reply = await untilAborted(
           this.transport({
             name: spec.name,
@@ -169,36 +182,42 @@ export class Session {
             schema: spec.schema,
             effort: spec.effort,
             maxTokens: room,
-            signal,
+            signal: timed,
+            ...(backup ? { backup } : {}),
           }),
-          signal,
+          timed,
         );
       } catch (error) {
-        if (this.signal.aborted) throw this.abortError();
+        if (signal.aborted) throw this.abortError(spec.signal);
         const known = error instanceof AiError ? error : new AiError("AI_DOWN", SAY.slow, true);
-        if (last || !known.transient) throw known;
-        await this.pause(Math.min(known.retryAfterMs ?? this.retryDelayMs, 10_000));
+        // No credit left: the second model is paid from the same account.
+        const spent = known.code === "RATE_LIMITED" && !known.transient;
+        if (final || spent || (!hasBackup && !known.transient)) throw known;
+        if (hasBackup) backup = true;
+        else await this.pause(Math.min(known.retryAfterMs ?? this.retryDelayMs, 10_000));
         continue;
       }
 
-      this.reported = reply.model ?? this.reported;
-      if (reply.stopReason === "refusal") throw new AiError("BAD_AI_OUTPUT", SAY.declined);
+      if (reply.model) this.models.add(reply.model);
       // max_tokens, schema_enforcement_failed and anything new: the text can't be trusted.
-      if (reply.stopReason !== "end_turn") {
-        if (reply.stopReason === "max_tokens") room *= 2;
+      if (reply.stopReason === "end_turn") {
+        try {
+          return spec.parse(JSON.parse(reply.text), attempt >= 2) as T;
+        } catch {
+          // Broken JSON, wrong shape or an untrustworthy quote. Never logged: it may hold pasted text.
+        }
+      } else if (reply.stopReason === "refusal") {
+        if (final || !hasBackup) throw new AiError("BAD_AI_OUTPUT", SAY.declined);
+        backup = true;
         continue;
-      }
-      try {
-        return spec.parse(JSON.parse(reply.text), last) as T;
-      } catch {
-        // Broken JSON, wrong shape or an untrustworthy quote. Never logged: it may hold pasted text.
-      }
+      } else if (reply.stopReason === "max_tokens") room *= 2;
+      if (final) throw new AiError("BAD_AI_OUTPUT", SAY.bad);
+      if (attempt >= 2) backup = true;
     }
-    throw new AiError("BAD_AI_OUTPUT", SAY.bad);
   }
 
-  private abortError(): AiError {
-    return this.stopped ? new AiError("STOPPED", "Stopped.") : new AiError("AI_DOWN", SAY.slow);
+  private abortError(dropped?: AbortSignal): AiError {
+    return this.stopped || dropped?.aborted ? new AiError("STOPPED", "Stopped.") : new AiError("AI_DOWN", SAY.slow);
   }
 
   private async pause(ms: number): Promise<void> {

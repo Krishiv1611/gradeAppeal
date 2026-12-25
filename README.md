@@ -46,7 +46,7 @@ flowchart TD
     P["Pasted rules"] --> X["AI finds the worked examples"]
     X --> S["Self-exam: the example is removed and a separate AI call answers it from the rules that are left"]
     S --> C1["Code compares that answer with the printed one"]
-    P --> T["AI turns the rules into a small typed language, twice"]
+    P --> T["AI turns the rules into a small typed language, up to three times"]
     T --> E["Code tries invented students, using exact fractions"]
     C1 --> F["Findings, with the exact words that cause them"]
     E --> F
@@ -60,13 +60,17 @@ flowchart TD
     K -- no --> N["Nothing is changed, and the app says so"]
 ```
 
+A neuro-symbolic design: AI translates the rules into a small typed language, and exact code tests them.
+
 - **The AI reads, and code does the sums.** The AI turns prose into typed data. It never writes a formula string, and nothing is run with `eval`.
 - **Exact arithmetic.** The search uses fractions, so 0.4 × 2 + 0.6 × 82 is exactly 50, not 49.999….
-- **Exact quotes.** The AI returns quotes and code finds them in your text. A quote that is not there, character for character, is rejected.
-- **Two readings.** The rules are translated twice. If the two disagree, the finding is not shown as fact. Two calls to one model are repeats, not independent proof.
+- **Exact quotes.** The AI returns quotes and code finds them in your text. A quote that is not there word for word is rejected. Only line breaks and repeated spaces are ignored.
+- **Two readings must agree.** The rules are translated up to three times, until two versions give every student the same result. If no two agree, the finding is not shown as fact. Calls to one model are repeats, not independent proof.
 - **Fresh re-check.** The call that checks a rewrite never sees the old text.
 
-You can copy the corrected rules. A student can copy a short, polite question for their teacher instead.
+At the end you can copy the corrected rules and a change memo, which lists what changed and who pays. If you say a result is intended, you can copy a note that tells students so. A student can copy a short, polite question for their teacher instead.
+
+No rules at hand? The paste screen has a few short ones that we made up. They go through the same live check as your own.
 
 ### Who pays
 
@@ -88,7 +92,7 @@ For each fix, it runs the same 2,000 invented students through the old rules and
 
 ## Set it up
 
-You need Node.js 20.9 or later and a Claude API key.
+You need Node.js 20.9 or later and an [OpenRouter](https://openrouter.ai/settings/keys) API key.
 
 ```bash
 git clone https://github.com/Krishiv1611/gradeAppeal.git
@@ -99,12 +103,12 @@ npm install
 Create a file called `.env.local` in the project folder:
 
 ```bash
-ANTHROPIC_API_KEY=your-key-here
+OPENROUTER_API_KEY=your-key-here
 ```
 
 `.env.local` is ignored by git. Never commit a key.
 
-The Anthropic SDK also accepts a sign-in made with `ant auth login` ([Claude CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)). This app does not use that yet: it looks for `ANTHROPIC_API_KEY` itself and says "no key" without it. So set the key.
+The model is set in [`lib/ai/models.ts`](lib/ai/models.ts). To try another one, set `AI_MODEL` to an OpenRouter model id. If the model is a Claude model, you can set `ANTHROPIC_API_KEY` instead, and the app calls Anthropic directly.
 
 ```bash
 npm run dev
@@ -127,8 +131,8 @@ The evaluation commands are in [`eval/README.md`](eval/README.md). Some of them 
 ## Deploy to Vercel
 
 1. In Vercel, choose **Add New**, then **Project**, and import this repository. Keep the Next.js defaults.
-2. Under **Environment Variables**, add `ANTHROPIC_API_KEY`. Do not give it a `NEXT_PUBLIC_` name, because that would send it to every visitor.
-3. Before you share the link, set a monthly limit under [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits). This is the hard stop on cost.
+2. Under **Environment Variables**, add `OPENROUTER_API_KEY`. Do not give it a `NEXT_PUBLIC_` name, because that would send it to every visitor.
+3. Before you share the link, give the key a hard spending limit in the [OpenRouter key settings](https://openrouter.ai/settings/keys). This is the hard stop on cost.
 4. Choose **Deploy**.
 5. In the project, open **Firewall**, choose **Configure**, then **New Rule**. Match request paths that start with `/api/`, set the action to **Rate Limit**, and pick a number of requests per IP address. Publish the rule. Vercel's Hobby plan [includes one rate limit rule](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting).
 6. Open `/api/health` on the live site. It says whether the key is present and the model can be reached. It never prints the key.
@@ -140,22 +144,26 @@ If you change an environment variable later, redeploy. Old deployments keep the 
 
 Every published number comes from a file in [`evidence/results/`](evidence/results/). The app's "How it works" page reads those files when it is built. A test with no file shows "Not run yet".
 
+**Test C, the calculation.** Two calculators, written separately, gave the same answer for all 160,620 results on 2,000 random policies. This tests the calculation, not whether the AI reads a policy correctly. It is the final run: earlier runs found bugs on both sides, and we fixed them first. In the small policies, where the second calculator tried every student, the search left 3 problems out. In all 3 the list was already full, because the app shows three findings at most. The file is [`test-c.json`](evidence/results/test-c.json).
+
 The three samples of real rules were chosen because they show a problem. They say nothing about how common such problems are.
 
 Test A uses 20 published school policies, each with a worked example of its own. The selection rule was written before the search, in [`eval/schools/RULE.md`](eval/schools/RULE.md). We keep the schools' word-for-word texts out of this public repository. The links are in [`eval/schools/sources.json`](eval/schools/sources.json), so test A cannot be rerun from a fresh clone without collecting the texts again. 8 of the 20 are grade-point calculations, so this is not a survey of schools either.
 
-### Why not just ask ChatGPT?
+### Why not just ask a chatbot?
 
-You can. A plain AI that is asked the right question can find these problems and fix them too. In our earlier test scripts it tied with our method at finding them. Those scripts are not in this repository, so please treat that as our report and not as something you can rerun here.
-
-What a chat answer does not show by itself is the bill: whose grade also changed, and by how much. Here, code works that out for the same students each time, and you can add up any result by hand. We have not tested how well a chatbot could estimate it if you asked.
+You can ask a chatbot. In our earlier scripts, which are not in this repository, a plain AI that was asked the right question tied with our method at finding these problems. Grade Appeal adds what comes next. It runs the same invented students through the old and new rules and shows who gains and who loses. Code does the sums with exact fractions and shows every step. A quote that isn't word for word in the policy is rejected. We have not measured how well a chatbot does these three things.
 
 ## Limits
 
+> **What this cannot verify**
+>
+> - The AI can misread a rule, so the exact words and sums are always shown.
+> - "Nothing found" does not mean a policy is fair.
+> - Rules that depend on a teacher's judgement are listed, not checked.
+
 - It cannot check rules that depend on judgement, such as "at the teacher's discretion", prior arrangements, or grading on a curve. It says so and shows the sentence.
 - Letter-grade course policies are weak in the full search. For those, the self-exam does most of the work, and it needs a worked example in the policy.
-- The AI can misread a rule. Read the quoted words and add up the marks before you act on a finding.
-- "Nothing found" does not mean the policy is fair. It means these checks found nothing.
 - English text only, up to 12,000 characters. No PDF or photo upload.
 
 ## Responsible use
@@ -164,7 +172,7 @@ What a chat answer does not show by itself is the bill: whose grade also changed
 - The teacher decides what the rule should say. The app never picks the meaning.
 - Do not use it to decide a real student's grade or a real appeal.
 - Do not paste names or student records. They are not needed.
-- The app has no accounts and no database, and it does not store or log what you paste. If you mark a result as intended, only your own browser remembers that. To run a check, the text goes to the Claude API, where [Anthropic's own terms and retention rules](https://privacy.claude.com/) apply.
+- The app has no accounts and no database. Pasted text goes to OpenRouter and to the company hosting the model. Our server does not store it. If you mark a result as intended, only your own browser remembers that.
 
 ## Related work
 
@@ -176,7 +184,7 @@ These came before us, and we are glad to point to them:
 
 ## How this was made
 
-The code was written with AI assistance (Claude Code). The app uses Claude Sonnet 5.6 (`claude-sonnet-5-6`) through the Anthropic API. It is built with Next.js, React, Tailwind CSS and Zod.
+The code was written with AI assistance (Claude Code). The app itself calls [MODEL] through OpenRouter. It is built with Next.js, React, Tailwind CSS and Zod.
 
 ## Licence
 

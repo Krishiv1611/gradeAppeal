@@ -4,7 +4,7 @@ import { evaluateReading } from "@/lib/engine";
 import { BadOutput, Session } from "./client";
 import { FIELDS, fakeModel, node, NODES, reply, TEXT, vocabulary } from "./fake";
 import { prepare } from "./spans";
-import { carryScale, readVocabulary, sameOnManyStudents, translateTwice, TreeBuilder } from "./translate";
+import { carryScale, readVocabulary, sameOnManyStudents, translateAgreed, TreeBuilder } from "./translate";
 
 const source = prepare(TEXT);
 const build = (nodes: AiNode[], last = false) => new TreeBuilder(nodes, source, FIELDS, last);
@@ -100,8 +100,13 @@ describe("readVocabulary", () => {
     await expect(readVocabulary(source, ask({ vocabulary: [vocabulary({ text_kind })] }))).resolves.toEqual({ kind: text_kind });
   });
 
+  it("leaves out a quantity whose range stays impossible", async () => {
+    const quiz = { id: "quiz", label: "Quiz", min: 10, max: 10, step: 1, better: "up", quote: null };
+    const v = await readVocabulary(source, ask({ vocabulary: [vocabulary({ status: null, fields: [quiz] })] }));
+    expect(v.kind === "grading_rules" && v.fields.map((f) => f.id)).toEqual(["work_mark"]);
+  });
+
   it.each([
-    ["a bad range", { fields: [{ id: "quiz", label: "Quiz", min: 10, max: 10, step: 1, better: "up", quote: null }] }],
     ["a bad id", { fields: [{ id: "Quiz average", label: "Quiz", min: 0, max: 10, step: 1, better: "up", quote: null }] }],
     ["the same id twice", { fields: [1, 2].map(() => ({ id: "quiz", label: "Quiz", min: 0, max: 10, step: 1, better: "up", quote: null })) }],
     ["too many quantities", { fields: Array.from({ length: 8 }, (_, i) => ({ id: `q${i}`, label: "Quiz", min: 0, max: 10, step: 1, better: "up", quote: null })) }],
@@ -154,8 +159,8 @@ describe("grading scale", () => {
   });
 });
 
-describe("translateTwice", () => {
-  const twice = (...replies: unknown[]) => translateTwice(source, "work", FIELDS, ask({ translate: (_, n) => replies[n] ?? replies.at(-1) }), evaluateReading);
+describe("translateAgreed", () => {
+  const twice = (...replies: unknown[]) => translateAgreed(source, "work", FIELDS, ask({ translate: (_, n) => replies[n] ?? replies.at(-1) }), evaluateReading);
 
   it("agrees when differently written readings give every student the same result", async () => {
     // work - 10d written as max(work - 10d, work - 10d)
@@ -169,18 +174,44 @@ describe("translateTwice", () => {
     expect(evaluateReading(r.policy, reading, { ...student, status: "present" })).toMatchObject({ kind: "value", text: "80", passed: true });
   });
 
+  const cap = (value: number) => reply(NODES.map((n) => (n.id === "cap" ? { ...n, value } : n)));
+
   it("disagrees over a one-point difference", async () => {
-    const other = NODES.map((n) => (n.id === "cap" ? { ...n, value: 51 } : n));
-    expect((await twice(reply(), reply(other))).agreed).toBe(false);
+    expect((await twice(reply(), cap(51), cap(49))).agreed).toBe(false);
+  });
+
+  it("goes with two that agree against one that doesn't", async () => {
+    for (const order of [[cap(51), reply(), reply()], [reply(), cap(51), reply()], [reply(), reply(), cap(51)]]) {
+      const r = await twice(...order);
+      const [reading] = r.policy.readings;
+      if (!reading) throw new Error("no reading");
+      expect(r.agreed).toBe(true);
+      expect(evaluateReading(r.policy, reading, { work_mark: 100, days_late: 0, status: "skipped" })).toMatchObject({ text: "50" });
+    }
+  });
+
+  it("drops the third as soon as two agree", async () => {
+    let dropped = false;
+    const model = fakeModel({ translate: [reply()] });
+    let nth = 0;
+    const session = new Session(async (r) => {
+      nth += 1;
+      if (nth === 3) return new Promise(() => r.signal.addEventListener("abort", () => { dropped = true; }));
+      return model.transport(r);
+    });
+    const r = await translateAgreed(source, "work", FIELDS, session.ask, evaluateReading);
+    expect(r.agreed).toBe(true);
+    expect(dropped).toBe(true);
   });
 
   it("disagrees over the pass mark alone", async () => {
     const other = NODES.map((n) => (n.id === "ok" ? { ...n, op: "gt" as const } : n));
-    expect((await twice(reply(), reply(other))).agreed).toBe(false);
+    const without = reply(NODES, { readings: reply().readings.map((r) => ({ ...r, passed: null })) });
+    expect((await twice(reply(), reply(other), without)).agreed).toBe(false);
   });
 
   it("does not call one surviving reading agreed", async () => {
-    const r = await twice(reply(), reply([]), reply([]));
+    const r = await twice(reply(), reply([]));
     expect(r.agreed).toBe(false);
     expect(r.policy.readings).toHaveLength(1);
   });

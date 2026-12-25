@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AiRequest, JsonSchema } from "./client";
 import { FIELDS } from "./fake";
-import { DEFAULT_MODEL, isModel, modelId } from "./models";
+import { BACKUP_MODEL, DEFAULT_MODEL, isModel, isSetup, modelId } from "./models";
 import { applyRulesPrompt, findExamplesPrompt, rewritePrompt, translatePrompt, vocabularyPrompt } from "./prompts";
 import { makeTransport, reach, readAccount, type Account } from "./provider";
 import { metered, Purse } from "./script";
@@ -61,6 +61,8 @@ describe("choosing an account", () => {
     expect(isModel("claude-sonnet-5-6", SONNET)).toBe(true);
     expect(isModel("deepseek/deepseek-v4-pro-20260813", FLASH)).toBe(false);
     expect(isModel("anthropic/claude-sonnet-5.5", SONNET)).toBe(false);
+    expect(isSetup(`${FLASH} + openai/gpt-6-luna-20260922`)).toBe(true);
+    expect(isSetup(`${FLASH} + someone/else`)).toBe(false);
   });
 });
 
@@ -103,7 +105,7 @@ describe("OpenRouter", () => {
       model: FLASH,
       reasoning: { effort: "low" },
       response_format: { type: "json_schema", json_schema: { strict: true, name: "find_examples" } },
-      provider: { require_parameters: true, data_collection: "deny", max_price: { completion: 0.6 } },
+      provider: { require_parameters: true, data_collection: "deny", only: ["fireworks"], max_price: { prompt: 0.15, completion: 0.6 } },
     });
     for (const key of ["tools", "models", "temperature", "plugins"]) expect(calls[0]?.body).not.toHaveProperty(key);
   });
@@ -111,7 +113,16 @@ describe("OpenRouter", () => {
   it("keeps Claude at Anthropic", async () => {
     const calls = provider(200, chat(SONNET));
     await makeTransport(SONNET, ROUTER)?.(request());
-    expect(calls[0]?.body).toMatchObject({ provider: { only: ["anthropic"], allow_fallbacks: false } });
+    expect(calls[0]?.body).toMatchObject({ provider: { only: ["anthropic"] } });
+  });
+
+  it("sends a backup call to the second model", async () => {
+    const calls = provider(200, chat(BACKUP_MODEL));
+    const transport = makeTransport(FLASH, ROUTER);
+    expect(transport?.hasBackup).toBe(true);
+    await transport?.({ ...request(), backup: true });
+    expect(calls[0]?.body).toMatchObject({ model: BACKUP_MODEL, reasoning: { effort: "low" }, provider: { data_collection: "deny" } });
+    expect(calls[0]?.body.provider).not.toHaveProperty("only");
   });
 
   it("throws away an answer from another model", async () => {
@@ -176,19 +187,19 @@ describe("metered", () => {
 
   it("adds up the real cost and stops before the limit, not after it", async () => {
     let calls = 0;
-    const purse = new Purse(0.06);
+    const purse = new Purse(0.1);
     const m = metered(async () => { calls += 1; return reply; }, price, purse, () => {});
     await m.transport(request());
     await expect(m.transport(request())).resolves.toBe(reply);
     expect(m.spent()).toBeCloseTo(0.04);
-    // $0.04 is spent and one more call could cost over $0.03.
+    // $0.04 is spent and one more call could cost over $0.06.
     await expect(m.transport(request())).rejects.toMatchObject({ code: "RATE_LIMITED" });
     expect(calls).toBe(2);
     expect(purse.empty).toBe(true);
   });
 
   it("holds money for calls that run at the same time, across models", async () => {
-    const purse = new Purse(0.05);
+    const purse = new Purse(0.1);
     const [a, b] = [1, 2].map(() => metered(async () => reply, price, purse, () => {}));
     const ends = await Promise.allSettled([a?.transport(request()), b?.transport(request())]);
     expect(ends.map((e) => e.status)).toEqual(["fulfilled", "rejected"]);

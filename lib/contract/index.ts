@@ -298,7 +298,7 @@ export const CheckStageSchema = z.enum([
   "find_examples", // "Looking for your own worked examples"
   "self_exam",     // "Covering the answers and asking your rules"
   "vocabulary",    // "Listing what your rules depend on"
-  "translate",     // "Reading your rules, twice"
+  "translate",     // "Reading your rules more than once"
   "search",        // "Trying invented students" (runs in the browser)
 ]);
 export type CheckStage = z.infer<typeof CheckStageSchema>;

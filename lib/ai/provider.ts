@@ -1,7 +1,7 @@
 /** Picks the way to the model from the keys that are set. Server only. A key is never printed or logged. */
 import { anthropicReachable, anthropicTransport } from "./anthropic";
-import type { Transport } from "./client";
-import { directName, modelId } from "./models";
+import type { AiRequest, Transport } from "./client";
+import { BACKUP_MODEL, directName, modelId } from "./models";
 import { openRouterReach, openRouterTransport } from "./openrouter";
 
 export type Account = { via: "anthropic" | "openrouter"; key: string };
@@ -18,7 +18,12 @@ export function readAccount(model: string = modelId()): Account | null {
 /** Null when there is no key for this model. The caller must say so, never invent a result. */
 export function makeTransport(model: string = modelId(), account: Account | null = readAccount(model)): Transport | null {
   if (!account) return null;
-  if (account.via === "openrouter") return openRouterTransport(account.key, model);
+  if (account.via === "openrouter") {
+    const main = openRouterTransport(account.key, model);
+    if (model === BACKUP_MODEL) return main;
+    const backup = openRouterTransport(account.key, BACKUP_MODEL);
+    return Object.assign((request: AiRequest) => (request.backup ? backup : main)(request), { hasBackup: true });
+  }
   const name = directName(model);
   return name ? anthropicTransport(account.key, name) : null;
 }

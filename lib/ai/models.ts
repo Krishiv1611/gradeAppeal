@@ -1,8 +1,19 @@
 /**
  * Which model reads the rules. One constant, or AI_MODEL in the environment.
- * Ids are OpenRouter's. eval/bakeoff.ts is how the default is chosen.
+ * Ids are OpenRouter's. eval/final-setup.ts tests exactly this setup.
  */
-export const DEFAULT_MODEL = "anthropic/claude-sonnet-5.6";
+export const DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1214";
+
+/** Asked once per call, only when the model above is down, too slow or unusable twice. */
+export const BACKUP_MODEL = "openai/gpt-6-luna";
+
+/**
+ * Hosts we trust with a model. The same model was slow on some hosts and returned
+ * garbled answers on others, so the choice isn't left to OpenRouter.
+ */
+export const HOSTS: Record<string, string[]> = {
+  "deepseek/deepseek-v4.1-flash-1214": ["fireworks"],
+};
 
 export const modelId = (): string => process.env.AI_MODEL?.trim() || DEFAULT_MODEL;
 
@@ -27,6 +38,10 @@ const bare = (id: string) => id.replace(/^.*\//, "").replace(/\./g, "-").replace
 
 /** "claude-sonnet-5-6-20261201" is Sonnet 5.6. Haiku is not. */
 export const isModel = (served: string, wanted: string): boolean => bare(served) === bare(wanted);
+
+/** Every name in "a + b", as a finished check reports it, is one the setup allows. */
+export const isSetup = (reported: string): boolean =>
+  reported.split(" + ").every((served) => [modelId(), BACKUP_MODEL].some((m) => isModel(served, m)));
 
 /** The same model's name on the Anthropic API, or null if it isn't there. */
 export const directName = (id: string): string | null => (id.startsWith("anthropic/") ? bare(id) : null);

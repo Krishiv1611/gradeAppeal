@@ -26,7 +26,7 @@ import {
 import * as engine from "@/lib/engine";
 import { runCheck } from "./check";
 import { SAY, type Transport } from "./client";
-import { isModel, modelId } from "./models";
+import { isSetup } from "./models";
 import { WORK_ASSUMPTION } from "./prompts";
 import { applyEdits, runRepair } from "./repair";
 import { scriptMeter } from "./script";
@@ -57,7 +57,7 @@ function last<T extends { type: string }>(events: T[], what: string): Extract<T,
   return end as Extract<T, { type: "done" }>;
 }
 
-const checkModel = (model: string) => must(isModel(model, modelId()), `an unexpected model answered: ${model}`);
+const checkModel = (model: string) => must(isSetup(model), `an unexpected model answered: ${model}`);
 
 type Deps = { transport: Transport; engine: Pick<EngineApi, "evaluateReading" | "searchPolicy" | "compareRepair"> };
 

@@ -17,7 +17,7 @@ import { AiError, SAY, Session, type SessionOptions, type Transport } from "./cl
 import { classify, findRefusals, splitSentences } from "./coverage";
 import { findExamples, runSelfExam, SELF_EXAM_CALLS, type SelfExam } from "./self-exam";
 import { prepare } from "./spans";
-import { neverDecided, readVocabulary, translateTwice, TRANSLATE_CALLS, type TwiceResult } from "./translate";
+import { neverDecided, readVocabulary, translateAgreed, TRANSLATE_CALLS, type AgreedTranslation } from "./translate";
 
 export type CheckDeps = {
   /** null = no key. */
@@ -55,7 +55,7 @@ const NOT_A_POLICY = {
 };
 
 type Gap = { why: string; span?: Span };
-type Reading = { kind: "read"; result: TwiceResult } | { kind: "blocked"; gap: Gap };
+type Reading = { kind: "read"; result: AgreedTranslation } | { kind: "blocked"; gap: Gap };
 
 const settle = <T>(work: Promise<T>): Promise<{ ok: true; value: T } | { ok: false; error: unknown }> =>
   work.then(
@@ -129,7 +129,7 @@ export async function runCheck(text: string, emit: (event: CheckEvent) => void, 
         return { kind: "blocked", gap: { why: "These rules don't name any quantity that a result could be worked out from." } };
       }
       const evaluate = deps.engine.evaluateReading;
-      const result = await stage("translate", () => translateTwice(source, scope, fields, readAsk, evaluate));
+      const result = await stage("translate", () => translateAgreed(source, scope, fields, readAsk, evaluate));
       const gap = neverDecided(result.policy, evaluate);
       if (gap) return { kind: "blocked", gap };
       const known = result.policy.notModelled;
@@ -174,7 +174,7 @@ export async function runCheck(text: string, emit: (event: CheckEvent) => void, 
     const { result } = readEnd.value;
     leftOut = [...refusals, ...result.policy.notModelled];
     if (result.agreed) evidence = [...evidence, ...result.evidence];
-    else unread = "The AI read this twice and got two different meanings.";
+    else unread = "The AI read this more than once and got different meanings.";
   }
   say({ type: "coverage", sentences: classify(sentences, evidence, leftOut, unread) });
   say({ type: "done", model: session.model, at: new Date(now()).toISOString(), aiCalls: session.calls, ms: now() - started });

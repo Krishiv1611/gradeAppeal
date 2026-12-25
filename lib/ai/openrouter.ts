@@ -5,7 +5,7 @@
  */
 import { z } from "zod";
 import { AiError, CALL_MS, SAY, type AiRequest, type Transport } from "./client";
-import { ceiling, isModel } from "./models";
+import { ceiling, HOSTS, isModel } from "./models";
 import { SYSTEM } from "./prompts";
 
 const API = "https://openrouter.ai/api/v1";
@@ -20,7 +20,7 @@ function routing(model: string) {
     max_price: { prompt: usdIn, completion: usdOut },
     // Someone is waiting for the answer.
     sort: "throughput",
-    ...(model.startsWith("anthropic/") ? { only: ["anthropic"], allow_fallbacks: false } : {}),
+    ...(model.startsWith("anthropic/") ? { only: ["anthropic"] } : HOSTS[model] ? { only: HOSTS[model] } : {}),
   };
 }
 

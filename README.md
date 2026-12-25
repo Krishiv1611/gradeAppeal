@@ -42,7 +42,9 @@ Full credit after a suspension may be deliberate. The result we ask about is the
 2. Answer **No** to the question, then compare the two fixes. Tap any dot to meet that student.
 3. [**Paste my own**](https://grade-appeal.vercel.app/check?paste=1) and press **Rule against example**. This one is a live AI check, on rules we made up.
 
-**Five more minutes, with no key:** `npm ci`, then `npm test` for the unit tests, and `npx tsx eval/test-c.ts` to make two separate engines check each other 160,620 times.
+**You don't need a key.** Every sample opens without an AI call, and live checks are on us, up to a limit. If you'd rather use your own, choose **Bring your own key** on the paste screen. We never save it.
+
+**Five more minutes in a terminal, still with no key:** `npm ci`, then `npm test` for the unit tests, and `npx tsx eval/test-c.ts` to make two separate engines check each other 160,620 times.
 
 | Criterion | What we built | Check it yourself |
 |---|---|---|

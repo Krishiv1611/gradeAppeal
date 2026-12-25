@@ -295,8 +295,9 @@ export default function HowItWorksPage() {
           only that browser remembers it.
         </p>
         <p>
-          You can use your own OpenRouter key instead of ours. It is sent through our server with your
-          checks and never saved. It is gone when you reload the page.
+          You don&apos;t need a key: live checks are on us, up to a limit. If you prefer, bring your own
+          OpenRouter key. It is sent through our server with your checks and never saved. It is gone when
+          you reload the page.
         </p>
         <p>
           Please don&apos;t paste names or student records. The app only needs the rules.

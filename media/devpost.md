@@ -13,7 +13,7 @@ Paste each section into the matching field. Replace every `[PLACEHOLDER: ...]` f
 
 **Grade Appeal**
 
-**Try it in 90 seconds, with no login and no key:** [open the handbook sample](https://grade-appeal.vercel.app/check?sample=handbook), press **No**, and see who pays for each fix.
+**Try it in 90 seconds, with no login and no key:** [open the handbook sample](https://grade-appeal.vercel.app/check?sample=handbook), press **No**, and see who pays for each fix. To check rules of your own, live checks are on us, up to a limit. You can also bring your own OpenRouter key, which we never save.
 
 Two students hand in the same perfect homework, two days late. Under a real US public high school handbook, the one who came to class gets at most 50, an F on that school's scale. The one who skipped without an excuse gets 70, a C. Grade Appeal finds results like that, shows the words that cause them, and shows who pays for each way of fixing it.
 

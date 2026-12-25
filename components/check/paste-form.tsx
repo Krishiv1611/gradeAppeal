@@ -138,7 +138,7 @@ export function PasteForm({
       </div>
 
       <p className="mt-8 max-w-[62ch] text-sm text-muted">
-        We don&rsquo;t save what you paste. It is sent to an AI service to be read, so leave out students&rsquo; names.
+        No account and no key needed. We don&rsquo;t save what you paste. It is sent to an AI service to be read, so leave out students&rsquo; names.
         {googleMayKeep ? " If our backup answers, Google may use the text to improve its products, and people there may read it." : null}
       </p>
       <OwnKey />
@@ -178,7 +178,7 @@ function OwnKey() {
   const odd = value.trim() !== "" && !isKeyShaped(value.trim());
   return (
     <div className="mt-5">
-      <Disclosure summary={value.trim() === "" ? "Use your own AI key (optional)" : "Using your own AI key"}>
+      <Disclosure summary={value.trim() === "" ? "Bring your own key (optional)" : "Using your own key"}>
         <label htmlFor="own-key" className="font-semibold">
           OpenRouter key
         </label>
@@ -203,8 +203,9 @@ function OwnKey() {
         </div>
         <p id="own-key-help" className="mt-3 max-w-[62ch] text-sm text-muted">
           {odd ? "OpenRouter keys start with sk-or-. " : null}
-          Your checks are then paid from your account, with no limit from us. The key is sent through our server
-          to OpenRouter with each check. We don&rsquo;t save it, and it is gone when you reload this page.
+          You don&rsquo;t need this: live checks are on us, up to a limit. With your own key, checks are paid from
+          your account and we set no limit. The key is sent through our server to OpenRouter with each check. We
+          never save it, and it is gone when you reload this page.
         </p>
       </Disclosure>
     </div>

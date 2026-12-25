@@ -74,10 +74,15 @@ const TESTS: { file: string; name: string; what: string; caution?: string; rows:
       { label: "Reported problems the second calculator did not confirm", at: "search.findingsNotConfirmed" },
       { label: "Sums shown to the reader, checked again", at: "search.printedSteps.sumsChecked", optional: true },
       { label: "Sums shown to the reader that were wrong", at: "search.printedSteps.wrong", optional: true },
+      { label: "Changes to a policy, checked for who gains or loses", at: "whoPays.pairs", optional: true },
+      { label: "Students counted by both for that", at: "whoPays.students", optional: true },
       { label: "Times the two disagreed on who gains or loses from a change", at: "whoPays.wrong", optional: true },
-      { label: "Problems the search left out in small policies, where every student was tried", at: "everyStudentTried.missed" },
+      { label: "Small policies where every possible student was tried", at: "everyStudentTried.policies", optional: true },
+      { label: "Students tried in those", at: "everyStudentTried.students", optional: true },
+      { label: "Problems that exist in those", at: "everyStudentTried.problemsExisting", optional: true },
+      { label: "Of those, left out by the search", at: "everyStudentTried.missed" },
       {
-        label: `Of those, left out because we show ${MAX_FINDINGS} findings at most and the list was full`,
+        label: `Left out only because we show ${MAX_FINDINGS} findings at most and the list was full`,
         at: "everyStudentTried.missedBecauseListWasFull",
         optional: true,
       },
@@ -209,28 +214,28 @@ export default function HowItWorksPage() {
           </div>
         ))}
         <div className="pt-4">
-          <h3 className="font-bold">Not finished</h3>
+          <h3 className="font-bold">The live model: an unfinished trial</h3>
           <p className="mt-1">
-            We have no score for the AI model on the live site. We started the test with 40 made-up
-            policies on it twice, and the cost cut both runs short.{" "}
+            The live site uses a different model, {modelId()}. We started the test with 40 made-up
+            policies on it twice, and the cost cut both runs short, so it has no score yet.{" "}
             <a className={link} href={`${REPO}/blob/main/evidence/results/test-b.partial.json`}>
               The unfinished run is public
             </a>
             .
             {tests.some((test) => test.result.state === "not_run")
-              ? ` Not run yet: ${tests.filter((test) => test.result.state === "not_run").map((test) => test.name.toLowerCase()).join(", ")}.`
+              ? " Next on our list: published policies that print their own worked answer."
               : null}
           </p>
         </div>
         <div className="pt-4">
           <Disclosure summary="Why not just ask a chatbot?">
             <p>
-              You can, and it is good at finding these problems. In the comparison above, one plain
-              question found as many as our method did, with more false alarms. Grade Appeal adds what
-              comes next. It runs the same invented students through the old and
-              new rules and shows who gains and who loses. Code does the sums with exact fractions and
-              shows every step. A quote that isn&apos;t word for word in the policy is rejected. We have
-              not measured how well a chatbot does these three things.
+              Grade Appeal does what comes after finding a problem. It runs the same invented students
+              through the old and new rules and shows who gains and who loses. Code does the sums with
+              exact fractions and shows every step. A quote that isn&apos;t word for word in the policy is
+              rejected. A chatbot is good at finding these problems too: in the comparison above, one plain
+              question found at least as many as our method did, with more false alarms. We have not
+              measured how well a chatbot does the rest.
             </p>
           </Disclosure>
         </div>

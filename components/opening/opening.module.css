@@ -1,0 +1,294 @@
+.page {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: 0.5rem 1rem 2.5rem;
+}
+
+.question {
+  /* Three lines at 360 px, as large as they fit. */
+  font-size: clamp(1.375rem, 7vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.13;
+}
+.question > span {
+  display: block;
+}
+
+.prompt {
+  margin-top: 0.25rem;
+}
+
+/* Two texts stacked in one place. */
+.either {
+  display: inline-grid;
+}
+.either > span {
+  grid-area: 1 / 1;
+}
+
+/* Everything that appears later is laid out from the start and only made visible. */
+.page [data-shown="false"] {
+  visibility: hidden;
+}
+
+/* ---------- The three rows ---------- */
+
+.rows {
+  margin-top: 0.625rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+.rows > li {
+  scroll-margin-block: 0.5rem;
+  border-top: 1.5px solid var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template:
+    "sheet who result" 5.5rem
+    "words words words" auto / auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.625rem;
+  width: 100%;
+  text-align: left;
+  touch-action: manipulation;
+}
+.row[aria-disabled="true"] {
+  cursor: default;
+}
+
+.sheet {
+  grid-area: sheet;
+}
+.who {
+  grid-area: who;
+  line-height: 1.25;
+}
+.label {
+  display: block;
+  font-size: clamp(1rem, 4.45vw, 1.125rem);
+  font-weight: 600;
+  text-wrap: balance;
+}
+.pick {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* The digits, then the letter. The widths never depend on what has landed. */
+.result {
+  --hero: clamp(4rem, 2.2rem + 8vw, 7.5rem); /* the same as Grade's hero size */
+  grid-area: result;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto;
+  align-items: center;
+}
+.rows[data-letters="true"] .result {
+  grid-template-columns: auto calc(var(--hero) * 0.64);
+  column-gap: calc(var(--hero) * 0.1);
+}
+/* A hero Grade is three digits wide. The spare width hangs over the digits, empty. */
+.letter {
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.refused > span {
+  display: grid;
+}
+.wide {
+  display: none;
+}
+/* Sits on the digits' baseline, in the space left of a two-digit mark. */
+.qualifier {
+  position: absolute;
+  bottom: calc(var(--hero) * 0.13);
+  left: calc(var(--hero) * 0.62 * (3 - var(--digits)) - 0.375rem);
+  transform: translateX(-100%);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.words {
+  grid-area: words;
+  display: grid;
+  margin: 0 0.125rem 0.625rem;
+  --mark-delay: 1400ms;
+}
+.rows[data-switched="true"] .words {
+  --mark-delay: 200ms;
+}
+.words > span {
+  grid-area: 1 / 1;
+  text-wrap: balance;
+}
+/* ---------- What happens next ---------- */
+
+.next {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.about,
+.conclusion {
+  grid-area: 1 / 1;
+}
+.conclusion {
+  display: grid;
+  scroll-margin-block: 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.conclusion > p {
+  grid-area: 1 / 1;
+}
+.conclusion span {
+  display: block;
+}
+.challenge {
+  font-weight: 400;
+}
+.actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.small {
+  max-width: 46rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.unavailable {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (hover: hover) {
+  .row:not([aria-disabled="true"]):hover .label {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  /* Blank answer lines, where the highlighter's underline will be. */
+  .words[data-ruled="true"] {
+    background: repeating-linear-gradient(
+      transparent 0 calc(1.7rem - 1px),
+      var(--line) calc(1.7rem - 1px) 1.7rem
+    );
+    background-position-y: -0.3rem;
+  }
+}
+
+/* ---------- Tablet and desktop: the same three rows, wider ---------- */
+
+@media (min-width: 48rem) {
+  .page {
+    padding: 1.5rem 2rem 3rem;
+  }
+  .question {
+    font-size: 3.25rem;
+    line-height: 1.08;
+  }
+  .question > span {
+    display: inline;
+  }
+  .question > span:last-child {
+    display: block;
+  }
+
+  .prompt {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+  }
+
+  .rows {
+    margin-top: 1rem;
+  }
+  .row {
+    grid-template:
+      "sheet who result" auto
+      "sheet words result" 1fr / auto minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    min-height: 8rem;
+  }
+  /* The same small sheet, scaled as a whole so the drawing stays identical. */
+  .sheet {
+    width: 5.25rem;
+    height: 6.825rem;
+  }
+  .sheet > * {
+    transform: scale(1.5);
+    transform-origin: 0 0;
+  }
+  .who {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+  .label {
+    font-size: 1.5rem;
+  }
+  .words {
+    align-self: start;
+    margin: 0.25rem 0 1rem;
+  }
+  .phone {
+    display: none;
+  }
+  .wide {
+    display: inline;
+  }
+  .qualifier {
+    font-size: 1.125rem;
+  }
+
+  .next {
+    margin-top: 1.25rem;
+  }
+  .about {
+    max-width: 34rem;
+  }
+  .conclusion {
+    font-size: 1.25rem;
+  }
+  .actions {
+    display: flex;
+  }
+}
+
+@media (min-width: 68rem) {
+  .next {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}

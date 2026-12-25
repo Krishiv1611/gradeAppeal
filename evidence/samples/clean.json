@@ -1,0 +1,131 @@
+{
+  "id": "clean",
+  "title": "A policy with no problem, written by us",
+  "sourceUrl": "",
+  "provenance": {
+    "kind": "hand_encoded",
+    "at": "2026-12-25",
+    "note": "We wrote this policy and typed it in by hand. Code tried the invented students and found nothing. No AI run is recorded here."
+  },
+  "text": "Late homework\n\nHomework is marked out of 100. Homework handed in on time keeps its full mark.\n\nHomework handed in late loses 10 marks for each day it is late. The mark never goes below 0.\n\nHomework is not accepted from the sixth day.\n\nThese rules are the same for every student, whatever the reason for being late.\n\nExample: homework that earned 80 marks and is two days late gets 60.",
+  "policy": {
+    "fields": [
+      {
+        "id": "work_mark",
+        "kind": "number",
+        "label": "Mark the work earned",
+        "unit": "points",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "better": "up"
+      },
+      {
+        "id": "days_late",
+        "kind": "number",
+        "label": "Days late",
+        "unit": "days",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "better": "down"
+      }
+    ],
+    "readings": [
+      {
+        "id": "as_written",
+        "label": "As written",
+        "because": [
+          {
+            "quote": "loses 10 marks for each day it is late",
+            "start": 119,
+            "end": 157
+          }
+        ],
+        "result": {
+          "op": "if",
+          "when": {
+            "op": "gte",
+            "a": {
+              "op": "ref",
+              "id": "days_late"
+            },
+            "b": {
+              "op": "const",
+              "value": 6,
+              "span": {
+                "quote": "Homework is not accepted from the sixth day.",
+                "start": 189,
+                "end": 233
+              }
+            }
+          },
+          "then": {
+            "op": "not_accepted",
+            "span": {
+              "quote": "Homework is not accepted from the sixth day.",
+              "start": 189,
+              "end": 233
+            }
+          },
+          "else": {
+            "op": "max",
+            "xs": [
+              {
+                "op": "sub",
+                "a": {
+                  "op": "ref",
+                  "id": "work_mark"
+                },
+                "b": {
+                  "op": "mul",
+                  "xs": [
+                    {
+                      "op": "ref",
+                      "id": "days_late"
+                    },
+                    {
+                      "op": "const",
+                      "value": 10,
+                      "span": {
+                        "quote": "loses 10 marks for each day it is late",
+                        "start": 119,
+                        "end": 157
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "op": "const",
+                "value": 0,
+                "span": {
+                  "quote": "The mark never goes below 0.",
+                  "start": 159,
+                  "end": 187
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "examples": [
+      {
+        "span": {
+          "quote": "homework that earned 80 marks and is two days late gets 60",
+          "start": 325,
+          "end": 383
+        },
+        "student": {
+          "work_mark": 80,
+          "days_late": 2
+        },
+        "expected": 60
+      }
+    ],
+    "notModelled": []
+  },
+  "findings": [],
+  "repairs": {}
+}

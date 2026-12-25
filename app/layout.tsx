@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
-import { SiteHeader } from "@/components/ui";
+import { SiteFooter, SiteHeader } from "@/components/ui";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   description,
   applicationName: "Grade Appeal",
   openGraph: { title, description, siteName: "Grade Appeal", type: "website", locale: "en_US" },
-  twitter: { card: "summary", title, description },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {
@@ -46,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div id="content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
           {children}
         </div>
+        <SiteFooter />
       </body>
     </html>
   );

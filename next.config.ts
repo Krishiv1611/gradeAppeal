@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingExcludes: { "/*": ["eval/**", "media/**", ".env*"] },
   turbopack: {
     rules: {
       "*.css": {

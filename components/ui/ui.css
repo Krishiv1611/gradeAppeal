@@ -188,13 +188,23 @@
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "case";
   white-space: nowrap;
-  min-width: 2ch;
+  min-width: 3ch;
+}
+.ga-grade-value {
+  position: relative;
+  display: inline-block;
+}
+.ga-grade[data-size="hero"] .ga-grade-value,
+.ga-grade-value:has(.ga-grade-words) {
+  min-width: 3ch;
+}
+.ga-grade .ga-grade-value[data-long="true"] {
+  min-width: 3.5ch;
 }
 .ga-grade[data-size="side"] {
   font-size: 3.5rem;
 }
 .ga-grade[data-size="hero"] {
-  min-width: 3ch;
   text-align: right;
   font-size: clamp(4rem, 2.2rem + 8vw, 7.5rem);
   letter-spacing: -0.02em;
@@ -202,8 +212,43 @@
 .ga-grade[data-tone="muted"] {
   color: var(--muted);
 }
-.ga-grade > span {
+.ga-grade-mark,
+.ga-grade-phrase {
   display: inline-block;
+}
+.ga-grade-phrase {
+  font-size: 0.5625em;
+  letter-spacing: -0.01em;
+}
+/* Words hang inside the digits' space: the line, its height and its baseline never change. */
+.ga-grade-value:has(.ga-grade-words)::before {
+  content: "\200b";
+}
+.ga-grade-words {
+  position: absolute;
+  left: 0;
+  bottom: 0.19em;
+  font-size: 0.38em;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.ga-grade[data-size="hero"] .ga-grade-words {
+  left: auto;
+  right: 0;
+}
+.ga-grade-words > span {
+  display: block;
+}
+.ga-grade-letter {
+  display: inline-block;
+  min-width: 1.4em;
+  font-size: 0.45em;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: left;
+}
+.ga-grade[data-size="row"] .ga-grade-letter {
+  font-size: 0.5625em;
 }
 .ga-grade-land {
   animation: ga-land 320ms var(--ease-out);
@@ -241,6 +286,80 @@
     transform 640ms cubic-bezier(0.55, 0, 0.2, 1),
     opacity 160ms linear 480ms,
     visibility 0s 640ms;
+}
+
+/* ---------- Who pays ---------- */
+
+.ga-dots {
+  width: 100%;
+  max-width: 40rem;
+}
+.ga-dots-field {
+  border-radius: 0.25rem;
+  outline-offset: 0.375rem;
+}
+.ga-dots-field[data-pickable="true"] {
+  cursor: pointer;
+  /* Up and down still scrolls the page; sideways moves through the crowd. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ga-dots svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+.ga-dot {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: ga-arrive 260ms var(--ease-out) calc(var(--i) * 20ms) backwards;
+}
+@keyframes ga-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+.ga-dot-lose {
+  fill: var(--ink);
+}
+.ga-dot-gain {
+  stroke: var(--action);
+  stroke-width: 2.2;
+}
+.ga-dot-same {
+  fill: var(--muted);
+}
+.ga-dot-unknown {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.ga-dot-halo {
+  fill: var(--paper);
+}
+.ga-dot-picked {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.ga-dots-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+}
+.ga-dots-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.ga-dots-key svg {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 /* ---------- Actions ---------- */
@@ -473,6 +592,27 @@
   font-weight: 700;
   letter-spacing: -0.02em;
 }
+.ga-footer {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.ga-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.25em;
+}
+@media (hover: hover) {
+  .ga-footer a:hover {
+    color: var(--ink);
+  }
+}
 .ga-skip {
   position: absolute;
   z-index: 10;
@@ -498,6 +638,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ga-mark,
   .ga-grade-land,
+  .ga-dot,
   .ga-steps .ga-step-progress {
     animation: none;
   }
@@ -522,8 +663,18 @@
     color: CanvasText;
   }
   .ga-sheet path,
-  .ga-steps svg * {
+  .ga-steps svg *,
+  .ga-dot-gain,
+  .ga-dot-unknown,
+  .ga-dot-picked {
     stroke: CanvasText;
+  }
+  .ga-dot-lose,
+  .ga-dot-same {
+    fill: CanvasText;
+  }
+  .ga-dot-halo {
+    fill: Canvas;
   }
   .ga-sheet .ga-sheet-paper,
   .ga-sheet .ga-sheet-box {

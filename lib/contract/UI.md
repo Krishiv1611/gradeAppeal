@@ -12,7 +12,7 @@ PolicyText({ text, marks: { start, end, tag?: Tag }[],              // whole pol
              scrollToFirst?: boolean })
 
 HomeworkSheet({ mark?: string, tag?: Tag, size?: "sm" | "md" | "lg" }) // the signature drawing, always identical
-Grade({ value: string, size?: "row" | "hero" | "side", tone?: "ink" | "muted" }) // tabular digits
+Grade({ value: string, letter?: string, size?: "row" | "hero" | "side", tone?: "ink" | "muted" }) // tabular digits
 CoverStrip({ covered: boolean, children, label: string })           // slides away; accessible name when covered
 
 Button({ variant?: "primary" | "secondary" | "quiet", full?: boolean, ...button })

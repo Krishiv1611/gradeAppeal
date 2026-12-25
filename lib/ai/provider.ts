@@ -1,0 +1,31 @@
+/** Picks the way to the model from the keys that are set. Server only. A key is never printed or logged. */
+import { anthropicReachable, anthropicTransport } from "./anthropic";
+import type { Transport } from "./client";
+import { directName, modelId } from "./models";
+import { openRouterReach, openRouterTransport } from "./openrouter";
+
+export type Account = { via: "anthropic" | "openrouter"; key: string };
+
+/** The Anthropic key is used only when the chosen model is a Claude model. */
+export function readAccount(model: string = modelId()): Account | null {
+  const direct = process.env.ANTHROPIC_API_KEY?.trim();
+  if (direct && directName(model)) return { via: "anthropic", key: direct };
+  const router = process.env.OPENROUTER_API_KEY?.trim();
+  if (router) return { via: "openrouter", key: router };
+  return null;
+}
+
+/** Null when there is no key for this model. The caller must say so, never invent a result. */
+export function makeTransport(model: string = modelId(), account: Account | null = readAccount(model)): Transport | null {
+  if (!account) return null;
+  if (account.via === "openrouter") return openRouterTransport(account.key, model);
+  const name = directName(model);
+  return name ? anthropicTransport(account.key, name) : null;
+}
+
+export type Reach = "ok" | "limit_reached" | "unreachable";
+
+export async function reach(account: Account, model: string = modelId()): Promise<Reach> {
+  if (account.via === "openrouter") return openRouterReach(account.key, model);
+  return (await anthropicReachable(account.key, directName(model) ?? model)) ? "ok" : "unreachable";
+}

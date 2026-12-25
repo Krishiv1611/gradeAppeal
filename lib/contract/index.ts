@@ -18,6 +18,10 @@
  *    on it stays not_accepted. Compared with a number it is always lower, and it
  *    equals only itself. undecided beats not_accepted.
  *
+ *  - If only pass or fail is undecided but the mark is known, the result is a
+ *    value without `passed`. The gap is listed and marks are still compared.
+ *  - An excused absence has the same conduct number as being present.
+ *
  * Version 2 (23:10): not_accepted, grading scale, two-way fixes and "who pays".
  */
 import { z } from "zod";
@@ -424,7 +428,7 @@ export type Affected = {
 };
 
 export type WhoPays = {
-  /** Always the same students for both fixes: fixed seed, evenly spread. */
+  /** Always the same students for both fixes: fixed seed, edge cases first, then an even spread. */
   students: number;
   changed: number;
   gain: number;

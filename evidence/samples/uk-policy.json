@@ -1,0 +1,237 @@
+{
+  "id": "uk-policy",
+  "title": "UK university late work policy, 2025",
+  "sourceUrl": "https://www.nottingham.ac.uk/qualitymanual/assessment-awards-and-deg-classification/pol-penalties-for-late-submission.aspx",
+  "provenance": {
+    "kind": "hand_encoded",
+    "at": "2026-12-25",
+    "note": "The two readings were typed in by hand from section 2.3 of the source and the marks were computed by code. No AI run is recorded here."
+  },
+  "text": "Penalties for coursework submitted late\n\nA deduction of five percentage points i.e. 5% of the maximum possible mark (100%) shall be imposed upon expiry of the deadline, and an additional 5% per subsequent 24 hour period (weekends and University closure days do not count as days where a 5% is to be imposed).\n\nFor example, an original mark of 67% would be successively reduced to 62%, 57%, 52%, 47% etc. It is understood that, exceptionally, there may be academic grounds for different penalties to apply.\n\nThe standard University penalty for late submission should be 5% per day, until the mark reaches zero.\nA deduction of 5% of the actual mark achieved will be imposed upon expiry of the deadline, and an additional 5% per subsequent 24 hour period (weekends and University closure days do not count as days where a 5% is to be imposed). It is understood that, exceptionally, there may be academic grounds for different penalties to apply, with the approval of the Head of School/Department, for example, when solutions are to be discussed on a particular date, so that work submitted after this date is essentially worthless.\n\nThe standard penalties are intended to be very easy to understand, to be sufficiently severe to discourage deliberate late submission (bargaining the penalty against potential improvements to the work), but to encourage late submission in preference to no submission. Any different penalties should, if possible have the same intentions.",
+  "policy": {
+    "fields": [
+      {
+        "id": "work_mark",
+        "kind": "number",
+        "label": "Mark the work earned",
+        "unit": "percent",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "better": "up"
+      },
+      {
+        "id": "deductions",
+        "kind": "number",
+        "label": "Late deductions so far",
+        "unit": "count",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "better": "down",
+        "span": {
+          "quote": "shall be imposed upon expiry of the deadline",
+          "start": 123,
+          "end": 167
+        }
+      }
+    ],
+    "readings": [
+      {
+        "id": "of_maximum",
+        "label": "5% of the maximum mark",
+        "because": [
+          {
+            "quote": "A deduction of five percentage points i.e. 5% of the maximum possible mark (100%) shall be imposed",
+            "start": 41,
+            "end": 139
+          }
+        ],
+        "result": {
+          "op": "max",
+          "xs": [
+            {
+              "op": "sub",
+              "a": {
+                "op": "ref",
+                "id": "work_mark"
+              },
+              "b": {
+                "op": "mul",
+                "xs": [
+                  {
+                    "op": "ref",
+                    "id": "deductions"
+                  },
+                  {
+                    "op": "const",
+                    "value": 5,
+                    "span": {
+                      "quote": "A deduction of five percentage points i.e. 5% of the maximum possible mark (100%) shall be imposed",
+                      "start": 41,
+                      "end": 139
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "op": "const",
+              "value": 0,
+              "span": {
+                "quote": "until the mark reaches zero",
+                "start": 581,
+                "end": 608
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "of_achieved",
+        "label": "5% of the mark achieved",
+        "because": [
+          {
+            "quote": "A deduction of 5% of the actual mark achieved will be imposed",
+            "start": 610,
+            "end": 671
+          }
+        ],
+        "result": {
+          "op": "max",
+          "xs": [
+            {
+              "op": "sub",
+              "a": {
+                "op": "ref",
+                "id": "work_mark"
+              },
+              "b": {
+                "op": "mul",
+                "xs": [
+                  {
+                    "op": "ref",
+                    "id": "deductions"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0.05,
+                    "span": {
+                      "quote": "A deduction of 5% of the actual mark achieved will be imposed",
+                      "start": 610,
+                      "end": 671
+                    }
+                  },
+                  {
+                    "op": "ref",
+                    "id": "work_mark"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "const",
+              "value": 0,
+              "span": {
+                "quote": "until the mark reaches zero",
+                "start": 581,
+                "end": 608
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "examples": [],
+    "notModelled": [
+      {
+        "span": {
+          "quote": "For example, an original mark of 67% would be successively reduced to 62%, 57%, 52%, 47% etc.",
+          "start": 310,
+          "end": 403
+        },
+        "why": "This example uses the first way, 5% of the maximum mark. A later paragraph still states the other way."
+      },
+      {
+        "span": {
+          "quote": "It is understood that, exceptionally, there may be academic grounds for different penalties to apply, with the approval of the Head of School/Department",
+          "start": 841,
+          "end": 993
+        },
+        "why": "This depends on someone's judgement."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "split-d7169e02a8b248cc",
+      "type": "SPLIT",
+      "headline": "Your rules can be read two ways. Ava could get 47 or 53.6.",
+      "situation": "The work earned 67 marks. Late deductions so far: 4.",
+      "sides": [
+        {
+          "label": "5% of the maximum mark",
+          "result": "47",
+          "student": {
+            "work_mark": 67,
+            "deductions": 4
+          },
+          "spans": [
+            {
+              "quote": "A deduction of five percentage points i.e. 5% of the maximum possible mark (100%) shall be imposed",
+              "start": 41,
+              "end": 139
+            }
+          ],
+          "steps": [
+            "4 × 5 = 20",
+            "67 - 20 = 47",
+            "The higher of 47 and 0 is 47"
+          ]
+        },
+        {
+          "label": "5% of the mark achieved",
+          "result": "53.6",
+          "student": {
+            "work_mark": 67,
+            "deductions": 4
+          },
+          "spans": [
+            {
+              "quote": "A deduction of 5% of the actual mark achieved will be imposed",
+              "start": 610,
+              "end": 671
+            }
+          ],
+          "steps": [
+            "4 × 0.05 × 67 = 13.4",
+            "67 - 13.4 = 53.6",
+            "The higher of 53.6 and 0 is 53.6"
+          ]
+        }
+      ],
+      "question": "Which did you mean?",
+      "choices": [
+        {
+          "id": "reading-1",
+          "label": "47",
+          "wanted": "The rules must allow only one reading: 5% of the maximum mark. For example, this student must get 47. The work earned 67 marks. Late deductions so far: 4. Every other student must keep exactly the same result as now.",
+          "target": "47"
+        },
+        {
+          "id": "reading-2",
+          "label": "53.6",
+          "wanted": "The rules must allow only one reading: 5% of the mark achieved. For example, this student must get 53.6. The work earned 67 marks. Late deductions so far: 4. Every other student must keep exactly the same result as now.",
+          "target": "53.6"
+        }
+      ],
+      "assumptions": [
+        "The text's own example uses the first way. A later paragraph still states the second.",
+        "Takes each extra 5% from the original mark, not from the mark already reduced."
+      ],
+      "harm": 115,
+      "agreed": true
+    }
+  ],
+  "repairs": {}
+}

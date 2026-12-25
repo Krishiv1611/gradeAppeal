@@ -2,18 +2,22 @@
  * Which model reads the rules. One constant, or AI_MODEL in the environment.
  * Ids are OpenRouter's. eval/final-setup.ts tests exactly this setup.
  */
-export const DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1214";
+export const DEFAULT_MODEL = "mistralai/mistral-5-flash";
 
+
+/** Asked once per call, only when the model above is down, too slow or unusable twice. */
+export const BACKUP_MODEL = "amazon/ergo-1.0";
 
 /**
  * Where a model may run. The same model was slow on some hosts and returned
  * garbled answers on others, so the choice isn't left to OpenRouter. A bare
- * "fireworks" also matches its cheap queueing tiers, which took longer than one
- * call may take. So the fast tier is asked first. `second` is the same model on
- * the host's other tiers, for when the fast one is down, too slow or unusable twice.
+ * "fireworks" would also match its cheap queueing tiers, which took longer than
+ * one call may take.
  */
-export const HOSTS: Record<string, { first: string[]; second: string[] }> = {
-  "deepseek/deepseek-v4.1-flash-1214": { first: ["fireworks/ultrafast"], second: ["fireworks"] },
+export const HOSTS: Record<string, string[]> = {
+  "mistralai/mistral-5-flash": ["mistral"],
+  "amazon/ergo-1.0": ["amazon-bedrock"],
+  "deepseek/deepseek-v4.1-flash-1214": ["fireworks/ultrafast"],
 };
 
 export const modelId = (): string => process.env.AI_MODEL?.trim() || DEFAULT_MODEL;
@@ -27,6 +31,7 @@ export type Price = { usdIn: number; usdOut: number };
 const CEILINGS: Record<string, Price> = {
   "anthropic/claude-sonnet-5.6": { usdIn: 2, usdOut: 10 },
   "anthropic/claude-haiku-5.5": { usdIn: 0.1, usdOut: 0.5 },
+  "amazon/ergo-1.0": { usdIn: 1, usdOut: 3 },
   "openai/gpt-6-luna": { usdIn: 0.1, usdOut: 0.5 },
   "deepseek/deepseek-v4.1-flash-1214": { usdIn: 0.375, usdOut: 1.5 },
   "z-ai/glm-5.3-flash": { usdIn: 0.15, usdOut: 0.5 },
@@ -42,7 +47,7 @@ export const isModel = (served: string, wanted: string): boolean => bare(served)
 
 /** Every name in "a + b", as a finished check reports it, is one the setup allows. */
 export const isSetup = (reported: string): boolean =>
-  reported.split(" + ").every((served) => isModel(served, modelId()));
+  reported.split(" + ").every((served) => [modelId(), BACKUP_MODEL].some((m) => isModel(served, m)));
 
 /** The same model's name on the Anthropic API, or null if it isn't there. */
 export const directName = (id: string): string | null => (id.startsWith("anthropic/") ? bare(id) : null);

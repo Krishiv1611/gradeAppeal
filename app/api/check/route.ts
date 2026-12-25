@@ -5,7 +5,7 @@ import { SAY } from "@/lib/ai/client";
 import { allowVisitor, errorResponse, readJson, streamEvents, TOO_MANY, visitorKey } from "@/lib/ai/http";
 import { makeTransport } from "@/lib/ai/provider";
 
-export const maxDuration = 120;
+export const maxDuration = 200;
 
 export async function POST(request: Request): Promise<Response> {
   const body = await readJson(request, 200_000);

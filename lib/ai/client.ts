@@ -7,10 +7,10 @@
 import { MAX_AI_CALLS_PER_CHECK, type CallLog, type ErrorCode } from "@/lib/contract";
 import { modelId } from "./models";
 
-/** The routes allow 120 s. Stop earlier, so the last event still gets out. */
-export const TOTAL_MS = 110_000;
-/** Three tries of one call still fit in the total. */
-export const CALL_MS = 25_000;
+/** The routes allow 200 s. Stop earlier, so the last event still gets out. */
+export const TOTAL_MS = 190_000;
+/** Four calls in a row, two for each try of a repair, still fit in the total. */
+export const CALL_MS = 45_000;
 
 export type Effort = "low" | "medium" | "high";
 export type JsonSchema = Record<string, unknown>;
@@ -22,7 +22,7 @@ export type AiRequest = {
   effort: Effort;
   maxTokens: number;
   signal: AbortSignal;
-  /** Ask the same model at its second place. See HOSTS. */
+  /** Ask the second model instead of the first. */
   backup?: boolean;
 };
 /** `model` is what the provider says it ran. Results are labelled with it. */
@@ -158,8 +158,8 @@ export class Session {
   readonly ask: Ask = (spec) => this.run(spec, () => true);
 
   /**
-   * Two tries at the first place, then one at the second if there is one. If the
-   * first is down or too slow, it isn't asked twice.
+   * Two tries with the first model, then one with the second if there is one. If
+   * the first model is down or too slow, it isn't asked twice.
    */
   private async run<T>(spec: Parameters<Ask>[0], allowed: () => boolean): Promise<T> {
     const signal = spec.signal ? AbortSignal.any([this.signal, spec.signal]) : this.signal;
@@ -196,7 +196,7 @@ export class Session {
         note(signal.aborted ? "dropped" : error instanceof AiError ? error.code : "too slow");
         if (signal.aborted) throw this.abortError(spec.signal);
         const known = error instanceof AiError ? error : new AiError("AI_DOWN", SAY.slow, true);
-        // No credit left: the second place is paid from the same account.
+        // No credit left: the second model is paid from the same account.
         const spent = known.code === "RATE_LIMITED" && !known.transient;
         if (final || spent || (!hasBackup && !known.transient)) throw known;
         if (hasBackup) backup = true;

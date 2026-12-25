@@ -184,7 +184,7 @@ These came before us, and we are glad to point to them:
 
 ## How this was made
 
-The code was written with AI assistance (Claude Code). The app itself calls DeepSeek V4.1 Flash through OpenRouter. It is built with Next.js, React, Tailwind CSS and Zod.
+The code was written with AI assistance (Claude Code). The app itself calls Mistral 5 Flash through OpenRouter, with Amazon Ergo as backup. It is built with Next.js, React, Tailwind CSS and Zod.
 
 ## Licence
 

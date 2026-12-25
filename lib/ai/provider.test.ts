@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AiRequest, JsonSchema } from "./client";
 import { FIELDS } from "./fake";
-import { DEFAULT_MODEL, isModel, isSetup, modelId } from "./models";
+import { BACKUP_MODEL, DEFAULT_MODEL, isModel, isSetup, modelId } from "./models";
 import { applyRulesPrompt, findExamplesPrompt, rewritePrompt, translatePrompt, vocabularyPrompt } from "./prompts";
 import { makeTransport, reach, readAccount, type Account } from "./provider";
 import { metered, Purse } from "./script";
@@ -61,9 +61,8 @@ describe("choosing an account", () => {
     expect(isModel("claude-sonnet-5-6", SONNET)).toBe(true);
     expect(isModel("deepseek/deepseek-v4-pro-20260813", FLASH)).toBe(false);
     expect(isModel("anthropic/claude-sonnet-5.5", SONNET)).toBe(false);
-    expect(isSetup(FLASH)).toBe(true);
-    expect(isSetup(`${FLASH} + openai/gpt-6-luna-20260922`)).toBe(false);
-    expect(isSetup(`${FLASH} + someone/else`)).toBe(false);
+    expect(isSetup(`${DEFAULT_MODEL} + ${BACKUP_MODEL}`)).toBe(true);
+    expect(isSetup(`${DEFAULT_MODEL} + someone/else`)).toBe(false);
   });
 });
 
@@ -117,12 +116,12 @@ describe("OpenRouter", () => {
     expect(calls[0]?.body).toMatchObject({ provider: { only: ["anthropic"] } });
   });
 
-  it("sends a backup call to the same model in another place", async () => {
-    const calls = provider(200, chat(FLASH));
+  it("sends a backup call to the second model", async () => {
+    const calls = provider(200, chat(BACKUP_MODEL));
     const transport = makeTransport(FLASH, ROUTER);
     expect(transport?.hasBackup).toBe(true);
     await transport?.({ ...request(), backup: true });
-    expect(calls[0]?.body).toMatchObject({ model: FLASH, reasoning: { effort: "low" }, provider: { data_collection: "deny", only: ["fireworks"] } });
+    expect(calls[0]?.body).toMatchObject({ model: BACKUP_MODEL, reasoning: { effort: "low" }, provider: { data_collection: "deny", only: ["amazon-bedrock"] } });
   });
 
   it("throws away an answer from another model", async () => {

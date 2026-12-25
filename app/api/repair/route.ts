@@ -6,7 +6,7 @@ import { allowRepairPair, allowVisitor, errorResponse, readJson, streamEvents, T
 import { makeTransport } from "@/lib/ai/provider";
 import { runRepair } from "@/lib/ai/repair";
 
-export const maxDuration = 120;
+export const maxDuration = 200;
 
 export async function POST(request: Request): Promise<Response> {
   // Larger than a check: the typed policy comes along.

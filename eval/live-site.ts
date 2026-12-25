@@ -24,7 +24,7 @@ async function lines(path: string, body: unknown): Promise<unknown[]> {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(130_000),
+    signal: AbortSignal.timeout(205_000),
   });
   return (await r.text()).split("\n").filter((l) => l.trim() !== "").map((l) => JSON.parse(l) as unknown);
 }

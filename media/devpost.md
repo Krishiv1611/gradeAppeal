@@ -43,7 +43,7 @@ Every finding shows the exact words and the sums, so anyone can add it up by han
 
 A neuro-symbolic design: AI translates the rules into a small typed language, and exact code tests them.
 
-The app calls DeepSeek V4.1 Flash through OpenRouter, for reading and writing. Code does the arithmetic and the comparing.
+The app calls Mistral 5 Flash through OpenRouter, for reading and writing. Amazon Ergo is the backup if that fails or is too slow. Code does the arithmetic and the comparing.
 
 - **Finding examples.** AI copies the policy's worked example and its printed answer. Code confirms that those words are in the text, word for word. Only line breaks and repeated spaces are ignored.
 - **Answering with the example hidden.** A separate call gets the rules without the example. It never sees the printed answer.

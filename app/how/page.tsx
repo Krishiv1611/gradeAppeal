@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { BACKUP_MODEL, modelId } from "@/lib/ai/models";
+import { BACKUP_MODEL, GEMINI_MODEL, modelId } from "@/lib/ai/models";
+import { geminiKey } from "@/lib/ai/provider";
 import { MAX_FINDINGS, MAX_POLICY_CHARS } from "@/lib/contract";
 import { Disclosure, LinkButton, Notice } from "@/components/ui";
 import { readResult, type RowSpec, type TestResult } from "./results";
@@ -280,8 +281,15 @@ export default function HowItWorksPage() {
           There is no account and no database. Your text goes to OpenRouter, a service that passes it
           to an AI model, and to the company hosting that model. Our server does not store it. The
           model this site is set to use is {modelId()}. If that one fails or is too slow,{" "}
-          {BACKUP_MODEL} answers instead.
+          {geminiKey() ? GEMINI_MODEL : BACKUP_MODEL} answers instead.
         </p>
+        {geminiKey() ? (
+          <p>
+            That backup goes straight to Google, on its free tier. Google may use the text to improve its
+            products, and people there may read it. It is not used if you bring your own key, or if you are in
+            the EU, the UK, Switzerland, Norway, Iceland or Liechtenstein. Those checks use {BACKUP_MODEL}.
+          </p>
+        ) : null}
         <p>
           The search for invented students runs in your own browser. If you mark a result as intended,
           only that browser remembers it.

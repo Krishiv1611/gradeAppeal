@@ -8,6 +8,9 @@ export const DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1214";
 /** Asked once per call, only when the model above is down, too slow or unusable twice. */
 export const BACKUP_MODEL = "amazon/ergo-1.0";
 
+/** Takes the backup's place if GEMINI_API_KEY is set. Google's own API, so it still answers when OpenRouter's credit is gone. */
+export const GEMINI_MODEL = "google/gemini-3.8-flash";
+
 /**
  * Where a model may run. The same model was slow on some hosts and returned
  * garbled answers on others, so the choice isn't left to OpenRouter. A bare
@@ -37,6 +40,8 @@ const CEILINGS: Record<string, Price> = {
   "z-ai/glm-5.3-flash": { usdIn: 0.15, usdOut: 0.5 },
   "mistralai/mistral-5-flash": { usdIn: 0.105, usdOut: 0.3 },
   "deepseek/deepseek-v4-pro-0813": { usdIn: 1.32, usdOut: 3.96 },
+  // Google's paid price until 31 December 2026. A free key pays nothing.
+  "google/gemini-3.8-flash": { usdIn: 0.75, usdOut: 3.75 },
 };
 export const ceiling = (id: string): Price => CEILINGS[id] ?? { usdIn: 2, usdOut: 10 };
 
@@ -47,7 +52,7 @@ export const isModel = (served: string, wanted: string): boolean => bare(served)
 
 /** Every name in "a + b", as a finished check reports it, is one the setup allows. */
 export const isSetup = (reported: string): boolean =>
-  reported.split(" + ").every((served) => [modelId(), BACKUP_MODEL].some((m) => isModel(served, m)));
+  reported.split(" + ").every((served) => [modelId(), BACKUP_MODEL, GEMINI_MODEL].some((m) => isModel(served, m)));
 
 /** The same model's name on the Anthropic API, or null if it isn't there. */
 export const directName = (id: string): string | null => (id.startsWith("anthropic/") ? bare(id) : null);

@@ -3,6 +3,7 @@ import { evaluateReading } from "@/lib/engine";
 import { runCheck, textProblem } from "@/lib/ai/check";
 import { SAY } from "@/lib/ai/client";
 import { allowVisitor, errorResponse, readJson, streamEvents, TOO_MANY, visitorKey } from "@/lib/ai/http";
+import { geminiAllowed } from "@/lib/ai/gemini";
 import { makeTransport, readOwnAccount } from "@/lib/ai/provider";
 import { modelId } from "@/lib/ai/models";
 
@@ -27,7 +28,7 @@ export async function POST(request: Request): Promise<Response> {
   if (problem) return errorResponse(problem.code, problem.message);
   const own = readOwnAccount(request);
   if (own === "bad") return errorResponse("BAD_KEY", SAY.badKey);
-  const transport = own ? makeTransport(modelId(), own) : makeTransport();
+  const transport = own ? makeTransport(modelId(), own) : makeTransport(modelId(), undefined, geminiAllowed(request));
   if (!transport) return errorResponse("NO_KEY", SAY.noKey);
   // Someone who pays for their own calls doesn't use up the shared allowance.
   if (!own && !allowVisitor(visitorKey(request))) return errorResponse("RATE_LIMITED", TOO_MANY);

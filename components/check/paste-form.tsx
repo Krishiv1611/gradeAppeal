@@ -14,11 +14,13 @@ import { LIVE_EXAMPLES } from "./live-examples";
 export function PasteForm({
   text,
   failure,
+  googleMayKeep,
   onType,
   onGo,
 }: {
   text: string;
   failure: Failure | null;
+  googleMayKeep: boolean;
   onType: (text: string) => void;
   onGo: (text: string) => void;
 }) {
@@ -137,6 +139,7 @@ export function PasteForm({
 
       <p className="mt-8 max-w-[62ch] text-sm text-muted">
         We don&rsquo;t save what you paste. It is sent to an AI service to be read, so leave out students&rsquo; names.
+        {googleMayKeep ? " If our backup answers, Google may use the text to improve its products, and people there may read it." : null}
       </p>
       <OwnKey />
       {/* Never offered over someone's own words: one tap would replace them. */}

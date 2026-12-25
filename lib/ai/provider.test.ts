@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AiRequest, JsonSchema } from "./client";
 import { FIELDS } from "./fake";
-import { BACKUP_MODEL, DEFAULT_MODEL, isModel, isSetup, modelId } from "./models";
+import { geminiAllowed } from "./gemini";
+import { BACKUP_MODEL, DEFAULT_MODEL, GEMINI_MODEL, isModel, isSetup, modelId } from "./models";
 import { applyRulesPrompt, findExamplesPrompt, rewritePrompt, translatePrompt, vocabularyPrompt } from "./prompts";
 import { makeTransport, reach, readAccount, type Account } from "./provider";
 import { metered, Purse } from "./script";
@@ -160,6 +161,38 @@ describe("OpenRouter", () => {
   ])("reads the reason behind HTTP %i", async (status, body, code, transient) => {
     provider(status, body);
     await expect(makeTransport(FLASH, ROUTER)?.(request())).rejects.toMatchObject({ code, transient });
+  });
+});
+
+describe("Gemini", () => {
+  const answer = { ...chat("gemini-3.8-flash"), provider: undefined, usage: { prompt_tokens: 1_000, completion_tokens: 100 } };
+
+  it("steps in as the backup when it has a key", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "g");
+    const calls = provider(200, answer);
+    const transport = makeTransport(FLASH, ROUTER, true);
+    expect(transport?.backupPaysItself).toBe(true);
+    await expect(transport?.({ ...request(), backup: true })).resolves.toMatchObject({ model: "gemini-3.8-flash", host: "Google", usd: 0.001125 });
+    expect(calls[0]?.url).toBe("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions");
+    expect(calls[0]?.headers.get("authorization")).toBe("Bearer g");
+    expect(calls[0]?.body).toMatchObject({ model: "gemini-3.8-flash", reasoning_effort: "low", response_format: { type: "json_schema" } });
+    expect(isSetup(`${DEFAULT_MODEL} + gemini-3.8-flash`)).toBe(true);
+  });
+
+  it("never sees the text of someone with their own key, or someone its terms leave out", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "g");
+    const calls = provider(200, chat(BACKUP_MODEL));
+    await makeTransport(FLASH, { ...ROUTER, own: true }, true)?.({ ...request(), backup: true });
+    await makeTransport(FLASH, ROUTER, false)?.({ ...request(), backup: true });
+    expect(calls.map((c) => new URL(c.url).host)).toEqual(["openrouter.ai", "openrouter.ai"]);
+    const from = (country?: string) => geminiAllowed(new Request("https://x.test", { headers: country ? { "x-vercel-ip-country": country } : {} }));
+    expect([from("IN"), from("US"), from("DE"), from("GB"), from()]).toEqual([true, true, false, false, false]);
+  });
+
+  it("says that the day's free allowance is gone, not to try again", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "g");
+    provider(429, { error: { details: [{ violations: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }] }] } });
+    await expect(makeTransport(GEMINI_MODEL)?.(request())).rejects.toMatchObject({ code: "RATE_LIMITED", transient: false });
   });
 });
 

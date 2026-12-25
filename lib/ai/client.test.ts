@@ -101,7 +101,7 @@ describe("Session", () => {
   });
 
   describe("with a second model", () => {
-    const run = (first: unknown[], second: unknown[] = [{ n: 9 }], options = {}) => {
+    const run = (first: unknown[], second: unknown[] = [{ n: 9 }], options = {}, backupPaysItself = false) => {
       const seen: string[] = [];
       const [a, b] = [fakeModel({ x: first }), fakeModel({ x: second })];
       const transport = Object.assign(
@@ -109,7 +109,7 @@ describe("Session", () => {
           seen.push(r.backup ? "second" : "first");
           return { ...(await (r.backup ? b : a).transport(r)), model: r.backup ? "m/second" : "m/first" };
         },
-        { hasBackup: true },
+        { hasBackup: true, backupPaysItself },
       );
       return { seen, session: new Session(transport, { ...fast, ...options }) };
     };
@@ -137,6 +137,13 @@ describe("Session", () => {
       );
       await expect(session.ask(spec)).resolves.toBe(9);
       expect(session.calls).toBe(2);
+    });
+
+    it("moves over for good when the credit is gone and the second has its own account", async () => {
+      const { seen, session } = run([new AiError("RATE_LIMITED", "")], [{ n: 9 }, new AiError("RATE_LIMITED", "", true), { n: 9 }], {}, true);
+      await expect(session.ask(spec)).resolves.toBe(9);
+      await expect(session.ask(spec)).resolves.toBe(9);
+      expect(seen).toEqual(["first", "second", "second", "second"]);
     });
 
     it("does not ask it when the credit is gone, and asks it only once", async () => {

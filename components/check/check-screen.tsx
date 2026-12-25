@@ -21,11 +21,14 @@ const RESULTS_URL = "/check?view=results";
 export function CheckScreen({
   sample,
   missingSample = false,
+  googleMayKeep = false,
   initial,
   held = false,
 }: {
   sample: Sample | null;
   missingSample?: boolean;
+  /** The backup model runs on Google's free tier. */
+  googleMayKeep?: boolean;
   /** For the page that shows every state. Never set for a visitor. */
   initial?: CheckState;
   held?: boolean;
@@ -90,6 +93,7 @@ export function CheckScreen({
         <PasteForm
           text={state.text}
           failure={state.failure}
+          googleMayKeep={googleMayKeep}
           onType={(text) => dispatch({ do: "type", text })}
           onGo={go}
         />

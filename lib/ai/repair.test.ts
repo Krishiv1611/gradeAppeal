@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RepairEventSchema, type EngineApi, type Finding, type Policy, type RepairEvent, type RepairRequest } from "@/lib/contract";
-import { compareRepair, searchPolicy } from "@/lib/engine";
+import { compareRepair, evaluateReading, searchPolicy } from "@/lib/engine";
 import { AiError, BadOutput, Session } from "./client";
 import { EXAMPLE, FIELDS, fakeModel, LETTERS, node, reply, TEXT } from "./fake";
 import { applyEdits, NOT_FIXED, runRepair } from "./repair";
@@ -28,7 +28,7 @@ async function repair(script: Script | null, request: Partial<RepairRequest> = {
   const events: RepairEvent[] = [];
   await runRepair({ text: LETTERS, finding, choiceId: "rule-1", ...request }, (e) => events.push(RepairEventSchema.parse(e)), {
     transport: model ? model.transport : null,
-    engine: { compareRepair: compareRepair ?? (() => { throw new Error("not expected"); }) },
+    engine: { compareRepair: compareRepair ?? (() => { throw new Error("not expected"); }), evaluateReading },
     session: { retryDelayMs: 0 },
   });
   return { events, model, last: events.filter((e) => e.type !== "stage" && e.type !== "done") };
@@ -84,6 +84,8 @@ describe("runRepair, self-exam", () => {
     const [first = "", second = ""] = model?.prompts("rewrite") ?? [];
     expect(first).not.toContain("earlier rewrite");
     expect(second).toContain("earlier rewrite");
+    expect(second).toContain("still gets B from the rules, not B+");
+    expect(second).toContain(GOOD.edits[0]?.new);
   });
 
   it("accepts a good second try", async () => {
@@ -166,7 +168,22 @@ describe("runRepair, typed findings", () => {
   });
 
   it("changes nothing when code finds another student changed", async () => {
-    const { last } = await repair(script, request, () => ({ ok: false, reason: "someone else changed" }));
+    const { last, model } = await repair(script, request, () => ({ ok: false, reason: "someone else changed" }));
+    expect(last).toEqual([{ type: "not_fixed", reason: NOT_FIXED }]);
+    expect(model?.prompts("rewrite")[1]).toContain("someone else changed");
+    // The reason is for the writer. Fresh readers stay blind.
+    expect(model?.prompts("translate").join()).not.toContain("someone else changed");
+  });
+
+  const read = (cap: number) => reply(reply().nodes.map((n) => (n.id === "cap" ? { ...n, value: cap, quote: cap === 40 ? newQuote : null } : n)));
+
+  it("isn't stopped by one reader who slips", async () => {
+    const { last } = await repair({ ...script, translate: (_, n) => read(n === 0 ? 10 : 40) }, request, () => ({ ok: true, sides }));
+    expect(last).toMatchObject([{ type: "fixed" }]);
+  });
+
+  it("changes nothing when no two readers agree", async () => {
+    const { last } = await repair({ ...script, translate: (_, n) => read(n + 1) }, request, () => ({ ok: true, sides }));
     expect(last).toEqual([{ type: "not_fixed", reason: NOT_FIXED }]);
   });
 });

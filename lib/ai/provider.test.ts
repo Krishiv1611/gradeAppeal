@@ -8,7 +8,7 @@ import { metered, Purse } from "./script";
 
 const SHAPES = [
   findExamplesPrompt("r"), applyRulesPrompt("r", "s"), vocabularyPrompt("r"),
-  translatePrompt("r", "work", FIELDS), rewritePrompt("r", "p", "w", false),
+  translatePrompt("r", "work", FIELDS), rewritePrompt("r", "p", "w", null),
 ];
 const request = (): AiRequest => ({ ...findExamplesPrompt("Rules."), signal: new AbortController().signal });
 const provider = (status: number, body: object) => {

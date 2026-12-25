@@ -13,6 +13,6 @@ export async function check(text: string, transport: Transport): Promise<CheckEv
 
 export async function repair(request: RepairRequest, transport: Transport): Promise<RepairEvent[]> {
   const events: RepairEvent[] = [];
-  await runRepair(request, (e) => events.push(e), { transport, engine: { compareRepair } });
+  await runRepair(request, (e) => events.push(e), { transport, engine: { compareRepair, evaluateReading } });
   return events;
 }

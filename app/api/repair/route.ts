@@ -1,5 +1,5 @@
 import { RepairRequestSchema, type RepairEvent } from "@/lib/contract";
-import { compareRepair } from "@/lib/engine";
+import { compareRepair, evaluateReading } from "@/lib/engine";
 import { textProblem } from "@/lib/ai/check";
 import { SAY } from "@/lib/ai/client";
 import { allowRepairPair, allowVisitor, errorResponse, readJson, streamEvents, TOO_MANY, visitorKey } from "@/lib/ai/http";
@@ -23,6 +23,6 @@ export async function POST(request: Request): Promise<Response> {
   if (!allowed) return errorResponse("RATE_LIMITED", TOO_MANY);
 
   return streamEvents<RepairEvent>(request, (emit, signal) =>
-    runRepair(parsed.data, emit, { transport, engine: { compareRepair }, signal }),
+    runRepair(parsed.data, emit, { transport, engine: { compareRepair, evaluateReading }, signal }),
   );
 }

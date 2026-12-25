@@ -1,7 +1,8 @@
 /**
  * One repair. The model rewrites the fewest words it can, code applies the
- * edits, and a fresh reader who never sees the old text answers again. The
- * teacher only ever sees a rewrite that passed.
+ * edits, and fresh readers who never see the old text answer again. Two of them
+ * must agree, like in a check. The teacher only ever sees a rewrite that passed.
+ * If the first try fails, the second is told what went wrong.
  */
 import { z } from "zod";
 import {
@@ -22,13 +23,13 @@ import { rewritePrompt } from "./prompts";
 import { compareResults } from "./results";
 import { askRules, exampleSide, findExamples, ruleSide, sentence } from "./self-exam";
 import { locate, overlaps, prepare, type Range, type Source } from "./spans";
-import { carryScale, translateOnce } from "./translate";
+import { carryScale, translateAgreed, TRANSLATE_CALLS } from "./translate";
 
 export const NOT_FIXED = "This rewrite didn't pass. Nothing was changed.";
 
 export type RepairDeps = {
   transport: Transport | null;
-  engine: Pick<EngineApi, "compareRepair">;
+  engine: Pick<EngineApi, "compareRepair" | "evaluateReading">;
   signal?: AbortSignal;
   now?: () => number;
   session?: Omit<SessionOptions, "signal">;
@@ -91,11 +92,11 @@ export function applyEdits(source: Source, wanted: Edit[]): Rewrite {
 /* Blind re-checks                                                     */
 /* ------------------------------------------------------------------ */
 
-type Recheck = { ok: true; sides: Side[]; summary: string; policyAfter?: Policy } | { ok: false };
+type Recheck = { ok: true; sides: Side[]; summary: string; policyAfter?: Policy } | { ok: false; why: string };
 
 /** The rules alone must now give the target, and the example must print it too. */
 async function recheckExample(finding: Finding, target: string, rewrite: Rewrite, ask: Ask): Promise<Recheck> {
-  if (!finding.example) return { ok: false };
+  if (!finding.example) return { ok: false, why: "The example is missing." };
   const source = prepare(rewrite.newText);
   const region = rewrite.moved(finding.example.span);
   const examples = await findExamples(source, ask);
@@ -103,13 +104,14 @@ async function recheckExample(finding: Finding, target: string, rewrite: Rewrite
   // The example must still be there, and one of its printed results must be the target.
   const cases = examples.cases.filter((c) => overlaps(c.example, region));
   const match = cases.find((c) => compareResults(c.expected.quote, target) === "same");
-  if (!match) return { ok: false };
+  if (!match) return { ok: false, why: `The example has to stay, and has to print ${target}.` };
 
   const situations = [...new Set([finding.situation, match.situation].map(sentence))];
   const answers = await Promise.all(situations.map((s) => askRules(source, examples.ranges, s, ask)));
-  if (!answers.flat().every((a) => compareResults(target, a.result) === "same")) return { ok: false };
+  const wrong = answers.flat().find((a) => compareResults(target, a.result) !== "same");
+  if (wrong) return { ok: false, why: `With the example hidden, a fresh reader still gets ${clip(wrong.result, 60)} from the rules, not ${target}.` };
   const [answer] = answers.flat();
-  if (!answer) return { ok: false };
+  if (!answer) return { ok: false, why: "A fresh reader got no answer from the rules." };
   return {
     ok: true,
     sides: [ruleSide(answer, false), exampleSide(match.expected, match.example)],
@@ -135,11 +137,14 @@ async function recheckPolicy(
       : { ...field, span: undefined, values: field.values.map((value) => ({ ...value, span: undefined })) },
   );
   const scope = fields.some((f) => f.id === "work_mark") ? "work" : "course";
-  const after = await translateOnce(source, scope, fields, ask);
+  const after = await translateAgreed(source, scope, fields, ask, engine.evaluateReading);
+  // One reader alone could have slipped, for the fix or against it.
+  if (!after.agreed) return { ok: false, why: "Fresh readers understood the new wording in different ways." };
   const scale = carryScale(source, before.scale);
   const policyAfter: Policy = { ...after.policy, ...(scale ? { scale } : {}) };
   const result = engine.compareRepair(before, policyAfter, finding, choice, wish);
-  if (!result.ok || result.sides.length === 0) return { ok: false };
+  if (!result.ok) return { ok: false, why: result.reason };
+  if (result.sides.length === 0) return { ok: false, why: "The new wording gave no result to compare." };
   const results = new Set(result.sides.map((s) => s.result));
   const [only] = results;
   return {
@@ -194,13 +199,14 @@ export async function runRepair(
 
   const source = prepare(text);
   const wanted = clip(wish?.wanted ?? choice.wanted);
+  let failed: { edits: Edit[]; why: string } | null = null;
   try {
-    for (const attempt of [1, 2]) {
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
       say({ type: "stage", stage: "rewrite", status: "start" });
       let rewrite: Rewrite;
       try {
         rewrite = await session.ask({
-          ...rewritePrompt(source.shown, describe(finding), wanted, attempt === 2),
+          ...rewritePrompt(source.shown, describe(finding), wanted, failed),
           parse: (raw) => applyEdits(source, RewriteReply.parse(raw).edits),
         });
       } finally {
@@ -212,12 +218,12 @@ export async function runRepair(
       try {
         recheck =
           typed && policy
-            ? await recheckPolicy(policy, finding, choice, wish, rewrite, session.ask, deps.engine)
+            ? await recheckPolicy(policy, finding, choice, wish, rewrite, session.share(TRANSLATE_CALLS), deps.engine)
             : await recheckExample(finding, choice.target ?? "", rewrite, session.ask);
       } catch (error) {
         // An unreadable answer is a failed re-check. A dead connection is not.
         if (!(error instanceof AiError) || error.code !== "BAD_AI_OUTPUT") throw error;
-        recheck = { ok: false };
+        recheck = { ok: false, why: "A fresh reader could not make sense of the new wording." };
       }
       say({ type: "stage", stage: "recheck", status: "done" });
 
@@ -232,6 +238,7 @@ export async function runRepair(
         });
         return done();
       }
+      failed = { edits: rewrite.edits, why: clip(recheck.why) };
     }
   } catch (error) {
     if (session.stopped) return;

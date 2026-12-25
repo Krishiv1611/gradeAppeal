@@ -3,7 +3,7 @@
  * word. What was added is marked "added": it asks for quotes and for the pieces
  * the contract needs. The JSON shapes moved into strict schemas.
  */
-import type { Field } from "@/lib/contract";
+import type { Edit, Field } from "@/lib/contract";
 import type { Effort, JsonSchema } from "./client";
 
 export const SYSTEM =
@@ -133,7 +133,7 @@ export function translatePrompt(rules: string, scope: Scope, fields: Field[]): S
     : `"${EVERYONE}" (one root for all students)`;
   const scenario =
     scope === "work"
-      ? `one ordinary homework assignment earns "work_mark" marks out of 100 and is handed in "days_late" calendar days after the ORIGINAL due date. Never redefine these. Any make-up window is still open, the teacher accepts the work, there is no special arrangement.`
+      ? `one ordinary homework assignment earns "work_mark" marks out of 100 and is handed in "days_late" calendar days after the ORIGINAL due date. Never redefine these. Any make-up window is still open, the teacher accepts the work, there is no special arrangement. When no rule changes the mark, for example because the work is on time, the recorded mark is "work_mark".`
       : `one student's final course result, worked out from the quantities below. There is no special arrangement.`;
   return {
     name: "translate",
@@ -184,8 +184,8 @@ not_modelled: every rule about marks that you had to leave out, with its exact w
   };
 }
 
-/** E. Rewrite. `failed` is set on the second try only. */
-export function rewritePrompt(rules: string, problem: string, wanted: string, failed: boolean): Shape {
+/** E. Rewrite. `failed` is the first try and what was wrong with it, on the second try only. */
+export function rewritePrompt(rules: string, problem: string, wanted: string, failed: { edits: Edit[]; why: string } | null): Shape {
   return {
     name: "rewrite",
     effort: "low",
@@ -194,10 +194,10 @@ export function rewritePrompt(rules: string, problem: string, wanted: string, fa
 RULES: ${fence(rules)}
 PROBLEM: ${problem}
 THE TEACHER WANTS: ${wanted}
-Change only the words that cause the problem. Keep every other rule, number and example meaning the same. If an example no longer matches the rule, correct the example. Write plain words a student understands, and define anything new.
+Change only the words that cause the problem. Keep every other rule, number and example meaning the same. If an example no longer matches the rule, correct the example. Write plain words a student understands, and define anything new. Say exactly how the mark is worked out, so that any reader gets the same number. "At least" or "up to" alone does not settle a mark.
 For each edit, "old" is the exact words now in the rules, long enough to be unique, and "new" is the replacement words.${
       failed
-        ? "\nAn earlier rewrite was given to a fresh reader, who did not get the result the teacher wants, or got a different result for another student. Be more explicit this time."
+        ? `\nAn earlier rewrite failed a check. These were its edits: ${JSON.stringify(failed.edits)}\nWhat went wrong: ${failed.why}\nStart again from the RULES above, and write edits that avoid this for every student and every mark from 0 to 100.`
         : ""
     }`,
     schema: object({ edits: list(object({ old: text, new: text })) }),

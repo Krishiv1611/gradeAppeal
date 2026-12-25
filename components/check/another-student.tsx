@@ -41,7 +41,7 @@ export function AnotherStudent({ finding, policy, text }: { finding: Finding; po
             />
           ))}
         </div>
-        <div className="sm:min-w-44 sm:text-right" role="status" aria-live="polite">
+        <div className="max-sm:[&_.ga-grade]:text-left! sm:min-w-44 sm:text-right" role="status" aria-live="polite">
           <p className="text-muted">{result.results.length > 1 ? "The rules can give" : "The rules give"}</p>
           {result.results.map(({ text: value, letter }, i) => (
             <p key={value} className="mt-1 flex items-baseline gap-3 sm:justify-end">

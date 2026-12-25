@@ -260,6 +260,7 @@ If you change an environment variable later, redeploy. Old deployments keep the 
 
 These came before us, and we are glad to point to them:
 
+- The University of Maryland's teaching centre has a [grading policy coherence review](https://tltc.umd.edu/educational-effectiveness/course-inquiry-starter-kit-tltc/grading-policy-coherence-review): instructors paste their policy into an AI tool and ask whether it contradicts itself.
 - [PolicyStrike](https://github.com/anuragabhay904-gif/PolicyStrike) tests refund policies against invented abuse cases, with AI reading the policy and code making the decision.
 - [This research prototype](https://arxiv.org/abs/2503.17339) uses natural language and a small planning language to expose loopholes in tax law.
 - [GradeScript](https://github.com/vrun-systems26/GradeScript) is a language for writing grading policies.

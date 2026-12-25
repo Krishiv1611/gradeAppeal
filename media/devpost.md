@@ -27,6 +27,8 @@ Probably nobody meant this. With Grade Appeal, a teacher can paste their rules a
 
 Reading more carefully does not help much. To see the problem, you have to imagine the right student and work out the mark under every rule at once.
 
+Some teachers are already told to look for this. The University of Maryland's teaching centre [suggests](https://tltc.umd.edu/educational-effectiveness/course-inquiry-starter-kit-tltc/grading-policy-coherence-review) that instructors paste their grading policy into an AI tool and ask whether it contradicts itself. Grade Appeal adds the sums, the exact words and the cost of each fix.
+
 **Our solution.** We test the rules, not the students.
 
 1. **The rules sit their own exam.** Many policies include a worked example. We cover the example, answer it from the rules that are left, and compare. If the answers differ, the rule and its example give two results.
@@ -35,9 +37,9 @@ Reading more carefully does not help much. To see the problem, you have to imagi
 4. **The app shows who pays.** Every fix to a rule changes other people's grades. The app offers two fixes: lower the student who skipped, or raise the student who came. It runs the same 2,000 invented students through the old and the new rules, in the browser, and shows who gains and who loses under each. The teacher chooses. *Invented students, including some edge cases. Not a prediction about your class.*
 5. **Each fix is read again.** If a rewrite does not pass our re-check, the app says so and changes nothing.
 
-A teacher leaves with corrected rules to copy, and a change memo that lists what changed and who pays. If the result was intended, they can copy a note that tells students so. A student can copy a short, polite question for their teacher.
+A teacher leaves with corrected rules to copy, and a change memo that lists what changed and who pays. If the result was intended, they can copy a note that tells students so. A student can copy or email a short, polite question for their teacher.
 
-Every finding shows the exact words and the sums, so anyone can add it up by hand.
+Every finding shows the exact words and the sums, so anyone can add it up by hand. On most findings, you can also change the student and watch the mark move. The result can be saved as a PDF report.
 
 ## AI implementation
 
@@ -59,7 +61,7 @@ The AI has no tools. Pasted text is treated as data, never as instructions.
 **What we measured**
 
 - **The calculation.** Two calculators, written separately, gave the same answer for all 160,620 results on 2,000 random policies. This tests the calculation, not whether the AI reads a policy correctly. It is the final run: earlier runs found bugs on both sides, and we fixed them first. In the small policies, where the second calculator tried every student, the search left 3 problems out. In all 3 the list was already full, because we show three findings at most.
-- **Hidden formulas.** We made grading formulas, planted problems in some, and turned them into sentences with templates. The app saw only the sentences. It found [PLACEHOLDER: test B, found] of [PLACEHOLDER: test B, planted], and reported [PLACEHOLDER: test B, count] that were not planted.
+- **The AI reading: not proven yet.** We have no accuracy rate to claim. One test plants problems in made-up policies and counts what the app finds. We started it twice and never finished it, because spending limits cut checks short. In the checks that did finish, it was good at "worse conduct, higher mark" and weak at "better work, lower grade" and "one student, two grades". The unfinished run is published as it is, in `evidence/results/test-b.partial.json`.
 
 > **What this cannot verify**
 >
@@ -105,7 +107,7 @@ https://github.com/Krishiv1611/gradeAppeal (MIT licence)
 - **AI in the making:** the code and much of the text were written with AI assistance (Claude Code). The team chose the problem, set the plan and checked the work. [PLACEHOLDER: team to confirm or correct this line]
 - **Reused code:** [PLACEHOLDER: list any code reused from earlier projects, with links, or write "none"]
 - **Open-source packages:** listed in `package.json`.
-- **Related work:** [PolicyStrike](https://github.com/anuragabhay904-gif/PolicyStrike) tests refund policies in a similar way. [This research prototype](https://arxiv.org/abs/2503.17339) looks for loopholes in tax law. [GradeScript](https://github.com/vrun-systems26/GradeScript) is a language for writing grading policies.
+- **Related work:** The University of Maryland's [grading policy coherence review](https://tltc.umd.edu/educational-effectiveness/course-inquiry-starter-kit-tltc/grading-policy-coherence-review) asks a chatbot to look for contradictions in a grading policy. [PolicyStrike](https://github.com/anuragabhay904-gif/PolicyStrike) tests refund policies in a similar way. [This research prototype](https://arxiv.org/abs/2503.17339) looks for loopholes in tax law. [GradeScript](https://github.com/vrun-systems26/GradeScript) is a language for writing grading policies.
 - **Sources:** the links, the exact wording and our check of it are in `evidence/sources/`.
 
 ## Team information

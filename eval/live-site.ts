@@ -11,7 +11,7 @@
  * NOT an accuracy result: the prompts were developed on these texts.
  */
 import { LIVE_EXAMPLES } from "../components/check/live-examples";
-import { CheckEventSchema, RepairEventSchema, type CheckEvent, type RepairEvent, type RepairRequest } from "../lib/contract";
+import { CheckEventSchema, RepairEventSchema, type CallLog, type CheckEvent, type RepairEvent, type RepairRequest } from "../lib/contract";
 import { option } from "../lib/ai/script";
 import { LIVE_CHECKS, miss, read } from "./judges";
 
@@ -29,6 +29,13 @@ async function lines(path: string, body: unknown): Promise<unknown[]> {
   return (await r.text()).split("\n").filter((l) => l.trim() !== "").map((l) => JSON.parse(l) as unknown);
 }
 
+/** Every call that did not simply work, and the slowest one that did. */
+function trouble(log: CallLog[] = []): void {
+  const slowest = Math.max(0, ...log.filter((l) => l.end === "ok").map((l) => l.ms));
+  const bad = log.filter((l) => l.end !== "ok" && l.end !== "dropped");
+  console.log(`     ${log.length} calls, slowest good one ${(slowest / 1000).toFixed(1)}s. ${bad.map((l) => `${l.call}${l.backup ? " (backup)" : ""}: ${l.end} after ${(l.ms / 1000).toFixed(1)}s, ${l.tokensOut ?? "?"} tokens`).join("; ")}`);
+}
+
 let failed = 0;
 function report(ok: boolean, name: string, started: number, note: string): void {
   if (!ok) failed += 1;
@@ -43,8 +50,9 @@ async function repair(request: RepairRequest, name: string): Promise<void> {
     const error = events.find((e) => e.type === "error");
     report(
       Boolean(fixed), name, started,
-      fixed ? fixed.edits.map((e) => `"${e.old}" -> "${e.new}"`).join("; ") : error ? `error ${error.code}` : `no fix passed: ${JSON.stringify(events.at(-1)).slice(0, 300)}`,
+      fixed ? fixed.edits.map((e) => `"${e.old}" -> "${e.new}"`).join("; ") : error ? `error ${error.code}` : `no fix passed: ${events.map((e) => (e.type === "not_fixed" ? e.reason : "")).join("")}`,
     );
+    trouble(events.find((e) => e.type === "done")?.log);
   } catch (error) {
     report(false, name, started, error instanceof Error ? error.message.slice(0, 200) : "unknown error");
   }
@@ -60,6 +68,7 @@ async function check(id: string, text: string, round: number): Promise<void> {
     const verdict = typeof seen === "string" ? miss(seen) : judge(seen);
     const done = events.find((e) => e.type === "done");
     report(verdict.ok, `${id} #${round}`, started, `${verdict.disqualified ? `[${verdict.disqualified}] ` : ""}${verdict.note} (${done?.model ?? "no model"})`);
+    trouble(done?.log);
     if (typeof seen === "string" || !seen.policy) return;
     const { policy } = seen;
     const finding = seen.searched.find((f) => f.type === "CONDUCT");

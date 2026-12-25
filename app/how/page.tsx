@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { BACKUP_MODEL, modelId } from "@/lib/ai/models";
+import { modelId } from "@/lib/ai/models";
 import { MAX_FINDINGS, MAX_POLICY_CHARS } from "@/lib/contract";
 import { Disclosure, LinkButton, Notice } from "@/components/ui";
 import { readResult, type RowSpec, type TestResult } from "./results";
@@ -262,8 +262,7 @@ export default function HowItWorksPage() {
         <p>
           There is no account and no database. Your text goes to OpenRouter, a service that passes it
           to an AI model, and to the company hosting that model. Our server does not store it. The
-          model this site is set to use is {modelId()}. If that one fails or is too slow,{" "}
-          {BACKUP_MODEL} answers instead.
+          model this site is set to use is {modelId()}.
         </p>
         <p>
           The search for invented students runs in your own browser. If you mark a result as intended,

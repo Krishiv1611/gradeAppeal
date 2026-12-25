@@ -195,7 +195,7 @@ export async function runRepair(
     if (!session.stopped) emit(event);
   };
   const done = () =>
-    say({ type: "done", model: session.model, at: new Date(now()).toISOString(), aiCalls: session.calls, ms: now() - started });
+    say({ type: "done", model: session.model, at: new Date(now()).toISOString(), aiCalls: session.calls, ms: now() - started, log: session.log });
 
   const source = prepare(text);
   const wanted = clip(wish?.wanted ?? choice.wanted);

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AiRequest, JsonSchema } from "./client";
 import { FIELDS } from "./fake";
-import { BACKUP_MODEL, DEFAULT_MODEL, isModel, isSetup, modelId } from "./models";
+import { DEFAULT_MODEL, isModel, isSetup, modelId } from "./models";
 import { applyRulesPrompt, findExamplesPrompt, rewritePrompt, translatePrompt, vocabularyPrompt } from "./prompts";
 import { makeTransport, reach, readAccount, type Account } from "./provider";
 import { metered, Purse } from "./script";
@@ -61,7 +61,8 @@ describe("choosing an account", () => {
     expect(isModel("claude-sonnet-5-6", SONNET)).toBe(true);
     expect(isModel("deepseek/deepseek-v4-pro-20260813", FLASH)).toBe(false);
     expect(isModel("anthropic/claude-sonnet-5.5", SONNET)).toBe(false);
-    expect(isSetup(`${FLASH} + openai/gpt-6-luna-20260922`)).toBe(true);
+    expect(isSetup(FLASH)).toBe(true);
+    expect(isSetup(`${FLASH} + openai/gpt-6-luna-20260922`)).toBe(false);
     expect(isSetup(`${FLASH} + someone/else`)).toBe(false);
   });
 });
@@ -105,7 +106,7 @@ describe("OpenRouter", () => {
       model: FLASH,
       reasoning: { effort: "low" },
       response_format: { type: "json_schema", json_schema: { strict: true, name: "find_examples" } },
-      provider: { require_parameters: true, data_collection: "deny", only: ["fireworks"], max_price: { prompt: 0.15, completion: 0.6 } },
+      provider: { require_parameters: true, data_collection: "deny", only: ["fireworks/ultrafast"], max_price: { prompt: 0.375, completion: 1.5 } },
     });
     for (const key of ["tools", "models", "temperature", "plugins"]) expect(calls[0]?.body).not.toHaveProperty(key);
   });
@@ -116,13 +117,12 @@ describe("OpenRouter", () => {
     expect(calls[0]?.body).toMatchObject({ provider: { only: ["anthropic"] } });
   });
 
-  it("sends a backup call to the second model", async () => {
-    const calls = provider(200, chat(BACKUP_MODEL));
+  it("sends a backup call to the same model in another place", async () => {
+    const calls = provider(200, chat(FLASH));
     const transport = makeTransport(FLASH, ROUTER);
     expect(transport?.hasBackup).toBe(true);
     await transport?.({ ...request(), backup: true });
-    expect(calls[0]?.body).toMatchObject({ model: BACKUP_MODEL, reasoning: { effort: "low" }, provider: { data_collection: "deny" } });
-    expect(calls[0]?.body.provider).not.toHaveProperty("only");
+    expect(calls[0]?.body).toMatchObject({ model: FLASH, reasoning: { effort: "low" }, provider: { data_collection: "deny", only: ["fireworks"] } });
   });
 
   it("throws away an answer from another model", async () => {

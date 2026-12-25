@@ -177,6 +177,6 @@ export async function runCheck(text: string, emit: (event: CheckEvent) => void, 
     else unread = "The AI read this more than once and got different meanings.";
   }
   say({ type: "coverage", sentences: classify(sentences, evidence, leftOut, unread) });
-  say({ type: "done", model: session.model, at: new Date(now()).toISOString(), aiCalls: session.calls, ms: now() - started });
+  say({ type: "done", model: session.model, at: new Date(now()).toISOString(), aiCalls: session.calls, ms: now() - started, log: session.log });
   over = true;
 }

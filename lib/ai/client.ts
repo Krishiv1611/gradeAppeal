@@ -4,7 +4,7 @@
  *
  * The transport is injected, so tests run with a fake model and no key.
  */
-import { MAX_AI_CALLS_PER_CHECK, type ErrorCode } from "@/lib/contract";
+import { MAX_AI_CALLS_PER_CHECK, type CallLog, type ErrorCode } from "@/lib/contract";
 import { modelId } from "./models";
 
 /** The routes allow 120 s. Stop earlier, so the last event still gets out. */
@@ -22,7 +22,7 @@ export type AiRequest = {
   effort: Effort;
   maxTokens: number;
   signal: AbortSignal;
-  /** Ask the second model instead of the first. */
+  /** Ask the same model at its second place. See HOSTS. */
   backup?: boolean;
 };
 /** `model` is what the provider says it ran. Results are labelled with it. */
@@ -103,6 +103,8 @@ function untilAborted<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
 
 export class Session {
   private used = 0;
+  /** How every call went. Names and times only, never any text. */
+  readonly log: CallLog[] = [];
   private readonly models = new Set<string>();
   private readonly own = new AbortController();
   private readonly signal: AbortSignal;
@@ -156,8 +158,8 @@ export class Session {
   readonly ask: Ask = (spec) => this.run(spec, () => true);
 
   /**
-   * Two tries with the first model, then one with the second if there is one. If
-   * the first model is down or too slow, it isn't asked twice.
+   * Two tries at the first place, then one at the second if there is one. If the
+   * first is down or too slow, it isn't asked twice.
    */
   private async run<T>(spec: Parameters<Ask>[0], allowed: () => boolean): Promise<T> {
     const signal = spec.signal ? AbortSignal.any([this.signal, spec.signal]) : this.signal;
@@ -172,6 +174,9 @@ export class Session {
       this.used += 1;
       const final = backup || (attempt >= 2 && !hasBackup);
 
+      const began = Date.now();
+      const note = (end: string, reply?: AiReply) =>
+        this.log.push({ call: spec.name, ms: Date.now() - began, end, ...(backup ? { backup } : {}), ...(reply?.tokens ? { tokensOut: reply.tokens.out } : {}) });
       let reply: AiReply;
       try {
         const timed = AbortSignal.any([signal, AbortSignal.timeout(this.callMs)]);
@@ -188,9 +193,10 @@ export class Session {
           timed,
         );
       } catch (error) {
+        note(signal.aborted ? "dropped" : error instanceof AiError ? error.code : "too slow");
         if (signal.aborted) throw this.abortError(spec.signal);
         const known = error instanceof AiError ? error : new AiError("AI_DOWN", SAY.slow, true);
-        // No credit left: the second model is paid from the same account.
+        // No credit left: the second place is paid from the same account.
         const spent = known.code === "RATE_LIMITED" && !known.transient;
         if (final || spent || (!hasBackup && !known.transient)) throw known;
         if (hasBackup) backup = true;
@@ -202,11 +208,15 @@ export class Session {
       // max_tokens, schema_enforcement_failed and anything new: the text can't be trusted.
       if (reply.stopReason === "end_turn") {
         try {
-          return spec.parse(JSON.parse(reply.text), attempt >= 2) as T;
-        } catch {
+          const value = spec.parse(JSON.parse(reply.text), attempt >= 2) as T;
+          note("ok", reply);
+          return value;
+        } catch (error) {
+          note(error instanceof BadOutput ? `refused: ${error.message}` : error instanceof SyntaxError ? "broken JSON" : "wrong shape", reply);
           // Broken JSON, wrong shape or an untrustworthy quote. Never logged: it may hold pasted text.
         }
-      } else if (reply.stopReason === "refusal") {
+      } else note(reply.stopReason ?? "unknown", reply);
+      if (reply.stopReason === "refusal") {
         if (final || !hasBackup) throw new AiError("BAD_AI_OUTPUT", SAY.declined);
         backup = true;
         continue;

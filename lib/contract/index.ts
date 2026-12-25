@@ -291,6 +291,16 @@ export type Finding = z.infer<typeof FindingSchema>;
 /* Streams between server and browser: one JSON object per line        */
 /* ------------------------------------------------------------------ */
 
+/** How one AI call went: its name, its time and how it ended. Never any text. */
+export const CallLogSchema = z.object({
+  call: z.string(),
+  ms: z.number(),
+  end: z.string(),
+  backup: z.boolean().optional(),
+  tokensOut: z.number().optional(),
+});
+export type CallLog = z.infer<typeof CallLogSchema>;
+
 export const CheckRequestSchema = z.object({ text: z.string().min(1) });
 export type CheckRequest = z.infer<typeof CheckRequestSchema>;
 
@@ -338,6 +348,8 @@ export const CheckEventSchema = z.discriminatedUnion("type", [
     at: z.string(), // ISO date
     aiCalls: z.number().int(),
     ms: z.number(),
+    /** For finding faults. The page does not show it. */
+    log: z.array(CallLogSchema).optional(),
   }),
 ]);
 export type CheckEvent = z.infer<typeof CheckEventSchema>;
@@ -381,6 +393,8 @@ export const RepairEventSchema = z.discriminatedUnion("type", [
     at: z.string(),
     aiCalls: z.number().int(),
     ms: z.number(),
+    /** For finding faults. The page does not show it. */
+    log: z.array(CallLogSchema).optional(),
   }),
 ]);
 export type RepairEvent = z.infer<typeof RepairEventSchema>;

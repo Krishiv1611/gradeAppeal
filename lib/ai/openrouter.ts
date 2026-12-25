@@ -11,7 +11,7 @@ import { SYSTEM } from "./prompts";
 const API = "https://openrouter.ai/api/v1";
 
 /** Which hosts may see the text. */
-function routing(model: string) {
+function routing(model: string, second: boolean) {
   const { usdIn, usdOut } = ceiling(model);
   return {
     // A host that ignores the schema, or that keeps what people paste, is not used.
@@ -20,7 +20,7 @@ function routing(model: string) {
     max_price: { prompt: usdIn, completion: usdOut },
     // Someone is waiting for the answer.
     sort: "throughput",
-    ...(model.startsWith("anthropic/") ? { only: ["anthropic"] } : HOSTS[model] ? { only: HOSTS[model] } : {}),
+    ...(model.startsWith("anthropic/") ? { only: ["anthropic"] } : HOSTS[model] ? { only: HOSTS[model][second ? "second" : "first"] } : {}),
   };
 }
 
@@ -69,7 +69,7 @@ export function requestBody(model: string, request: AiRequest) {
       type: "json_schema",
       json_schema: { name: request.name, strict: true, schema: request.schema },
     },
-    provider: routing(model),
+    provider: routing(model, request.backup === true),
   };
 }
 

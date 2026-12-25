@@ -5,13 +5,14 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { Button, Disclosure, LinkButton, Notice, PolicyText, Provenance, Steps } from "@/components/ui";
 import type { Sample } from "@/lib/contract";
 import { dismissed } from "@/lib/client/dismissed";
-import { problemFor, STAGES } from "./copy";
+import { ownKeyHelps, problemFor, STAGES } from "./copy";
 import { CoverUp } from "./cover-up";
 import { NotChecked, WhatWeTried } from "./coverage";
 import { FindingView } from "./finding-view";
 import {
   chosenFix, currentFinding, marksOf, nextProblem, notChecked, playsCoverUp, repairKey, screenOf, stepOf, type CheckState, type Tag,
 } from "./model";
+import { OwnKey } from "./own-key-field";
 import { PasteForm, SampleLinks } from "./paste-form";
 import { useCheck } from "./use-check";
 
@@ -26,7 +27,7 @@ export function CheckScreen({
 }: {
   sample: Sample | null;
   missingSample?: boolean;
-  /** For the page that shows every state. Never set for a visitor. */
+  /** A state to start from: a result that came by link, or the page that shows every state. */
   initial?: CheckState;
   held?: boolean;
 }) {
@@ -59,8 +60,10 @@ export function CheckScreen({
     const target = [...(page.current?.querySelectorAll<HTMLElement>("[data-focus]") ?? [])].at(-1);
     if (!target) return;
     target.focus({ preventScroll: true });
+    // The header stays on screen, so what is new has to land below it.
+    const header = Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 0);
     const { top, bottom } = target.getBoundingClientRect();
-    if (top < 0 || bottom > window.innerHeight) window.scrollBy({ top: top - 24 });
+    if (top < header || bottom > window.innerHeight) window.scrollBy({ top: top - header - 24 });
   }, [place]);
 
   function go(text: string) {
@@ -79,7 +82,7 @@ export function CheckScreen({
 
   if (screen === "paste") {
     return (
-      <Page innerRef={page}>
+      <Page innerRef={page} wide>
         {missingSample ? (
           <div className="mb-8">
             <Notice tone="problem" title="That saved example isn't here.">
@@ -180,7 +183,7 @@ export function CheckScreen({
             onBringBack={() => dismissed.remove(id)}
           />
           {busy ? <StillChecking state={state} /> : null}
-          {state.failure ? <StoppedShort state={state} /> : null}
+          {state.failure ? <StoppedShort state={state} onAgain={checkAgain} /> : null}
         </>
       );
     }
@@ -188,8 +191,9 @@ export function CheckScreen({
     if (screen === "checking") {
       return (
         <section aria-labelledby="checking">
+          <p className="ga-pen-note mb-1 text-3xl sm:text-4xl" aria-hidden="true">Marking&hellip;</p>
           <Title id="checking">Checking your rules</Title>
-          <div className="mt-6">
+          <div className="mt-6 rounded-2xl bg-sky p-5 sm:mt-8 sm:p-7">
             <Steps
               items={STAGES.filter((s) => state.source !== "saved" || s.id === "search").map((s) => ({
                 ...s,
@@ -209,6 +213,7 @@ export function CheckScreen({
 
     if (screen === "failed" && state.failure) {
       const problem = problemFor(state.failure);
+      const keyHelps = ownKeyHelps(state.failure.code);
       return (
         <section>
           <div data-focus tabIndex={-1} className="outline-none">
@@ -216,8 +221,9 @@ export function CheckScreen({
               {sample ? "The saved example still works." : `${problem.next} Your text is still here.`}
             </Notice>
           </div>
+          {keyHelps ? <OwnKey onUse={checkAgain} /> : null}
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-            <Button onClick={() => void check(state.text, sample ? "live-sample" : "paste")}>Try again</Button>
+            <Button variant={keyHelps ? "secondary" : "primary"} onClick={checkAgain}>Try again</Button>
             <Button variant="quiet" onClick={sample ? reopen : backToBox}>
               {sample ? "Back to the saved example" : "Back to my text"}
             </Button>
@@ -270,10 +276,14 @@ export function CheckScreen({
             </div>
           </>
         ) : null}
-        {state.failure ? <StoppedShort state={state} /> : null}
+        {state.failure ? <StoppedShort state={state} onAgain={checkAgain} /> : null}
         <AfterResult onBack={backToBox} sample={sample} />
       </section>
     );
+  }
+
+  function checkAgain() {
+    void check(state.text, sample ? "live-sample" : "paste");
   }
 
   function reopen() {
@@ -324,23 +334,36 @@ function WholePolicy({
   );
 }
 
-function Page({ innerRef, children }: { innerRef: React.Ref<HTMLDivElement>; children: ReactNode }) {
+/** One sheet of paper. The paste page is wider and lays out its own. */
+function Page({
+  innerRef,
+  wide = false,
+  children,
+}: {
+  innerRef: React.Ref<HTMLDivElement>;
+  wide?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <main ref={innerRef} className="w-full flex-1 px-[clamp(1rem,4vw,3rem)] pt-6 pb-20 sm:pt-10">
-      <div className="mx-auto w-full max-w-3xl">{children}</div>
+    <main ref={innerRef} className="w-full flex-1 px-[clamp(0.75rem,4vw,3rem)] pt-6 pb-20 sm:pt-10">
+      <div className={`mx-auto w-full ${wide ? "max-w-[72rem]" : "ga-card max-w-[60rem] px-4 py-6 sm:p-8 lg:px-12 lg:pt-9 lg:pb-12"}`}>
+        {children}
+      </div>
     </main>
   );
 }
 
 function SourceLine({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-center gap-x-4 text-sm text-muted sm:mb-8">{children}</div>
+    <div className="mb-6 flex flex-wrap items-center gap-x-4 border-b-[1.5px] border-line pb-3 text-sm text-muted sm:mb-8">
+      {children}
+    </div>
   );
 }
 
 function Title({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h1 id={id} data-focus tabIndex={-1} className="text-[1.75rem] leading-[1.2] font-bold outline-none sm:text-[2.5rem]">
+    <h1 id={id} data-focus tabIndex={-1} className="text-[2rem] leading-[1.08] font-extrabold outline-none sm:text-[3rem]">
       {children}
     </h1>
   );
@@ -362,13 +385,14 @@ function StillChecking({ state }: { state: CheckState }) {
   );
 }
 
-function StoppedShort({ state }: { state: CheckState }) {
+function StoppedShort({ state, onAgain }: { state: CheckState; onAgain: () => void }) {
   if (!state.failure) return null;
   return (
     <div className="mt-8">
       <Notice tone="problem" title="The rest of the check didn't finish.">
         {problemFor(state.failure).title} What you see here still stands.
       </Notice>
+      {ownKeyHelps(state.failure.code) ? <OwnKey onUse={onAgain} /> : null}
     </div>
   );
 }
@@ -425,7 +449,11 @@ function AfterResult({ onBack, sample }: { onBack: () => void; sample: Sample | 
           Edit my text and check again
         </Button>
       )}
-      {sample ? null : <SampleLinks />}
+      {sample ? null : (
+        <div className="mt-8 border-t border-line pt-6">
+          <SampleLinks wide />
+        </div>
+      )}
     </div>
   );
 }

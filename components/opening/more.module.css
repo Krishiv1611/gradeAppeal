@@ -1,0 +1,390 @@
+/* ---------- Everything below the opening ---------- */
+
+.section {
+  margin-top: clamp(4.5rem, 3rem + 6vw, 8rem);
+}
+.title {
+  max-width: 22ch;
+  margin-top: 0.25rem;
+  font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.lead {
+  max-width: 58ch;
+  margin-top: 0.875rem;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+}
+
+/* ---------- The students who don't exist ---------- */
+
+.line {
+  display: flex;
+  width: 100vw;
+  margin: 1.75rem calc(50% - 50vw) 0;
+  padding-block: 0.5rem 1.25rem;
+  overflow: hidden;
+}
+.line ul {
+  display: flex;
+  flex: none;
+  gap: 1rem;
+  padding-right: 1rem;
+  animation: walk 70s linear infinite;
+}
+.line:hover ul,
+.line[data-still="true"] ul {
+  animation-play-state: paused;
+}
+@keyframes walk {
+  to {
+    transform: translateX(-100%);
+  }
+}
+/* A dashed outline: nobody is really there. */
+.line li {
+  display: grid;
+  grid-template-columns: 3rem auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 2px dashed #9db0e4;
+  border-radius: 1.125rem;
+  background: var(--paper);
+}
+.line svg {
+  width: 3rem;
+  fill: none;
+  stroke: var(--action);
+  stroke-width: 2.25;
+  stroke-dasharray: 4.5 4;
+  stroke-linecap: round;
+}
+.line p > span {
+  display: block;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.line p > span:first-child {
+  font-weight: 700;
+}
+.line li > :last-child {
+  text-align: right;
+}
+.lineControl {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- Two more real rules ---------- */
+
+.rules {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.rule {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 0.8rem + 2vw, 2.25rem);
+}
+.versus {
+  display: grid;
+  gap: 1.75rem;
+  margin-block: 1.75rem 1.5rem;
+}
+.versus > li + li {
+  padding-top: 1.75rem;
+  border-top: 2px dashed var(--line);
+}
+.side {
+  font-weight: 650;
+}
+.big {
+  display: block;
+  margin-block: 0.25rem 0.5rem;
+  --hero-size: clamp(4.5rem, 3.5rem + 3vw, 6.5rem);
+}
+.big > span {
+  text-align: left !important;
+}
+@media (min-width: 40rem) {
+  .versus {
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem;
+  }
+  .versus > li + li {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+@media (min-width: 64rem) {
+  .rules {
+    grid-template-columns: 1fr 1fr;
+  }
+  .versus {
+    gap: 3.5rem;
+  }
+}
+
+/* ---------- Four exercise books ---------- */
+
+.books {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+@media (min-width: 40rem) {
+  .books {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 64rem) {
+  .books {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.book {
+  --cover: #2446d6;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem 1.375rem 1.5rem 2.5rem;
+  border-radius: 0.375rem 1.125rem 1.125rem 0.375rem;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.28) 0 1rem, rgb(255 255 255 / 0.16) 1rem 1.125rem, transparent 1.125rem),
+    var(--cover);
+  box-shadow: 3px 3px 0 #fff, 4px 4px 0 var(--line), 7px 7px 0 #fff, 8px 8px 0 var(--line),
+    0 26px 34px -22px rgb(20 40 120 / 0.6);
+  color: #fff;
+  transition: transform 220ms var(--ease-out);
+}
+.book:nth-child(2) {
+  --cover: #0f7355;
+}
+.book:nth-child(3) {
+  --cover: #b3261e;
+}
+.book:nth-child(4) {
+  --cover: #5b34b8;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .book:hover {
+    transform: translateY(-6px);
+  }
+}
+.bookLabel {
+  display: block;
+  padding: 0.75rem 1rem 0.875rem;
+  border: 1.5px solid var(--cover);
+  border-radius: 0.375rem;
+  outline: 0.25rem solid #fff;
+  background: #fff;
+  color: var(--ink);
+}
+.bookLabel .number {
+  display: block;
+  color: var(--pen);
+  font-family: var(--font-pen);
+  font-size: 2.5rem;
+  line-height: 0.9;
+}
+.bookLabel h3 {
+  font-size: 1.375rem;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.book > p {
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 40rem) {
+  .book {
+    min-height: 21rem;
+  }
+}
+
+/* ---------- The chalkboard ---------- */
+
+.board {
+  display: grid;
+  gap: 2.5rem;
+}
+.reasons {
+  display: grid;
+  gap: 1.5rem;
+}
+.reasons li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: 0.875rem;
+}
+.reasons svg {
+  width: 1.75rem;
+  margin-top: 0.125rem;
+  fill: none;
+  stroke: var(--chalk);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.reasons h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+@media (min-width: 64rem) {
+  .board {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+  }
+}
+.numbers {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.75rem;
+  border-top: 2px dashed rgb(238 246 241 / 0.4);
+}
+.numbers dt {
+  font-size: 1rem;
+}
+.numbers dd {
+  font-size: clamp(2.5rem, 1.75rem + 1.6vw, 3.25rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.numbers > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.375rem;
+}
+@media (min-width: 40rem) {
+  .numbers {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    column-gap: 2rem;
+  }
+}
+@media (min-width: 64rem) {
+  .numbers,
+  .numbersNote {
+    grid-column: 1 / -1;
+  }
+}
+.numbersNote {
+  margin-top: -1rem;
+}
+
+/* ---------- What you take away ---------- */
+
+.takeaways {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+@media (min-width: 40rem) {
+  .takeaways {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.takeaways li {
+  --tint: #d3e0ff;
+  --drawn: var(--action);
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.375rem;
+  border-radius: 1.25rem;
+  background: var(--tint);
+  transition: transform 220ms var(--ease-out);
+}
+.takeaways li:is(:nth-child(2), :nth-child(8)) {
+  --tint: #c5edd9;
+  --drawn: #0b5f45;
+}
+.takeaways li:is(:nth-child(3), :nth-child(5)) {
+  --tint: #ddd2ff;
+  --drawn: #5b34b8;
+}
+.takeaways li:is(:nth-child(4), :nth-child(6)) {
+  --tint: #ffd5cf;
+  --drawn: #a81c1c;
+}
+.takeaways svg {
+  width: 3rem;
+  height: 3rem;
+  padding: 0.625rem;
+  border-radius: 0.875rem;
+  background: var(--paper);
+  fill: none;
+  stroke: var(--drawn);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (min-width: 64rem) {
+  .takeaways {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .takeaways li {
+    grid-template-columns: 1fr;
+    align-content: start;
+    min-height: 13.5rem;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .takeaways li:hover {
+    transform: translateY(-5px) rotate(-0.8deg);
+  }
+  .takeaways li:nth-child(even):hover {
+    transform: translateY(-5px) rotate(0.8deg);
+  }
+}
+.takeaways h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+/* ---------- The last word ---------- */
+
+.last {
+  --underline: #fff;
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 1rem + 4vw, 4.5rem);
+  border-radius: 1.75rem;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px) 0 0 / 1.75rem 1.75rem,
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px) 0 0 / 1.75rem 1.75rem,
+    var(--action);
+  color: #fff;
+}
+.last .title {
+  max-width: 16ch;
+  font-size: clamp(2.25rem, 1.3rem + 4.4vw, 4.75rem);
+}
+.last a:not(:global(.ga-button)) {
+  color: #fff;
+}
+.last :focus-visible {
+  outline-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    overflow-x: auto;
+  }
+  .line ul {
+    animation: none;
+  }
+  .line ul + ul,
+  .lineControl {
+    display: none;
+  }
+}

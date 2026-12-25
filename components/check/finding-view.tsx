@@ -9,6 +9,7 @@ import { Fixed } from "./fixed";
 import { answeredChoice, chosenFix, correctedRules, isSoft, notChecked, repairKey, stepOf, type CheckState } from "./model";
 import { policyCode } from "./policy-code";
 import { RepairProgress } from "./repair-panel";
+import { ShareLink } from "./share-link";
 import { AddItUp, Sides } from "./sides";
 import { TradeOff } from "./trade-off";
 import { noteForStudents } from "./words";
@@ -67,7 +68,7 @@ export function FindingView({
     return (
       <article>
         {position}
-        <h1 data-focus tabIndex={-1} className="text-[1.75rem] leading-[1.2] font-bold outline-none sm:text-[2.5rem]">
+        <h1 data-focus tabIndex={-1} className="text-[2rem] leading-[1.08] font-extrabold outline-none sm:text-[3rem]">
           You said this is intended.
         </h1>
         <p className="mt-4 text-muted">{shortHeadline(finding)}</p>
@@ -101,6 +102,9 @@ export function FindingView({
           freshReader={freshReader}
           unchecked={notChecked(state)}
         />
+        <div className="mt-8 empty:hidden">
+          <ShareLink state={state} finding={finding} />
+        </div>
         <div className="mt-8 border-t border-line pt-6">{next}</div>
         <div className="mt-2 max-sm:text-center">
           <Button variant="quiet" onClick={() => (choice?.wishes ? onPickFix(undefined) : onUnanswer())}>
@@ -149,17 +153,18 @@ export function FindingView({
         </div>
       ) : null}
 
+      {isSoft(finding) ? null : <p className="ga-pen-note mb-1 text-3xl sm:text-4xl" aria-hidden="true">See me.</p>}
       <h1
         data-focus
         tabIndex={-1}
-        className={`leading-[1.2] outline-none ${
-          isSoft(finding) ? "text-[1.375rem] font-semibold sm:text-[1.875rem]" : "text-[1.75rem] font-bold sm:text-[2.75rem] sm:leading-[1.12]"
+        className={`outline-none ${
+          isSoft(finding) ? "text-2xl leading-[1.2] font-semibold sm:text-[2rem]" : "text-[2.125rem] leading-[1.06] font-extrabold sm:text-[3.5rem] sm:leading-[1.02]"
         }`}
       >
         {shortHeadline(finding)}
       </h1>
       {finding.headline.includes(finding.situation.replace(/\.$/, "")) ? null : (
-        <p className="mt-3 text-muted sm:text-lg">{finding.situation}</p>
+        <p className="mt-4 text-lg text-muted sm:text-xl">{finding.situation}</p>
       )}
 
       <div className="mt-6 sm:mt-8">
@@ -174,8 +179,8 @@ export function FindingView({
         </Disclosure>
       ) : null}
 
-      <section className="mt-8" aria-labelledby="question">
-        <h2 id="question" className="text-xl leading-snug font-bold sm:text-2xl">
+      <section className="mt-8 rounded-2xl bg-sky p-4 sm:p-8" aria-labelledby="question">
+        <h2 id="question" className="text-2xl leading-[1.15] font-extrabold sm:text-[2rem]">
           {finding.question}
         </h2>
         <div className="mt-4">
@@ -208,7 +213,7 @@ export function FindingView({
             <p className="text-muted">
               Code tests this, not the sentences. If a sentence was misread, it shows here.
             </p>
-            <pre tabIndex={0} aria-label="The rules as code" className="mt-3 overflow-x-auto border-l-2 border-ink pl-4 font-mono text-sm leading-relaxed">
+            <pre tabIndex={0} aria-label="The rules as code" className="ga-board mt-3 overflow-x-auto font-mono text-sm leading-relaxed">
               {policyCode(state.policy)}
             </pre>
           </Disclosure>
@@ -218,6 +223,9 @@ export function FindingView({
       {repair?.kind === "failed" && state.source !== "paste" ? (
         <div className="mt-8 border-t border-line pt-6">{next}</div>
       ) : null}
+      <div className="mt-8 empty:hidden">
+        <ShareLink state={state} finding={finding} />
+      </div>
       <ScopeNote state={state} />
     </article>
   );

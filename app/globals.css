@@ -8,13 +8,29 @@
 :root {
   color-scheme: light;
 
-  --ink: #15161a; /* 18.1:1 on paper, 14.2:1 on mark */
+  /* A marked exercise book: squared paper, blue biro, a teacher's red pen, a chalkboard. */
+  --ink: #14171f; /* 17.9:1 on paper, 14:1 on mark */
   --paper: #ffffff;
+  --desk: #fbf7ee; /* warm paper, blue squares */
+  --grid: rgb(36 70 214 / 0.1);
   --mark: #ffe45c;
-  --action: #1c3f94; /* 9.7:1 on paper */
-  --action-deep: #142f70;
-  --line: #d5d8de;
-  --muted: #555b67; /* 6.8:1 on paper */
+  --action: #2446d6; /* 7.2:1 on paper */
+  --action-deep: #1a35ab;
+  --pen: #cf2222; /* 5.4:1 on paper */
+  --board: #12382f;
+  --board-edge: #0c2922;
+  --chalk: #eef6f1; /* 11.6:1 on board */
+  --sky: #e3ebff;
+  --mint: #dcf3e8;
+  --rose: #ffe5e2;
+  --lilac: #ebe5ff;
+  --line: #d9dbe3;
+  --muted: #4f586b; /* 7.1:1 on paper, 6.6:1 on desk */
+
+  /* A small stack of sheets under the top one. */
+  --stack:
+    0 0 0 1px var(--line), 0 6px 0 -2px var(--paper), 0 6px 0 -1px var(--line), 0 12px 0 -5px var(--paper),
+    0 12px 0 -4px var(--line), 0 30px 40px -26px rgb(20 40 120 / 0.35);
 
   --font-policy: var(--font-source-serif), Georgia, "Times New Roman", serif;
   --font-app: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
@@ -27,6 +43,15 @@
   --color-paper: var(--paper);
   --color-mark: var(--mark);
   --color-action: var(--action);
+  --color-pen: var(--pen);
+  --color-desk: var(--desk);
+  --color-board: var(--board);
+  --color-chalk: var(--chalk);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-rose: var(--rose);
+  --color-lilac: var(--lilac);
+  --font-pen: var(--font-caveat), "Segoe Print", "Bradley Hand", cursive;
   --color-line: var(--line);
   --color-muted: var(--muted);
   --font-policy: var(--font-source-serif), Georgia, "Times New Roman", serif;
@@ -39,11 +64,20 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    scroll-padding-top: 5rem; /* the header stays on screen */
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
     overflow-x: clip;
-    background: var(--paper);
+    background-color: var(--desk);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 1.75rem 1.75rem;
     color: var(--ink);
     font-family: var(--font-app);
     font-size: 1rem;

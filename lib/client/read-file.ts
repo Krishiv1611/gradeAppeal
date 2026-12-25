@@ -1,42 +1,80 @@
 /**
- * Opens a PDF, Word or text file in the browser. The file itself is never
- * uploaded. The readers are large, so each loads only when someone needs it.
+ * Opens a PDF, Word or text file, or a photo of a page, in the browser. The file itself
+ * is never uploaded. The readers are large, so each loads only when someone needs it.
  */
 import { MAX_POLICY_CHARS } from "@/lib/contract";
+import { blankPage, drawPhoto, LONG_SIDE, readPages, Unreadable } from "./read-photo";
 
-export const FILE_TYPES = ".pdf,.docx,.txt,.md";
+export const FILE_TYPES = ".pdf,.docx,.txt,.md,image/*";
 const MAX_BYTES = 20_000_000;
+const MIN_CHARS = 40;
+/** A scan is read as pictures, which is slow, so only its first pages are. */
+const SCAN_PAGES = 5;
 
 export type FileText =
-  | { ok: true; text: string; /** Set when only the parts about grades were kept. */ from?: number }
+  | {
+      ok: true;
+      text: string;
+      /** Set when only the parts about grades were kept. */
+      from?: number;
+      /** Set when the words were read from pictures of pages, so some of them may be wrong. */
+      pictures?: { read: number; of: number };
+    }
   | { ok: false; why: string };
 
 export async function readFile(file: File): Promise<FileText> {
   if (file.size > MAX_BYTES) return { ok: false, why: "That file is over 20 MB. Paste the part about grades instead." };
-  const kind = file.name.toLowerCase().split(".").pop();
+  const kind = file.name.toLowerCase().split(".").pop() ?? "";
+  // Some computers don't know an iPhone photo by its type.
+  const photo = file.type.startsWith("image/") || /^hei[cf]$/.test(kind);
   try {
-    const raw =
-      kind === "pdf" ? await fromPdf(file) : kind === "docx" ? await fromWord(file) : kind === "txt" || kind === "md" ? await file.text() : null;
-    if (raw === null) return { ok: false, why: "We can open PDF, Word (.docx) and text files." };
-    const text = tidy(raw);
-    if (text.length < 40) {
-      return { ok: false, why: "We found almost no text in that file. If it is a scan, type or paste the rules instead." };
+    let raw =
+      kind === "pdf" ? await fromPdf(file) : kind === "docx" ? await fromWord(file) : kind === "txt" || kind === "md" ? await file.text() : photo ? "" : null;
+    if (raw === null) return { ok: false, why: "We can open photos, PDF, Word (.docx) and text files." };
+    let pictures: { read: number; of: number } | undefined;
+    if (photo || (kind === "pdf" && tidy(raw).length < MIN_CHARS)) {
+      const { pages, of } = photo ? { pages: [await drawPhoto(file)], of: 1 } : await drawScan(file);
+      raw = await readPages(pages);
+      pictures = { read: pages.length, of };
     }
-    if (text.length <= MAX_POLICY_CHARS) return { ok: true, text };
+    const text = tidy(raw);
+    if (text.length < MIN_CHARS) return { ok: false, why: "We found almost no text in that file. Type or paste the rules instead." };
+    if (text.length <= MAX_POLICY_CHARS) return { ok: true, text, pictures };
     const part = gradingPart(text);
     return part === ""
       ? { ok: false, why: "That file is long, and we couldn't find the part about grades. Paste that part instead." }
-      : { ok: true, text: part, from: text.length };
-  } catch {
-    return { ok: false, why: "We couldn't open that file. Paste the rules instead." };
+      : { ok: true, text: part, from: text.length, pictures };
+  } catch (error) {
+    return { ok: false, why: error instanceof Unreadable ? error.message : "We couldn't open that file. Paste the rules instead." };
   }
 }
 
-async function fromPdf(file: File): Promise<string> {
+async function openPdf(file: File) {
   const pdf = await import("pdfjs-dist");
   pdf.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
   const task = pdf.getDocument({ data: await file.arrayBuffer() });
-  const doc = await task.promise;
+  return { task, doc: await task.promise };
+}
+
+/** A scanned PDF holds pictures of its pages and no words. */
+async function drawScan(file: File): Promise<{ pages: HTMLCanvasElement[]; of: number }> {
+  const { task, doc } = await openPdf(file);
+  const pages: HTMLCanvasElement[] = [];
+  for (let n = 1; n <= Math.min(doc.numPages, SCAN_PAGES); n += 1) {
+    const page = await doc.getPage(n);
+    const { width, height } = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: LONG_SIDE / Math.max(width, height) });
+    const canvas = blankPage(viewport.width, viewport.height);
+    await page.render({ canvas, viewport }).promise;
+    pages.push(canvas);
+  }
+  const of = doc.numPages;
+  await task.destroy();
+  return { pages, of };
+}
+
+async function fromPdf(file: File): Promise<string> {
+  const { task, doc } = await openPdf(file);
   const pages: string[] = [];
   for (let n = 1; n <= Math.min(doc.numPages, 300); n += 1) {
     const { items } = await (await doc.getPage(n)).getTextContent();

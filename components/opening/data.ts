@@ -91,6 +91,36 @@ export function loadMoreRules(): RealRule[] | null {
   return rules.every((rule) => rule !== null) ? rules : null;
 }
 
+/** A made-up student: three facts, and what the handbook gives them. */
+export type Invented = { facts: string[]; result: string };
+
+const INVENTED: [mark: number, days: number, status: string][] = [
+  [100, 1, "came_to_class"],
+  [88, 2, "unexcused"],
+  [94, 3, "came_to_class"],
+  [61, 4, "suspended"],
+  [73, 0, "came_to_class"],
+  [97, 2, "came_to_class"],
+  [90, 5, "unexcused"],
+  [82, 2, "suspended"],
+  [79, 1, "unexcused"],
+  [68, 1, "came_to_class"],
+];
+
+/** The students are made up. Their marks are not: the calculator works each one out from the saved rules. */
+export function loadInvented(): Invented[] {
+  const policy = readSample("handbook")?.policy;
+  const reasons = policy?.fields.find((field) => field.kind === "status");
+  if (!policy || reasons?.kind !== "status") return [];
+  return INVENTED.flatMap(([mark, days, status]) => {
+    const why = reasons.values.find((value) => value.id === status)?.label;
+    const outcome = evaluateReading(policy, policy.readings[0], { work_mark: mark, days_late: days, status });
+    if (!why || outcome.kind === "undecided") return [];
+    const late = days === 0 ? "On time" : `${days} ${days === 1 ? "day" : "days"} late`;
+    return [{ facts: [`Earned ${mark}`, late, why], result: outcome.text }];
+  });
+}
+
 function readSample(id: Sample["id"]): Sample | null {
   try {
     const file = join(process.cwd(), "evidence", "samples", `${id}.json`);

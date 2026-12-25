@@ -8,6 +8,7 @@ import type { FixedRepair } from "./model";
 import { redline } from "./redline";
 import { SaveReport } from "./report";
 import { Result } from "./result";
+import styles from "./check.module.css";
 import { AddItUp } from "./sides";
 import { atMost, changeMemo, count, mailTo, questionForTeacher } from "./words";
 
@@ -52,14 +53,21 @@ export function Fixed({
   const mail = mailTo("A question about the grading rules", question);
   return (
     <div>
-      <h1
-        data-focus
-        tabIndex={-1}
-        className="text-[1.75rem] leading-[1.2] font-bold outline-none sm:text-[2.5rem]"
-      >
-        {headline}
-      </h1>
-      {proof ? <p className="mt-3 text-lg">{proof}</p> : null}
+      <div className="rounded-2xl bg-mint p-5 sm:p-8">
+        <h1
+          data-focus
+          tabIndex={-1}
+          className="text-[2rem] leading-[1.08] font-extrabold outline-none sm:text-[3rem]"
+        >
+          {headline}
+        </h1>
+        <p className="mt-4 flex items-center gap-4 text-lg font-semibold">
+          <svg className={styles.tick} viewBox="0 0 48 40" aria-hidden="true">
+            <path pathLength="100" d="M4 23C9 26 13 31 16 36C22 21 31 10 44 4" />
+          </svg>
+          {proof}
+        </p>
+      </div>
 
       <div className="mt-6 space-y-6">
         {repair.edits.map((edit) => (
@@ -90,14 +98,14 @@ export function Fixed({
         ) : null}
       </div>
 
-      <ul className="mt-8 border-t border-line">
+      <ul className="mt-8 mb-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-3">
         {repair.sides.map((side, i) => {
           const was = finding.sides[i]?.result;
           return (
-            <li key={`${side.label}${i}`} className="flex items-center justify-between gap-4 border-b border-line py-3">
-              <span>
+            <li key={`${side.label}${i}`} className="flex items-center justify-between gap-4 rounded-2xl border-2 border-line p-4">
+              <span className="font-semibold">
                 {side.label}
-                {was && was !== side.result ? <span className="block text-sm text-muted">was {was}</span> : null}
+                {was && was !== side.result ? <span className="block text-sm font-normal text-muted">was {was}</span> : null}
               </span>
               <span className="text-right">
                 <Result value={side.result} size="row" />
@@ -120,8 +128,8 @@ export function Fixed({
 
       {days ? <EveryDay days={days} /> : null}
 
-      <div className="mt-8 border-t border-line pt-6">
-        <h2 className="font-semibold">Are you the student?</h2>
+      <div className="mt-8 rounded-2xl bg-lilac p-4 sm:p-6">
+        <h2 className="text-lg font-bold">Are you the student?</h2>
         <p className="mt-1 mb-4 text-muted">
           Take a short, polite question instead. It quotes the exact words and accuses nobody.
         </p>
@@ -144,19 +152,19 @@ export function Fixed({
 function Redline({ edit }: { edit: { old: string; new: string } }) {
   const parts = redline(edit.old, edit.new);
   return (
-    <div className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
-      <div>
-        <h2 className="text-sm text-muted">Before</h2>
+    <div className="grid gap-3 sm:grid-cols-2">
+      <div className="rounded-2xl border-2 border-line p-4 sm:p-5">
+        <h2 className="text-sm font-semibold">Before</h2>
         <p className="mt-1 text-muted">
-          <PolicyWords>
+          <PolicyWords size="large">
             {parts.head}
             {parts.old ? <del className="decoration-[1.5px]">{parts.old}</del> : null}
             {parts.tail}
           </PolicyWords>
         </p>
       </div>
-      <div>
-        <h2 className="text-sm text-muted">After</h2>
+      <div className="rounded-2xl border-2 border-board p-4 sm:p-5">
+        <h2 className="text-sm font-semibold">After</h2>
         <p className="mt-1">
           {edit.new.trim() === "" ? (
             "This sentence is removed."
@@ -177,12 +185,12 @@ function Redline({ edit }: { edit: { old: string; new: string } }) {
 function EveryDay({ days: { days, closed } }: { days: Days }) {
   return (
     <section className="mt-8 border-t border-line pt-6" aria-labelledby="days">
-      <h2 id="days" className="text-xl leading-snug font-bold sm:text-2xl">
+      <h2 id="days" className="text-2xl leading-[1.15] font-extrabold sm:text-[2rem]">
         {closed ? "The gap is closed on every day." : "The gap isn't closed on every day."}
       </h2>
-      <ol className="mt-3">
+      <ol className="mt-5 grid gap-3 sm:grid-cols-2">
         {days.map(({ from, to, sides }) => (
-          <li key={from} className="border-b border-line py-3">
+          <li key={from} className="rounded-2xl border-2 border-line p-4">
             <h3 className="font-semibold">{dayName(from, to)}</h3>
             <dl className="mt-1 space-y-1 tabular-nums">
               {sides.map((side) => (

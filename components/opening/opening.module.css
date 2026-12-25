@@ -1,8 +1,8 @@
 .page {
   width: 100%;
-  max-width: 68rem;
+  max-width: 76rem;
   margin-inline: auto;
-  padding: 0.5rem 1rem 2.5rem;
+  padding: 1rem 1rem 4rem;
 }
 
 .question {
@@ -13,6 +13,9 @@
 }
 .question > span {
   display: block;
+}
+.asked {
+  color: var(--action);
 }
 
 .prompt {
@@ -35,12 +38,13 @@
 /* ---------- The three rows ---------- */
 
 .rows {
-  margin-top: 0.625rem;
-  border-bottom: 1.5px solid var(--ink);
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
 }
 .rows > li {
-  scroll-margin-block: 0.5rem;
-  border-top: 1.5px solid var(--ink);
+  display: grid;
+  scroll-margin-block: 5rem 0.5rem;
 }
 
 .row {
@@ -51,8 +55,16 @@
   align-items: center;
   column-gap: 0.625rem;
   width: 100%;
+  padding: 0.25rem 0.875rem;
+  border-radius: 1.125rem;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line), 0 14px 24px -20px rgb(20 40 120 / 0.6);
   text-align: left;
   touch-action: manipulation;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+.row:has([data-shown="true"].pick) {
+  box-shadow: 0 0 0 2.5px var(--action), 0 18px 30px -20px rgb(36 70 214 / 0.7);
 }
 .row[aria-disabled="true"] {
   cursor: default;
@@ -79,7 +91,8 @@
 
 /* The digits, then the letter. The widths never depend on what has landed. */
 .result {
-  --hero: clamp(4rem, 2.2rem + 8vw, 7.5rem); /* the same as Grade's hero size */
+  --hero: clamp(3.25rem, 1.6rem + 8vw, 7.5rem);
+  --hero-size: var(--hero); /* read by Grade */
   grid-area: result;
   position: relative;
   display: grid;
@@ -108,6 +121,32 @@
 }
 .wide {
   display: none;
+}
+/* The teacher's pen goes round the mark once it has landed. */
+.circle {
+  position: absolute;
+  inset: calc(var(--hero) * -0.14) calc(var(--hero) * -0.13) calc(var(--hero) * -0.12)
+    calc(var(--hero) * (0.62 * (3 - var(--digits)) - 0.09));
+  pointer-events: none;
+}
+.circle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.circle path {
+  stroke-dasharray: 100;
+  animation: circle 620ms cubic-bezier(0.5, 0, 0.3, 1) 160ms backwards;
+}
+@keyframes circle {
+  from {
+    stroke-dashoffset: 100;
+  }
 }
 /* Sits on the digits' baseline, in the space left of a two-digit mark. */
 .qualifier {
@@ -138,8 +177,11 @@
 
 .next {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.875rem;
   margin-top: 1rem;
+  padding: 1.125rem;
+  border-radius: 1.25rem;
+  background: var(--sky);
 }
 .about,
 .conclusion {
@@ -191,32 +233,28 @@
 }
 
 @media (hover: hover) {
-  .row:not([aria-disabled="true"]):hover .label {
-    text-decoration: underline 2px;
-    text-underline-offset: 0.2em;
+  .row:not([aria-disabled="true"]):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 0 2.5px var(--action), 0 26px 36px -22px rgb(36 70 214 / 0.75);
   }
 }
 
-@media (max-width: 47.99rem) {
-  /* Blank answer lines, where the highlighter's underline will be. */
-  .words[data-ruled="true"] {
-    background: repeating-linear-gradient(
-      transparent 0 calc(1.7rem - 1px),
-      var(--line) calc(1.7rem - 1px) 1.7rem
-    );
-    background-position-y: -0.3rem;
-  }
+/* Blank answer lines, where the highlighter's underline will be. */
+.words[data-ruled="true"] {
+  background: repeating-linear-gradient(transparent 0 calc(1.7rem - 1px), var(--line) calc(1.7rem - 1px) 1.7rem);
+  background-position-y: -0.3rem;
 }
 
-/* ---------- Tablet and desktop: the same three rows, wider ---------- */
+/* ---------- Tablet: the same three rows, wider ---------- */
 
 @media (min-width: 48rem) {
   .page {
-    padding: 1.5rem 2rem 3rem;
+    padding: 2.25rem 2rem 6rem;
   }
   .question {
-    font-size: 3.25rem;
-    line-height: 1.08;
+    font-size: clamp(2.75rem, 4.9vw, 4rem); /* two lines from 1024 px up */
+    line-height: 1.04;
+    letter-spacing: -0.035em;
   }
   .question > span {
     display: inline;
@@ -224,43 +262,18 @@
   .question > span:last-child {
     display: block;
   }
-
   .prompt {
-    margin-top: 0.5rem;
-    font-size: 1.125rem;
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
   }
-
   .rows {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
   }
   .row {
-    grid-template:
-      "sheet who result" auto
-      "sheet words result" 1fr / auto minmax(0, 1fr) auto;
-    column-gap: 1.5rem;
-    min-height: 8rem;
-  }
-  /* The same small sheet, scaled as a whole so the drawing stays identical. */
-  .sheet {
-    width: 5.25rem;
-    height: 6.825rem;
-  }
-  .sheet > * {
-    transform: scale(1.5);
-    transform-origin: 0 0;
-  }
-  .who {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding-top: 1rem;
+    padding: 0.75rem 1.25rem;
   }
   .label {
     font-size: 1.5rem;
-  }
-  .words {
-    align-self: start;
-    margin: 0.25rem 0 1rem;
   }
   .phone {
     display: none;
@@ -271,18 +284,79 @@
   .qualifier {
     font-size: 1.125rem;
   }
-
   .next {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem 1.75rem;
   }
   .about {
-    max-width: 34rem;
+    max-width: 38rem;
+    font-size: 1.125rem;
   }
   .conclusion {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
   }
   .actions {
     display: flex;
+  }
+}
+
+/* ---------- Desktop: three papers side by side ---------- */
+
+@media (min-width: 64rem) {
+  .rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .row {
+    grid-template:
+      "who who" auto
+      "sheet result" auto
+      "words words" 1fr / 7.75rem minmax(0, 1fr);
+    gap: 1rem 1rem;
+    align-items: start;
+    padding: 1.375rem 1.5rem 1.625rem;
+    border-radius: 1.5rem;
+    box-shadow: var(--stack);
+  }
+  .result {
+    --hero: 4.5rem;
+    align-self: center;
+    justify-self: end;
+  }
+  /* Over the mark: beside it there is only the sheet. */
+  .qualifier {
+    bottom: calc(100% + 0.875rem);
+    left: calc(var(--hero) * 0.62 * (3 - var(--digits)));
+    transform: none;
+  }
+  /* The same small sheet, scaled as a whole so the drawing stays identical. */
+  .sheet {
+    width: 7.75rem;
+    height: 10.075rem;
+  }
+  .sheet > * {
+    transform: scale(2.2143);
+    transform-origin: 0 0;
+  }
+  .who {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .label {
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .pick {
+    color: var(--action);
+    font-size: 1rem;
+    font-weight: 650;
+  }
+  .words {
+    margin: 0;
   }
 }
 
@@ -290,5 +364,25 @@
   .next {
     grid-template-columns: 1fr auto;
     align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+  .row:hover {
+    transform: none !important;
+  }
+  .circle path {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .circle svg {
+    stroke: CanvasText;
+  }
+  .row {
+    border: 1px solid ButtonText;
   }
 }

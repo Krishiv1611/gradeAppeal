@@ -3,8 +3,9 @@
 import { useState, type ReactNode } from "react";
 import { Button, EffectDots, Notice, PolicyWords, Steps } from "@/components/ui";
 import type { Affected, Choice, Finding, Policy, WhoPays, Wish } from "@/lib/contract";
-import { problemFor } from "./copy";
+import { ownKeyHelps, problemFor } from "./copy";
 import { repairKey, type CheckState, type Repair } from "./model";
+import { OwnKey } from "./own-key-field";
 import { atMost, beyondMarks, count, meet, newWords } from "./words";
 
 const LETTERS = ["A", "B"] as const;
@@ -63,7 +64,7 @@ export function TradeOff({
         id="who-pays"
         data-focus
         tabIndex={-1}
-        className="text-[1.75rem] leading-[1.15] font-bold outline-none sm:text-[2.75rem]"
+        className="text-[2rem] leading-[1.08] font-extrabold outline-none sm:text-[3.25rem]"
       >
         {!settled ? (
           <Lines of={["Two ways to fix it.", "Who should pay?"]} />
@@ -76,7 +77,7 @@ export function TradeOff({
         )}
       </h1>
 
-      <div className="mt-5 sm:mt-8">
+      <div className="mt-6 grid gap-4 sm:mt-8 md:grid-cols-2">
         {options.map((option) => (
           <Crowd
             key={option.wish.id}
@@ -89,7 +90,7 @@ export function TradeOff({
       </div>
 
       {students ? (
-        <div className="border-t border-line pt-4">
+        <div className="mt-5">
           <p className="min-h-[4.5rem] sm:min-h-12" aria-live="polite">
             {met && state.policy ? (
               <>
@@ -108,11 +109,11 @@ export function TradeOff({
       ) : null}
 
       {fixed.length > 0 ? (
-        <div className={`mt-8 grid gap-x-10 gap-y-8 ${fixed.length === 2 ? "sm:grid-cols-2" : ""}`}>
+        <div className={`mt-6 grid gap-4 ${fixed.length === 2 ? "md:grid-cols-2" : ""}`}>
           {fixed.map(({ wish, letter, repair }) =>
             repair?.kind === "fixed" ? (
-              <section key={wish.id} className="flex flex-col" aria-label={`Fix ${letter}`}>
-                <h2 className="font-semibold">With {letter}, your rules would say</h2>
+              <section key={wish.id} className="flex flex-col rounded-2xl bg-sky p-4 sm:p-6" aria-label={`Fix ${letter}`}>
+                <h2 className="text-lg font-bold">With {letter}, your rules would say</h2>
                 <div className="mt-2 mb-5 flex-1 space-y-3">
                   {repair.edits.map((edit) => (
                     <p key={edit.old}>
@@ -157,13 +158,13 @@ function Crowd({
   onRetry: () => void;
 }) {
   const title = (
-    <h2 className="flex gap-2.5 leading-snug font-semibold sm:text-lg">
-      <span>{letter}</span>
+    <h2 className="flex items-center gap-3 text-lg leading-snug font-bold sm:text-xl">
+      <span className="grid size-9 flex-none place-items-center rounded-full bg-ink text-paper">{letter}</span>
       <span>{wish.label}</span>
     </h2>
   );
   const frame = (body: ReactNode) => (
-    <section className="border-t-2 border-ink py-4 sm:py-6" aria-label={`Fix ${letter}: ${wish.label}`}>
+    <section className="rounded-2xl border-2 border-line bg-paper p-4 sm:p-6" aria-label={`Fix ${letter}: ${wish.label}`}>
       {title}
       {body}
     </section>
@@ -187,6 +188,7 @@ function Crowd({
         <Notice title={repair.kind === "not_fixed" ? "This rewrite didn't pass." : problemFor(repair.failure).title}>
           Nothing was changed.
         </Notice>
+        {repair.kind === "failed" && ownKeyHelps(repair.failure.code) ? <OwnKey onUse={onRetry} action="Write it with my key" /> : null}
         <div className="mt-3">
           <Button variant="secondary" onClick={onRetry}>
             Try again
@@ -202,10 +204,14 @@ function Crowd({
 
   return frame(
     <>
-      <p className="mt-1 text-[1.5rem] leading-tight font-bold tracking-[-0.02em] tabular-nums sm:text-[2rem]">
+      <p
+        className={`mt-3 text-[1.875rem] leading-[1.1] font-extrabold tracking-[-0.02em] tabular-nums sm:text-[2.25rem] ${
+          pays.lose === 0 ? "text-board" : "text-pen"
+        }`}
+      >
         {pays.lose === 0 ? "Nobody loses" : `${count(pays.lose)} ${pays.lose === 1 ? "loses" : "lose"} marks`}
         {pays.lose > 0 && pays.largestLoss ? (
-          <span className="font-normal tracking-normal">, {atMost(pays.largestLoss)}</span>
+          <span className="font-normal tracking-normal text-ink">, {atMost(pays.largestLoss)}</span>
         ) : null}
       </p>
       {beyondMarks(pays).map((line) => (
@@ -252,6 +258,7 @@ function NoFix({
   onBack: () => void;
 }) {
   const noKey = failure.code === "NO_KEY";
+  const keyHelps = ownKeyHelps(failure.code);
   return (
     <section>
       <div data-focus tabIndex={-1} className="outline-none">
@@ -263,9 +270,14 @@ function NoFix({
             ? "Writing a new one needs an AI key, and this server has none. Nothing was changed."
             : "Nothing was changed."}
         </Notice>
+        {keyHelps ? <OwnKey onUse={onRetry} action="Write them with my key" /> : null}
       </div>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-        {noKey ? null : <Button onClick={onRetry}>Try again</Button>}
+        {noKey ? null : (
+          <Button variant={keyHelps ? "secondary" : "primary"} onClick={onRetry}>
+            Try again
+          </Button>
+        )}
         <Button variant={noKey ? "secondary" : "quiet"} onClick={onBack}>
           Back to the question
         </Button>

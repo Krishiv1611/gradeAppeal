@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Source_Serif_4 } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/ui";
 import "./globals.css";
 
@@ -16,6 +16,9 @@ const sourceSerif = Source_Serif_4({
   display: "swap",
 });
 
+/** The teacher's red pen. Short notes only. */
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: "700", display: "swap" });
+
 const title = "Grade Appeal: find the unintended grade before a student does";
 const description =
   "Paste a grading policy. Grade Appeal finds results you may not have meant, shows the exact words that cause them, and helps you fix them.";
@@ -31,13 +34,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#fbf7ee",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${sourceSerif.variable} h-full`}>
+    <html lang="en" className={`${bricolage.variable} ${sourceSerif.variable} ${caveat.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <a className="ga-skip" href="#content">
           Skip to content

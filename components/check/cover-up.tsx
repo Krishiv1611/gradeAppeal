@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, CoverStrip, Grade, PolicyWords } from "@/components/ui";
 import type { Finding } from "@/lib/contract";
 import { splitExample } from "./model";
+import { isMark } from "./result";
 import { prefersStill } from "./use-check";
 
 const LIFTS_AFTER_MS = 1200;
@@ -27,6 +28,11 @@ export function CoverUp({
   const nextButton = useRef<HTMLButtonElement>(null);
   const parts = splitExample(example);
   const hidden = "The answer your example gives, covered";
+  // Words, or two possible answers, need the smaller size to fit.
+  const big =
+    example.ruleAnswers.length === 1 && isMark(example.ruleAnswers[0]) && isMark(example.expected)
+      ? "[&_.ga-grade]:text-[4.5rem] sm:[&_.ga-grade]:text-[7rem]"
+      : "";
 
   useEffect(() => {
     if (held) return;
@@ -47,13 +53,13 @@ export function CoverUp({
         id="cover-title"
         data-focus
         tabIndex={-1}
-        className="text-[1.875rem] leading-[1.15] font-bold outline-none sm:text-[3rem]"
+        className="text-[2.125rem] leading-[1.06] font-extrabold outline-none sm:text-[3.5rem] sm:leading-[1.02]"
       >
         Can your rule pass its own example?
       </h1>
 
-      <h2 className="mt-8 text-muted sm:mt-10">Your example</h2>
-      <p className="mt-2">
+      <h2 className="mt-8 font-semibold sm:mt-10">Your example</h2>
+      <p className="mt-2 rounded-2xl border-2 border-line p-4 sm:p-6">
         <PolicyWords size="large">
           {parts ? (
             <>
@@ -73,16 +79,16 @@ export function CoverUp({
         </PolicyWords>
       </p>
 
-      <div className="mt-8 grid gap-x-10 gap-y-6 border-t border-line pt-6 sm:mt-10 sm:grid-cols-2 sm:pt-8">
-        <div>
-          <h2 className="text-muted">Your rule says</h2>
+      <div className={`mt-4 grid gap-4 sm:grid-cols-2 ${big}`}>
+        <div className="rounded-2xl bg-sky p-4 sm:p-6">
+          <h2 className="font-semibold">Your rule says</h2>
           <p className="mt-2">
             <Grade value={example.ruleAnswers.join(" or ")} size="side" />
           </p>
         </div>
         {/* Holds its place from the start, so nothing jumps when the strip lifts. */}
-        <div className={covered ? "invisible" : undefined} aria-hidden={covered}>
-          <h2 className="text-muted">Your example says</h2>
+        <div className={`rounded-2xl bg-rose p-4 sm:p-6 ${covered ? "invisible" : ""}`} aria-hidden={covered}>
+          <h2 className="font-semibold">Your example says</h2>
           <p className="mt-2">
             <Grade value={example.expected} size="side" />
           </p>
@@ -90,7 +96,7 @@ export function CoverUp({
       </div>
 
       <div className="mt-6 sm:mt-8" aria-live="polite">
-        <p className={`text-xl font-bold ${covered ? "invisible" : ""}`}>{covered ? "\u00a0" : "They disagree."}</p>
+        <p className={`ga-pen-note text-4xl ${covered ? "invisible" : ""}`}>{covered ? "\u00a0" : "They disagree."}</p>
       </div>
       <div className="mt-5">
         {covered ? (

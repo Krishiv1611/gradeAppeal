@@ -1,0 +1,48 @@
+/* The paste box: a page of an exercise book. The lines scroll with the words. */
+.ruled {
+  --row: 2rem;
+  --margin: 1.75rem;
+  padding: 0.5rem 1rem 0.5rem calc(var(--margin) + 0.625rem);
+  line-height: var(--row);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(var(--margin) - 1.5px),
+      var(--pen) calc(var(--margin) - 1.5px) var(--margin),
+      transparent var(--margin)
+    ),
+    repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), #bccdf5 calc(var(--row) - 1px) var(--row));
+  background-position: 0 0, 0 0.2rem;
+  background-attachment: local;
+}
+@media (min-width: 40rem) {
+  .ruled {
+    --margin: 3.25rem;
+    padding-left: calc(var(--margin) + 1rem);
+  }
+}
+
+/* The tick a teacher puts on work that is right. */
+.tick {
+  flex: none;
+  width: 3rem;
+  height: auto;
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  animation: tick 520ms var(--ease-out) 150ms backwards;
+}
+@keyframes tick {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tick {
+    animation: none;
+  }
+}

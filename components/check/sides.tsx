@@ -18,7 +18,7 @@ export function Sides({
   const sameWork = finding.type === "CONDUCT";
   const tags = tagsFor(finding.sides);
   return (
-    <ol className="border-t border-line">
+    <ol className="border-t-2 border-ink">
       {finding.sides.map((side, i) => {
         const tag = tags[i];
         const { main } = splitResult(side.result);
@@ -26,7 +26,7 @@ export function Sides({
         const scale = onTheScale(side, isSample ? "this school's" : "your");
         const tone = isSoft(finding) ? "muted" : "ink";
         return (
-          <li key={`${side.label}${i}`} className="flex gap-4 border-b border-line py-5 sm:gap-6 sm:py-6">
+          <li key={`${side.label}${i}`} className="flex gap-4 border-b-[1.5px] border-line py-5 last:border-b-2 last:border-ink sm:gap-7 sm:py-7">
             {sameWork ? (
               <>
                 <div className="self-start sm:hidden">
@@ -37,26 +37,25 @@ export function Sides({
                 </div>
               </>
             ) : null}
-            <div className="min-w-0 flex-1">
-              <div className="flex items-baseline justify-between gap-3">
-                <div>
-                  <h2 className="leading-snug font-semibold sm:text-lg">
-                    {!sameWork && tag ? <span className="ga-tag" data-tag={tag} /> : null}
-                    {side.label}
-                  </h2>
-                  {scale ? <p className="text-sm text-muted">{scale}</p> : null}
-                </div>
-                <p className="flex-none text-right">
-                  <span className="sm:hidden">
-                    <Result value={side.result} tone={tone} />
-                  </span>
-                  <span className="max-sm:hidden">
-                    <Result value={side.result} size="hero" tone={tone} />
-                  </span>
-                </p>
+            {/* Wide: the mark stands beside its words. Phone: the words get the full width below it. */}
+            <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 sm:grid-rows-[auto_1fr] sm:items-start sm:gap-x-8">
+              <div>
+                <h2 className="text-lg leading-snug font-bold sm:text-2xl">
+                  {!sameWork && tag ? <span className="ga-tag" data-tag={tag} /> : null}
+                  {side.label}
+                </h2>
+                {scale ? <p className="text-sm text-muted">{scale}</p> : null}
               </div>
+              <p className="text-right sm:row-span-2 sm:self-center">
+                <span className="sm:hidden">
+                  <Result value={side.result} tone={tone} />
+                </span>
+                <span className="max-sm:hidden">
+                  <Result value={side.result} size="hero" tone={tone} />
+                </span>
+              </p>
               {words.length > 0 ? (
-                <ul className="mt-3 space-y-2">
+                <ul className="mt-3 space-y-2 max-sm:col-span-2">
                   {words.map((span) => (
                     <li key={span.start}>
                       <PolicyWords>

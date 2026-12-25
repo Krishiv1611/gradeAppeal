@@ -63,12 +63,13 @@ export function Opening({ rows, children }: { rows: OpeningRow[]; /** Whatever c
 
   return (
     <main className={styles.page}>
+      <p className="ga-pen-note">Real rules. Published by a real school.</p>
       <h1 id="question" className={styles.question}>
         <span>Same perfect homework.</span>{" "}
         <span>
           <Either second={later} a="Two days late." b="Three days late." />
         </span>{" "}
-        <span>Who gets the highest mark?</span>
+        <span className={styles.asked}>Who gets the highest mark?</span>
       </h1>
       <p className={styles.prompt}>Pick a student. A real school&rsquo;s rules decide.</p>
 
@@ -195,6 +196,7 @@ function Result({ result, hasLetters }: { result: OpeningResult | null; hasLette
           <Grade size="hero" value={(mark !== null && result?.letter) || BLANK} />
         </span>
       ) : null}
+      {mark !== null ? <RedCircle digits={mark.length} /> : null}
       {result === null ? (
         <span className={styles.over} aria-hidden="true">
           <Grade size="hero" value="?" tone="muted" />
@@ -217,6 +219,17 @@ function Result({ result, hasLetters }: { result: OpeningResult | null; hasLette
           </span>
         </span>
       ) : null}
+    </span>
+  );
+}
+
+/** The teacher's pen goes round the mark. */
+function RedCircle({ digits }: { digits: number }) {
+  return (
+    <span className={styles.circle} style={{ "--digits": digits } as React.CSSProperties} aria-hidden="true">
+      <svg viewBox="0 0 200 100" preserveAspectRatio="none">
+        <path pathLength="100" d="M150 9C108-3 38 3 14 32C-8 62 34 92 98 94C160 96 203 72 192 42C182 16 122 2 60 12" />
+      </svg>
     </span>
   );
 }

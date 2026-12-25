@@ -24,8 +24,8 @@ export function Result({ value, size = "side", tone = "ink" }: { value: string; 
     );
   }
   return (
-    <span className="inline-flex items-baseline gap-2">
-      {before ? <span className="text-sm text-muted">{before}</span> : null}
+    <span className={`inline-flex items-baseline gap-2 ${before ? "[&_.ga-grade]:min-w-0 [&_.ga-grade-value]:min-w-0" : ""}`}>
+      {before ? <span className="text-sm font-semibold whitespace-nowrap">{before}</span> : null}
       <Grade value={main} size={size} tone={tone} />
     </span>
   );

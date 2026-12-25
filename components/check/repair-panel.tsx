@@ -1,8 +1,9 @@
 "use client";
 
 import { Button, Notice, Steps } from "@/components/ui";
-import { problemFor } from "./copy";
+import { ownKeyHelps, problemFor } from "./copy";
 import type { Repair } from "./model";
+import { OwnKey } from "./own-key-field";
 
 /** One fix, while it runs and when it doesn't work. A finished fix gets its own view. */
 export function RepairProgress({
@@ -31,6 +32,7 @@ export function RepairProgress({
   }
 
   const noKey = repair.kind === "failed" && repair.failure.code === "NO_KEY";
+  const keyHelps = repair.kind === "failed" && ownKeyHelps(repair.failure.code);
   const title =
     repair.kind === "not_fixed"
       ? "This rewrite didn't pass our re-check."
@@ -45,8 +47,13 @@ export function RepairProgress({
         {noKey ? <p>Writing a new one needs an AI key, and this server has none. Nothing was changed.</p> : <p>Nothing was changed.</p>}
         {repair.kind === "not_fixed" && !/nothing was changed/i.test(repair.reason) ? <p className="mt-2 text-muted">{repair.reason}</p> : null}
       </Notice>
+      {keyHelps ? <OwnKey onUse={onRetry} action="Write it with my key" /> : null}
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-        {noKey ? null : <Button onClick={onRetry}>Try again</Button>}
+        {noKey ? null : (
+          <Button variant={keyHelps ? "secondary" : "primary"} onClick={onRetry}>
+            Try again
+          </Button>
+        )}
         <Button variant={noKey ? "secondary" : "quiet"} onClick={onClear}>
           Choose a different answer
         </Button>

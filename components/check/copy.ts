@@ -12,7 +12,7 @@ export const STAGES: { id: CheckStage; label: string }[] = [
   { id: "search", label: "Trying invented students" },
 ];
 
-type Problem = { title: string; next: string; /** The text needs changing, so trying again as it is won't help. */ aboutText?: true };
+export type Problem = { title: string; next: string; /** The text needs changing, so trying again as it is won't help. */ aboutText?: true };
 
 const PROBLEMS: Record<Failure["code"], Problem> = {
   TOO_LONG: {
@@ -37,7 +37,10 @@ const PROBLEMS: Record<Failure["code"], Problem> = {
     next: "The server has no AI key, so new rules can't be read. Use your own key below, or open an example.",
   },
   BAD_KEY: { title: "Your OpenRouter key didn't work.", next: "Check that it is complete and has credit left, or clear it to use ours." },
-  RATE_LIMITED: { title: "We've reached the limit on live checks.", next: "Try again later, use your own key below, or open an example." },
+  RATE_LIMITED: {
+    title: "Live checks have hit a limit for now.",
+    next: "Add your own OpenRouter key to keep going, try again later, or open a prepared example. Those need no AI to open.",
+  },
   BAD_AI_OUTPUT: { title: "The AI's answer didn't hold together, so we threw it away.", next: "Try again. It usually differs from run to run." },
   BAD_REQUEST: { title: "The server couldn't read that text.", next: "Paste it again as plain text.", aboutText: true },
   NETWORK: { title: "We couldn't reach the server.", next: "Check your connection, then try again." },
@@ -45,3 +48,20 @@ const PROBLEMS: Record<Failure["code"], Problem> = {
 };
 
 export const problemFor = (failure: Failure): Problem => PROBLEMS[failure.code];
+
+/** Failures that a visitor's own key gets past. */
+export const ownKeyHelps = (code: Failure["code"]): boolean =>
+  code === "RATE_LIMITED" || code === "NO_KEY" || code === "BAD_KEY";
+
+/** What /api/health already knows before anyone presses a button. Null while our own key works. */
+export function sharedKeyProblem(health: unknown): Problem | null {
+  if (typeof health !== "object" || health === null) return null;
+  const { keyPresent, limitReached } = health as { keyPresent?: unknown; limitReached?: unknown };
+  if (limitReached === true) {
+    return {
+      title: "Our free live checks are used up for now.",
+      next: "Add your own OpenRouter key to keep going, or open a prepared example. Those need no AI to open.",
+    };
+  }
+  return keyPresent === false ? PROBLEMS.NO_KEY : null;
+}

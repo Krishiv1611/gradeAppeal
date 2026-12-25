@@ -26,8 +26,8 @@ export function AnotherStudent({ finding, policy, text }: { finding: Finding; po
   const spans = result.spans.filter((span) => spanIsReal(text, span));
 
   return (
-    <section className="mt-10 border-t-2 border-ink pt-5" aria-labelledby="another">
-      <h2 id="another" className="text-xl leading-snug font-bold sm:text-2xl">
+    <section className="mt-8 rounded-2xl bg-lilac p-4 sm:p-8" aria-labelledby="another">
+      <h2 id="another" className="text-2xl leading-[1.15] font-extrabold sm:text-[2rem]">
         Change the student. Watch the mark.
       </h2>
       <div className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-[1fr_auto]">
@@ -94,7 +94,7 @@ function Control({
           {field.values.map((v) => (
             <label
               key={v.id}
-              className="flex min-h-11 cursor-pointer items-center rounded-[0.25rem] border-[1.5px] border-line px-3 has-checked:border-ink has-checked:bg-ink has-checked:font-semibold has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-action"
+              className="flex min-h-11 cursor-pointer items-center rounded-xl border-[1.5px] border-muted bg-paper px-4 has-checked:border-ink has-checked:bg-ink has-checked:font-semibold has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-action"
             >
               <input
                 type="radio"

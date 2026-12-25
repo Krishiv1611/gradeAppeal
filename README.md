@@ -18,7 +18,7 @@
 
 Those three marks come from the published rules of a real US public high school. We doubt anyone set out to reward skipping class. Two sentences did it when they met.
 
-A clash like that can sit unnoticed until a student has already been graded. **Paste your grading rules, and Grade Appeal looks for that student first.** It shows the exact words that cause the result, offers fixes, and shows who gains and who loses under each one. It tests the rules, not the students, so it needs no student data.
+A clash like that can sit unnoticed until a student has already been graded. **Paste your grading rules, or open a PDF, Word or text file, and Grade Appeal looks for that student first.** It shows the exact words that cause the result, offers fixes, and shows who gains and who loses under each one. It tests the rules, not the students, so it needs no student data.
 
 <p align="center"><img src="media/readme/demo.gif" width="340" alt="A 32-second recording on a phone screen: picking a student, moving to one more day late, comparing two fixes, choosing one, and seeing the gap close on every day."></p>
 <p align="center"><sub>32 seconds on the live site. This sample was prepared in advance and is not a live AI run. Code works out the marks and counts.</sub></p>
@@ -48,11 +48,11 @@ Full credit after a suspension may be deliberate. The result we ask about is the
 
 | Criterion | What we built | Check it yourself |
 |---|---|---|
-| **Innovation and creativity** | A policy is tested like software, on invented students. Its own worked example becomes an exam it has to pass. Every fix comes with a list of who pays for it | [Who pays](lib/engine/who-pays.ts), [self-exam](lib/ai/self-exam.ts) |
-| **Technical execution and complexity** | AI turns prose into a small typed language. Exact code searches it with fractions, never `eval`. A second engine, written separately, checks the first | [Engine](lib/engine), [second engine](eval/second-engine), [results](evidence/results/test-c.json) |
+| **Innovation and originality** | Grading rules are tested like software, on invented students. A policy's own worked example becomes an exam it has to pass. Every fix shows who pays for it | [Who pays](lib/engine/who-pays.ts), [self-exam](lib/ai/self-exam.ts) |
+| **Technical execution** | Prose becomes a small typed language, searched with exact fractions and never `eval`. A second engine, written separately, checks the calculation: 160,620 of 160,620 results agree | [Engine](lib/engine), [second engine](eval/second-engine), [results](evidence/results/test-c.json) |
+| **Real-world impact** | It starts from real published rules and ends with something a teacher can use: new wording, a change memo, a PDF report, or a note for students | [Sources](evidence/sources), [who it helps](#who-it-helps) |
 | **AI integration and responsible use** | AI reads, code decides, and the teacher chooses. Quotes that aren't in the text are rejected. We publish our misses | [Who does what](#who-does-what), [results](#results), [responsible use](#responsible-use) |
-| **Design and user experience** | One question at a time, built for a phone first. Yellow means only one thing: these exact words caused this result | [Live site](https://grade-appeal.vercel.app), [screens](#the-screens) |
-| **Presentation and real-world impact** | It starts from real published rules and ends with something a teacher can use: new wording, a change memo, a PDF report, or a note for students | [Sources](evidence/sources), [who it helps](#who-it-helps) |
+| **Design, user experience and presentation** | One question at a time, built for a phone first. Yellow means only one thing: these exact words caused this result | [Live site](https://grade-appeal.vercel.app), [screens](#the-screens) |
 
 ## Three published rules, two results each
 
@@ -150,7 +150,7 @@ flowchart TD
 
 A marking tool checks one answer. A policy ranks every student against every other, so closing a gap for one can quietly take marks from another. The app offers two fixes and runs the same 2,000 invented students through the old and the new rules, in your browser.
 
-For the handbook:
+Prepared handbook sample, counted in your browser:
 
 | Fix | Who pays |
 |---|---|
@@ -188,7 +188,7 @@ On most findings you can also change the student and watch the mark move. That r
 
 ## Results
 
-Every number here comes from a file in [`evidence/results/`](evidence/results/), misses included.
+Every number here comes from a file in [`evidence/results/`](evidence/results/), misses included. All runs are from 25 December 2026 (UTC).
 
 ### The calculation: 160,620 of 160,620
 
@@ -203,7 +203,7 @@ We wrote the engine twice, separately, from one contract, and ran both on 2,000 
 
 **This tests the calculation, not whether the AI reads a policy correctly.** It is the final run. Earlier runs found bugs on both sides, and we fixed them first. On 1,146 small policies, where all 720,609 possible students were tried, the search reported 822 of 825 problems. The other 3 were left out because the app shows three findings at most.
 
-### The method: one problem fewer than a plain question, and fewer false alarms
+### The method: all 10 clean policies left alone, 1 false alarm against 7
 
 We gave the same 40 made-up policies to Claude Sonnet 5.6 two ways: through this app's check, and as one direct question that listed the five kinds of problem to look for.
 
@@ -213,15 +213,15 @@ We gave the same 40 made-up policies to Claude Sonnet 5.6 two ways: through this
 | Reported, but not planted | **1** | 7 |
 | Planted problems found | 29 of 30 | **30 of 30** |
 
-Four of the plain question's seven were a real problem given a second label, so the clean policies are the fairer comparison. This is one run, on policies written by templates, and we had tried ten of them on this model before. Everything both sides said is in [`versus-plain.json`](evidence/results/versus-plain.json).
+The plain question found one problem more. Four of its seven false alarms were a real problem given a second label, so the clean policies are the fairer comparison. This is one run, on policies written by templates, and we had tried ten of them on this model before. Claude Code, which ran it, also reported using Claude Haiku 5.5 for some of the work. 54 of the run's 255 calls failed or were dropped; we didn't record how many were spare calls, which the app drops on purpose. Everything both sides said is in [`versus-plain.json`](evidence/results/versus-plain.json).
 
-### The live site's model: no score yet
+### The live model: an unfinished trial
 
-The site uses DeepSeek V4.1 Flash, not Sonnet, and there the same test is unfinished. We stopped the first try early because of its cost. In the second, our spending cap cut 14 of the 40 checks short, and 16 more could not be searched in full. Of the checks that finished, it did well on "worse conduct, higher mark" (7 of 8) and found none of the "better work, lower grade" or "one student, two grades" problems. It is a trial run, not a score, and it is published as it is in [`test-b.partial.json`](evidence/results/test-b.partial.json).
+The site runs DeepSeek V4.1 Flash, not Sonnet. We started the same test on it twice, and cost cut both runs short, so **this is not a score**. In the second run, our spending cap stopped 14 of the 40 checks, and 16 more could not be searched in full. Of the 10 that ran to the end, 7 found the planted problem, all "worse conduct, higher mark", and 3 missed it. In all it found 8 of 30. There were no false alarms, but none of the 10 clean policies ran to the end. The file is [`test-b.partial.json`](evidence/results/test-b.partial.json).
 
 ### Why not just ask a chatbot?
 
-You can, and it is good at *finding* these problems. Grade Appeal adds what comes next: it runs the same students through the old and new rules, shows who gains and who loses, does the sums exactly, and rejects quotes that aren't in the policy. We have not measured how well a chatbot does those things.
+Grade Appeal runs the same students through the old and new rules, shows who gains and who loses, does the sums with exact fractions, and rejects any quote that isn't in the policy word for word. A chatbot is good at finding these problems too. We have not measured how well one does the rest.
 
 ## Limits
 

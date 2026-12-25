@@ -13,7 +13,7 @@
  * that hit a spending or rate limit, is partial and goes to test-a.partial.json.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { AiError, MODEL, Session } from "../lib/ai/client";
+import { AiError, Session } from "../lib/ai/client";
 import { askRules } from "../lib/ai/self-exam";
 import { prepare } from "../lib/ai/spans";
 import { compareAnswers } from "./compare-answers";
@@ -41,7 +41,7 @@ type Row = {
   label?: "";
 };
 
-const { transport, spent } = meterOrExit("A");
+const { transport, spent, models } = meterOrExit("A");
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : undefined;
 const FULL = "evidence/results/test-a.json";
 
@@ -62,7 +62,7 @@ if (!schools.length) {
 }
 
 async function main() {
-console.log(`Test A. ${schools.length} policies, ${rejected.length} not usable. Model ${MODEL}.`);
+console.log(`Test A. ${schools.length} policies, ${rejected.length} not usable.`);
 const rows: Row[] = [];
 let calls = 0;
 for (const s of schools) {
@@ -109,7 +109,7 @@ mkdirSync("evidence/results", { recursive: true });
 writeFileSync(OUT, JSON.stringify({
   test: "A",
   what: "Real policies with a worked example. The example was hidden, the answer worked out from the remaining rules and compared with the school's.",
-  command: "npx tsx eval/test-a.ts", model: MODEL, at: new Date().toISOString(),
+  command: "npx tsx eval/test-a.ts", model: models().join(", ") || "none answered", at: new Date().toISOString(),
   usd: Number(spent().toFixed(4)),
   ...(only || limited ? { partial: only ? `Only ${only} was run.` : "A spending or rate limit stopped some calls." } : {}),
   summary, labels: LABELS, howToLabel: "Read the policy at sourceUrl, then fill in `label` on every case that has one. Publish all three counts.",

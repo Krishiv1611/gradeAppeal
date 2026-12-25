@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": ["node_modules", "eval", "**/*.test.ts", "lib/ai/live.ts", "lib/ai/record.ts", "evidence/samples/build.ts"]
+}

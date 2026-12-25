@@ -146,7 +146,8 @@ export function whoPays(before: Policy, after: Policy, options: Options = {}): W
       const c = change(r);
       if (c.n !== 0 && (!best || cmp(c, best) > 0)) best = c;
     }
-    return best && cmp(best, { n: 0, d: 1, b: null }) > 0 ? format(best) : null;
+    if (!best || cmp(best, { n: 0, d: 1, b: null }) <= 0) return null;
+    return format(best) === "0" ? "less than 0.01" : format(best);
   };
 
   const size = (r: Row) => (bothMarks(r) ? Math.abs(toNumber(r.is.value) - toNumber(r.was.value)) : Infinity);

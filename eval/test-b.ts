@@ -18,7 +18,6 @@
  * Needs an AI key. Without one: a message, exit 2, nothing written.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { MODEL } from "../lib/ai/client";
 import { meterOrExit } from "./needs-key";
 import { render } from "./hidden/render";
 import { RULES } from "./hidden/rules";
@@ -29,13 +28,13 @@ import { check, repair } from "./run-check";
 const option = (name: string) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? undefined : process.argv[i + 1]; };
 
 async function main() {
-  const { transport, spent } = meterOrExit("B");
+  const { transport, spent, models } = meterOrExit("B");
   const only = option("only");
   const withFixes = !process.argv.includes("--no-fixes");
   const cases = RULES.map(render).filter((c) => !only || c.rule.id === only);
   if (!cases.length) throw new Error(`No hidden rule is called ${only}`);
   const atOnce = Math.max(1, Number(option("at-once") ?? 4) || 4);
-  console.log(`Test B. ${cases.length} hidden rules, ${atOnce} at a time. Model ${MODEL}.`);
+  console.log(`Test B. ${cases.length} hidden rules, ${atOnce} at a time.`);
 
   const rows: (Row & { fixes: Fix[] })[] = [];
   const queue = [...cases];
@@ -102,7 +101,7 @@ async function main() {
     what: "Hidden formulas with known problems, turned into prose and given to the app's own check. Then both ways to fix each reported problem, and who changed.",
     prose: "Written by templates, not by an AI. The earlier measurement in the plan used syllabuses written by a different AI, with scripts that are not in this repo. The two are different tests.",
     scoring: "By kind of problem per rule. A finding that the two AI readings disagreed on is not counted, because the app does not show it as fact.",
-    command: "npx tsx eval/test-b.ts", usd: Number(spent().toFixed(4)), model: MODEL, at: new Date().toISOString(),
+    command: "npx tsx eval/test-b.ts", usd: Number(spent().toFixed(4)), model: models().join(", ") || "none answered", at: new Date().toISOString(),
     ...(partial ? { partial: `${only ? `Only ${only} was run.` : "All rules were checked."}${withFixes ? "" : " No fixes were run."}${limited ? " A spending or rate limit stopped some calls." : ""}` } : {}),
     summary, cases: rows,
   }, null, 2) + "\n");

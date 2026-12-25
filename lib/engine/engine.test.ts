@@ -308,6 +308,22 @@ describe("not_accepted", () => {
     expect(on(2)).toEqual(["50", "70", "100"]);
     expect(on(3)).toEqual(["Not accepted", "70", "100"]);
   });
+  it("neither passes nor fails, whatever the pass rule says", () => {
+    const skipped = is("unexcused_absence");
+    const p = (result: Expr, passed = skipped as ReturnType<typeof is>) => policy([percent("hw", "Homework"), attendance], [{ id: "r", label: "r", because: [], result, passed }]);
+    expect(searchPolicy(p(no)).findings).toEqual([]);
+    expect(searchPolicy(p(no, cmpc("eq", ref("hw"), c(80)))).findings).toEqual([]);
+    expect(searchPolicy(p(when(is("present"), c(0.5), no))).findings).toEqual([]); // refused is worse than a failing mark
+    const r = evaluateReading(p(no), p(no).readings[0], { hw: 1, status: "unexcused_absence" });
+    expect(r.kind).toBe("not_accepted");
+    expect(r.kind === "not_accepted" && r.steps).toEqual(["The work is not accepted, so there is no mark"]);
+  });
+  it("counts as refused in whoPays although two readings have different pass rules", () => {
+    const two = (result: Expr) => policy([percent("hw", "Homework")], [0, 200].map((mark) => ({ id: `r${mark}`, label: `r${mark}`, because: [], result, passed: cmpc("gte", ref("hw"), c(mark)) })));
+    const old = two(c(65));
+    old.readings[1].passed = old.readings[0].passed;
+    expect(whoPays(old, two(no))).toMatchObject({ students: 101, lose: 101, nowRefused: 101, notCompared: 0 });
+  });
   it("is a real difference in conduct, even against a zero", () => {
     const [f] = searchPolicy(handbook(c(0), no)).findings;
     expect(f.type).toBe("CONDUCT");

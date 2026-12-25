@@ -3,7 +3,7 @@ import type { Cond, Expr, Field, Reading, Student } from "../contract";
 import {
   compileCond, compileExpr, type Binding, type Compiler, type CondFn, type ExprFn, type Point,
 } from "./evaluate";
-import { add, cmp, fromNumber, inverse, mul, round, sub, toNumber, isUndecided, type Q, type Undecided } from "./fraction";
+import { add, cmp, fromNumber, inverse, mul, round, sub, toNumber, isRefused, isUndecided, type Q, type Undecided } from "./fraction";
 
 const MAX_GRID = 100_001;
 
@@ -113,7 +113,8 @@ export class Runner {
 
   private run(x: Point): Result {
     const value = this.fn(x);
-    if (!this.passFn || isUndecided(value)) return { value, pass: 0 };
+    // Refused work is no mark at all, so it neither passes nor fails.
+    if (!this.passFn || isUndecided(value) || isRefused(value)) return { value, pass: 0 };
     this.box.value = value;
     const p = this.passFn(x);
     return { value, pass: p === 1 ? 1 : p === 0 ? 2 : 3 };

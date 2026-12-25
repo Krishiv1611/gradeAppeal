@@ -49,5 +49,7 @@ Then, for each kind of problem it reports that can be fixed two ways, both real 
 - **Shows:** that the arithmetic and the findings don't depend on one piece of code.
 - **Doesn't show:** that the AI reads a policy correctly. No AI is involved. It also can't catch a mistake that both engines make, such as a shared misreading of the contract.
 - Where the contract is silent (gaps inside and/or, rounding below zero, refused work whose pass rule has a gap), a difference is listed as `unwritten_rule`, not hidden.
+- The clean result is the state after fixes. Earlier runs of this test found a bug in how the first engine compared refused work, and wrong or too strict checks in the second. Both were corrected from the contract, then everything was run again.
+- "Problems the search missed" can be above zero without a bug: the search returns at most three findings, so a fourth kind of problem can be crowded out. `missedWithRoom` counts the misses that have no such excuse.
 - The same seed gives the same policies: `--seed`, `--policies` and `--students` change the run.
 - It exits with code 1 if the engines disagree, a finding isn't confirmed, or a search wrongly claims to be exhaustive.

@@ -381,7 +381,7 @@ export function explain(fields: Field[], reading: Reading, student: Student): Ex
   else if (r.lines.length === 0 || !/[=≈]|^The (low|high)|rounded/.test(steps[steps.length - 1])) steps.push(`The result is ${format(r.v)}`);
   out.spans = uniqueSpans(r.spans.length ? r.spans : w.situation.length ? w.situation : w.notTaken);
 
-  if (reading.passed) {
+  if (reading.passed && !isRefused(r.v)) {
     w.result = r.v;
     const p = walkCond(reading.passed, w);
     if (typeof p.v === "boolean") {

@@ -157,6 +157,8 @@ export function bruteForce(p: Policy): Exists {
 export function printedMatches(printed: string, a: Answer): boolean {
   if (a.kind === "not_accepted") return /^not accepted$/i.test(printed.trim());
   if (a.kind !== "value") return false;
+  const under = /^less than (\d+(?:\.\d+)?)$/i.exec(printed.trim());
+  if (under) return a.value.p > 0n && compare(a.value, fromNumber(Number(under[1]))) < 0;
   const word = /\b(pass|fail)/i.exec(printed)?.[1].toLowerCase();
   if (word && a.passed !== (word === "pass")) return false;
   const m = /-?\d+(?:\.\d+)?/.exec(printed.replace(/\u2212/g, "-"));
@@ -271,7 +273,7 @@ export function checkStep(line: string): StepCheck {
   const values = inputs.map(read);
   const exact = work(values);
   if (compare(exact, said) === 0) return "right";
-  if (decimals(right) && compare(exact, minus(said, slack)) > 0 && compare(exact, plus(said, slack)) < 0) return "right";
+  if ((about || decimals(right)) && compare(exact, minus(said, slack)) > 0 && compare(exact, plus(said, slack)) < 0) return "right";
 
   // Try every input with two or more decimals one unit lower and higher. Is the printed result in between?
   let options: Q[][] = [[]];

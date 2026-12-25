@@ -11,8 +11,8 @@
 
 | File | Written by |
 |---|---|
-| `test-a.json` | `npx tsx eval/test-a.ts` |
-| `test-b.json` | `npx tsx eval/test-b.ts` |
+| `test-a.json` | `npx tsx eval/test-a.ts --claude-code` |
+| `test-b.json` | `npx tsx eval/test-b.ts`. Not finished yet, so there is only `test-b.partial.json` |
 | `versus-plain.json` | `npx tsx eval/versus-plain.ts` |
 | `injection.json` | `npx tsx eval/injection.ts` |
 | `test-c.json` | `npx tsx eval/test-c.ts` |

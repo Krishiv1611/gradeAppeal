@@ -4,7 +4,7 @@ Run every command from the repo root. Each test writes one JSON file in `evidenc
 
 | | Command | Needs a key |
 |---|---|---|
-| A | `npx tsx eval/test-a.ts` | yes |
+| A | `npx tsx eval/test-a.ts` | yes, or add `--claude-code` to use a Claude Code sign-in |
 | B | `npx tsx eval/test-b.ts` | yes |
 | C | `npx tsx eval/test-c.ts` | no |
 | C again, with another seed | `npx tsx eval/test-c.ts --seed 101 --out <file>` | no |
@@ -13,10 +13,10 @@ Run every command from the repo root. Each test writes one JSON file in `evidenc
 | B, one model two ways | `npx tsx eval/versus-plain.ts` | no, it uses a Claude Code sign-in |
 | Hidden commands: does a command to the AI inside a policy stop the check? | `npx tsx eval/injection.ts` | no, it uses a Claude Code sign-in |
 
-The key is `ANTHROPIC_API_KEY` or `OPENROUTER_API_KEY`, in `.env.local`. Without one, A and B say so, exit with code 2 and write nothing. With one, they cost money: each call prints its cost, and the run stops at `--max-usd` (0.50 unless you say otherwise).
+The key is `ANTHROPIC_API_KEY` or `OPENROUTER_API_KEY`, in `.env.local`. Without one (or, for A, `--claude-code`), A and B say so, exit with code 2 and write nothing. With one, they cost money: each call prints its cost, and the run stops at `--max-usd` (0.50 unless you say otherwise).
 The tests of the tests are part of `npm test`.
 
-A partial run (`--only`, `--no-fixes`, one stopped by a spending or rate limit, or a test C smaller than 2,000 policies of 60 students) goes to `*.partial.json`. Never publish a number from one.
+A partial run (`--only`, `--no-fixes`, one stopped by a spending or rate limit, or a test C smaller than 2,000 policies of 60 students) goes to `*.partial.json`. Never give one as a score. If you mention one, say that it is unfinished.
 
 ## A: the schools' own answers
 

@@ -2,7 +2,7 @@
  * Which model reads the rules. One constant, or AI_MODEL in the environment.
  * Ids are OpenRouter's. eval/final-setup.ts tests exactly this setup.
  */
-export const DEFAULT_MODEL = "mistralai/mistral-5-flash";
+export const DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1214";
 
 
 /** Asked once per call, only when the model above is down, too slow or unusable twice. */

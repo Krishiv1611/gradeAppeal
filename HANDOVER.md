@@ -13,7 +13,7 @@ Live site: https://grade-appeal.vercel.app. Every push to `main` deploys it.
 - Test C: two separately written engines agreed on all 160,620 results. This tests the calculation, not whether the AI reads a policy correctly.
 - 506 unit tests pass and the types check.
 
-**The AI model is Mistral 5 Flash, with Amazon Ergo as backup**, both through OpenRouter. The settings are in `lib/ai/models.ts`.
+**The AI model is DeepSeek V4.1 Flash on its host's fast tier, with Amazon Ergo as backup**, both through OpenRouter. The settings are in `lib/ai/models.ts`.
 
 Live fixes failed on DeepSeek in 6 of 6 tries before 12:00. Two causes, both fixed:
 
@@ -35,7 +35,7 @@ Visitors can also use their own OpenRouter key, under **Paste my own**.
 
 ### 1. Check the live site (5 min)
 
-1. Open https://grade-appeal.vercel.app/api/health. It should say `"ok": true` and name Mistral 5 Flash. If it names another model, the latest commit isn't live yet, or `AI_MODEL` is set in Vercel.
+1. Open https://grade-appeal.vercel.app/api/health. It should say `"ok": true` and name DeepSeek V4.1 Flash. If it names another model, the latest commit isn't live yet, or `AI_MODEL` is set in Vercel.
 2. On a phone, open **Paste my own** and press each of the three example buttons.
 
 | Button | Should find |
@@ -48,7 +48,7 @@ Visitors can also use their own OpenRouter key, under **Paste my own**.
 
 If a button keeps failing, delete its entry in `components/check/live-examples.ts`.
 
-**To switch models:** set `AI_MODEL` to `deepseek/deepseek-v4.1-flash-1214` in Vercel and redeploy. No code change is needed. Then change the name in `README.md` and `media/devpost.md`.
+**To switch models:** set `AI_MODEL` to `mistralai/mistral-5-flash` in Vercel and redeploy. No code change is needed. Then change the name in `README.md` and `media/devpost.md`.
 
 ### 2. Test the AI (20 min, needs the key)
 

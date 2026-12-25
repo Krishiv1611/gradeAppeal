@@ -1,0 +1,556 @@
+/* ---------- The two voices ---------- */
+
+.ga-policy-words {
+  font-family: var(--font-policy);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.ga-policy-words[data-size="large"] {
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  line-height: 1.6;
+}
+
+.ga-policy-text {
+  position: relative;
+  max-height: var(--policy-height, 70dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-policy);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- The highlighter ---------- */
+
+/*
+  Two flat layers: an ink underline over yellow. The pads at each end are
+  shadows, so they take no space and lines never re-wrap. While drawing, the
+  marks are "sliced": the browser treats all lines as one long strip, so the
+  stroke runs along line one, then line two, like a real pen.
+*/
+.ga-mark {
+  padding-block: 0 0.14em;
+  border-radius: 0.1em;
+  color: var(--ink);
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 0;
+  background-size: 100% 2px, 100% 100%;
+  box-shadow: 0.14em 0 0 var(--mark), -0.14em 0 0 var(--mark);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: ga-draw 620ms cubic-bezier(0.45, 0.05, 0.25, 1) var(--mark-delay, 120ms) backwards;
+}
+.ga-mark-overlap {
+  text-decoration: underline 2px var(--ink);
+  text-underline-offset: 0.1em;
+  text-decoration-skip-ink: none;
+}
+@keyframes ga-draw {
+  from {
+    background-size: 0 2px, 0 100%;
+    box-shadow: none;
+    -webkit-box-decoration-break: slice;
+    box-decoration-break: slice;
+  }
+  99% {
+    box-shadow: none;
+    -webkit-box-decoration-break: slice;
+    box-decoration-break: slice;
+  }
+}
+
+/* The tag is CSS content: seen and spoken, but never part of the quoted words. */
+.ga-tag::before {
+  content: attr(data-tag);
+  margin-inline: 0 0.4em;
+  padding: 0.12em 0.42em 0.14em;
+  border-radius: 0.15em;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-app);
+  font-size: 0.72em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: 0.08em;
+}
+/* Spoken as "A: these words", where the browser supports alternative text. */
+.ga-tag[data-tag="A"]::before {
+  content: "A" / "A: ";
+}
+.ga-tag[data-tag="B"]::before {
+  content: "B" / "B: ";
+}
+.ga-tag[data-tag="C"]::before {
+  content: "C" / "C: ";
+}
+
+/* ---------- The homework sheet ---------- */
+
+.ga-sheet {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 7.5rem;
+  vertical-align: top;
+}
+.ga-sheet[data-size="sm"] {
+  width: 3.5rem;
+}
+.ga-sheet[data-size="lg"] {
+  width: clamp(10rem, 24vw, 15rem);
+}
+.ga-sheet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ga-sheet path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ga-sheet .ga-sheet-paper {
+  fill: var(--paper);
+  stroke-width: 1.5px;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+}
+.ga-sheet .ga-sheet-rule {
+  stroke: var(--line);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.ga-sheet .ga-sheet-name {
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.ga-sheet-label {
+  fill: var(--muted);
+  font-family: var(--font-app);
+  font-size: 7.5px;
+}
+.ga-sheet .ga-sheet-work {
+  stroke: var(--action);
+  stroke-width: 1.5;
+}
+.ga-sheet .ga-sheet-tick {
+  stroke-width: 2.4;
+}
+.ga-sheet .ga-sheet-box {
+  fill: var(--paper);
+  stroke-width: 1.5px;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+}
+.ga-sheet .ga-sheet-box[data-filled="true"] {
+  fill: var(--ink);
+}
+.ga-sheet-mark {
+  fill: var(--paper);
+  font-family: var(--font-app);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ga-sheet-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.ga-sheet-tag::before {
+  display: block;
+  margin: 0;
+  padding: 0.3em 0.5em;
+  border-radius: 0;
+  font-size: 0.75rem;
+}
+.ga-sheet[data-size="lg"] .ga-sheet-tag::before {
+  font-size: 0.9375rem;
+}
+
+/* ---------- Results ---------- */
+
+.ga-grade {
+  display: inline-block;
+  font-family: var(--font-app);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "case";
+  white-space: nowrap;
+  min-width: 2ch;
+}
+.ga-grade[data-size="side"] {
+  font-size: 3.5rem;
+}
+.ga-grade[data-size="hero"] {
+  min-width: 3ch;
+  text-align: right;
+  font-size: clamp(4rem, 2.2rem + 8vw, 7.5rem);
+  letter-spacing: -0.02em;
+}
+.ga-grade[data-tone="muted"] {
+  color: var(--muted);
+}
+.ga-grade > span {
+  display: inline-block;
+}
+.ga-grade-land {
+  animation: ga-land 320ms var(--ease-out);
+}
+@keyframes ga-land {
+  from {
+    opacity: 0;
+    transform: translateY(-0.12em);
+  }
+}
+
+.ga-cover {
+  position: relative;
+  display: inline-block;
+}
+.ga-cover-result {
+  display: inline-block;
+}
+.ga-cover[data-covered="true"] .ga-cover-result {
+  visibility: hidden;
+}
+.ga-cover-strip {
+  position: absolute;
+  inset: -0.25rem -0.75rem -0.25rem -2px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper)
+    repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, transparent 1.5px 7px);
+  transform-origin: 0 100%;
+}
+.ga-cover[data-covered="false"] .ga-cover-strip {
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(112%, -0.5rem) rotate(5deg);
+  transition:
+    transform 640ms cubic-bezier(0.55, 0, 0.2, 1),
+    opacity 160ms linear 480ms,
+    visibility 0s 640ms;
+}
+
+/* ---------- Actions ---------- */
+
+.ga-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid transparent;
+  border-radius: 0.25rem;
+  font-family: var(--font-app);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.ga-button[data-full="true"] {
+  width: 100%;
+}
+.ga-button[data-variant="primary"] {
+  background: var(--action);
+  color: var(--paper);
+}
+.ga-button[data-variant="secondary"] {
+  border-color: var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+.ga-button[data-variant="quiet"] {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  color: var(--action);
+  text-decoration: underline 1.5px;
+  text-underline-offset: 0.25em;
+}
+@media (hover: hover) {
+  .ga-button[data-variant="primary"]:hover:not(:disabled) {
+    background: var(--action-deep);
+  }
+  .ga-button[data-variant="secondary"]:hover:not(:disabled, [aria-pressed="true"]) {
+    border-color: var(--action);
+    color: var(--action);
+  }
+  .ga-button[data-variant="quiet"]:hover:not(:disabled) {
+    color: var(--action-deep);
+    text-decoration-thickness: 2.5px;
+  }
+}
+.ga-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.ga-button:disabled {
+  cursor: not-allowed;
+}
+.ga-button[data-variant]:disabled {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--muted);
+}
+.ga-button[data-variant="quiet"]:disabled {
+  border-color: transparent;
+  text-decoration: none;
+}
+
+.ga-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.75rem;
+}
+.ga-choice {
+  padding-inline: 0.75rem;
+}
+.ga-button.ga-choice[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ga-copy {
+  display: inline-grid;
+}
+.ga-copy > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.ga-copy > span[data-shown="true"] {
+  visibility: visible;
+}
+.ga-copy-help {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Disclosure ---------- */
+
+.ga-disclosure {
+  border-block: 1px solid var(--line);
+}
+.ga-disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding-block: 0.625rem;
+  font-weight: 600;
+  list-style: none;
+}
+.ga-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+.ga-disclosure svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 180ms var(--ease-out);
+}
+.ga-disclosure[open] svg {
+  transform: rotate(180deg);
+}
+.ga-disclosure-body {
+  padding-block: 0.25rem 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Steps ---------- */
+
+.ga-steps {
+  display: grid;
+  gap: 0.875rem;
+}
+.ga-steps li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.75rem;
+  color: var(--muted);
+}
+.ga-steps li[data-state="active"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ga-steps li[data-state="done"] {
+  color: var(--ink);
+}
+.ga-steps svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ga-steps li[data-state="done"] circle {
+  stroke: none;
+}
+.ga-steps li[data-state="done"] path {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.ga-steps .ga-step-progress {
+  stroke: var(--action);
+  stroke-width: 2.5;
+  stroke-dasharray: 28 72;
+  transform-origin: 50% 50%;
+  animation: ga-turn 1.1s linear infinite;
+}
+@keyframes ga-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ---------- Notices and labels ---------- */
+
+.ga-notice {
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+.ga-notice[data-tone="problem"] {
+  padding: 1rem 1.125rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.25rem;
+}
+.ga-notice-title {
+  margin-bottom: 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ga-provenance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.ga-provenance .ga-button {
+  font-size: 0.875rem;
+}
+
+/* ---------- Header ---------- */
+
+.ga-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+.ga-wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.ga-skip {
+  position: absolute;
+  z-index: 10;
+  left: 1rem;
+  top: 0.5rem;
+  padding: 0.625rem 1rem;
+  background: var(--paper);
+  color: var(--action);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.ga-skip:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ---------- Reduced motion: go straight to the end state ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-mark,
+  .ga-grade-land,
+  .ga-steps .ga-step-progress {
+    animation: none;
+  }
+  .ga-cover[data-covered="false"] .ga-cover-strip,
+  .ga-disclosure svg {
+    transition: none;
+  }
+}
+
+/* ---------- Forced colours: shape carries every meaning ---------- */
+
+@media (forced-colors: active) {
+  .ga-mark {
+    border-bottom: 2px solid MarkText;
+    background-image: none;
+    background-color: Mark;
+    color: MarkText;
+  }
+  .ga-tag::before {
+    outline: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .ga-sheet path,
+  .ga-steps svg * {
+    stroke: CanvasText;
+  }
+  .ga-sheet .ga-sheet-paper,
+  .ga-sheet .ga-sheet-box {
+    fill: Canvas;
+  }
+  .ga-sheet .ga-sheet-box[data-filled="true"] {
+    fill: CanvasText;
+  }
+  .ga-sheet-mark {
+    fill: Canvas;
+  }
+  .ga-cover-strip {
+    background: CanvasText;
+  }
+  .ga-button[data-variant="primary"],
+  .ga-button.ga-choice[aria-pressed="true"] {
+    border-color: ButtonText;
+  }
+  .ga-button.ga-choice[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .ga-button[data-variant="quiet"] {
+    border: 0;
+  }
+  .ga-button:disabled {
+    color: GrayText;
+  }
+}

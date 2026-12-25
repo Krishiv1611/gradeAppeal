@@ -1,26 +1,82 @@
 @import "tailwindcss";
+@import "../components/ui/ui.css" layer(components);
 
+/*
+  Tokens. Yellow (--mark) means one thing: "these exact words cause this
+  result". Never use it for buttons, badges, backgrounds or decoration.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --ink: #15161a; /* 18.1:1 on paper, 14.2:1 on mark */
+  --paper: #ffffff;
+  --mark: #ffe45c;
+  --action: #1c3f94; /* 9.7:1 on paper */
+  --action-deep: #142f70;
+  --line: #d5d8de;
+  --muted: #555b67; /* 6.8:1 on paper */
+
+  --font-policy: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-app: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-mark: var(--mark);
+  --color-action: var(--action);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --font-policy: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-app: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-app);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--action);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #cfdaf6;
+    color: var(--ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}

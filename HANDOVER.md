@@ -24,7 +24,7 @@ The three example buttons and both fixes, on the live site after that:
 
 | Setup | Passed | Checks | Fixes |
 |---|---|---|---|
-| Mistral 5 Flash | 5 of 5, one round | 13 to 23 s | 27 and 48 s |
+| Mistral 5 Flash | 9 of 10, two rounds. It once missed "Two meanings" | 13 to 23 s | 25 to 48 s |
 | DeepSeek V4.1 Flash, fast tier | 10 of 10, two rounds | 6 to 11 s | 8 to 18 s |
 
 These are the texts the prompts were developed on, so this is not an accuracy result. To rerun it, with no key needed: `npx tsx eval/live-site.ts`.

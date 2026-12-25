@@ -20,9 +20,9 @@ No login, no key.
 
 ---
 
-Those three marks come from the published rules of a real US public high school. We doubt anyone set out to reward skipping class. Two sentences did it when they met, and a clash like that can sit unnoticed until a student has been graded.
+**The problem.** Those three marks come from the published rules of a real US public high school. We doubt anyone set out to reward skipping class. Two sentences did it when they met, and a clash like that can sit unnoticed until a student has been graded.
 
-**Paste your grading rules, or open a photo, PDF, Word or text file, and Grade Appeal looks for that student before anyone is graded.** It shows the exact words that cause the result, offers fixes, and shows who gains and who loses under each one. It tests the rules, not the students, so it needs no student data.
+**What it does. Paste your grading rules, or open a photo, PDF, Word or text file, and Grade Appeal looks for that student before anyone is graded.** It shows the exact words that cause the result, offers fixes, and shows who gains and who loses under each one. It tests the rules, not the students, so it needs no student data.
 
 <p align="center"><img src="media/readme/demo.gif" width="340" alt="A recording of the site on a phone screen: the same homework gets different marks, two fixes are compared, and one is chosen."></p>
 <p align="center"><sub>Recorded on the site. This sample was prepared in advance and is not a live AI run. Code works out the marks and counts.</sub></p>
@@ -51,13 +51,24 @@ Full credit after a suspension may be deliberate. The result we ask about is the
 
 **Five more minutes in a terminal, still with no key:** `npm ci`, then `npm test`, then `npx tsx eval/test-c.ts`, where two separate engines check each other 160,620 times.
 
-| Criterion | What we built. Each link is the proof |
+### The judging criteria, question by question
+
+| The question | Our answer, with the proof |
 |---|---|
-| **Innovation and originality** | Grading rules are tested like software, on [students who don't exist](lib/engine/search.ts). A policy's own worked example becomes [an exam it has to pass](lib/ai/self-exam.ts). Every fix shows [who pays for it](lib/engine/who-pays.ts) |
-| **Technical execution** | Prose becomes [a small typed language](lib/contract/index.ts), worked out in [exact fractions](lib/engine/fraction.ts) and never with `eval`. [A second engine](eval/second-engine), written separately, gave the same result [160,620 times out of 160,620](evidence/results/test-c.json) |
-| **Real-world impact** | It starts from [real published rules](evidence/sources) and was tried on [20 published policies](evidence/results/test-a.json). It ends with [something a teacher can use](#who-it-helps): new wording, a change memo, a PDF report or a note for students |
-| **AI integration and responsible use** | [AI reads, code decides, the teacher chooses](#who-does-what). [Quotes that aren't in the text are rejected](lib/ai/spans.ts). [Commands hidden in 12 test policies](evidence/results/injection.json) didn't stop the check. [We publish our misses](#results) |
-| **Design, user experience and presentation** | [One question at a time](https://grade-appeal.vercel.app), [built for phones](#the-screens). [Yellow means one thing](https://grade-appeal.vercel.app/check?sample=handbook): these exact words caused this result. [A playground](https://grade-appeal.vercel.app/play) lets you change the rules |
+| **Innovation & Creativity** · 30 points | |
+| Is it original, creative and unique? | It tests grading rules like software, on [students who don't exist](lib/engine/search.ts). A policy's own worked example becomes [an exam it has to pass](lib/ai/self-exam.ts). Every fix shows [who pays for it](#who-pays-for-the-fix). The work that came before us is [credited](#related-work) |
+| Does it solve a real problem in a fresh way? | It starts from [a real handbook](evidence/sources/handbook.md) where skipping class can beat coming to class. Marking tools check students. This checks the rules, before anyone is graded |
+| **Technical Execution & Complexity** · 30 points | |
+| Is the code functional, well-structured and robust? | [Typed contract, engine, AI and screens](#run-it) are kept apart, with over 500 tests on every push. Two engines, written separately, gave [the same 813,540 results](#what-we-measured). If a fix fails its re-check, nothing is changed |
+| How well does it use APIs, frameworks and algorithms? | AI turns prose into [a small typed language](lib/contract/index.ts) under a strict schema. [Quotes that aren't in the text are rejected](lib/ai/spans.ts). Code searches with [exact fractions](lib/engine/fraction.ts), in a Web Worker, and never runs what the AI wrote. There is no database on purpose, so our server stores nothing you paste |
+| **Design & User Experience** · 20 points | |
+| Is it intuitive, responsive and appealing? | [One question, one tap](https://grade-appeal.vercel.app), [on a phone or a laptop](#the-screens). Yellow means one thing: these exact words caused this result |
+| Is the journey seamless from start to finish? | Paste or open a file, see the clash, choose who pays, copy the new wording. No login and no key. [A playground](https://grade-appeal.vercel.app/play) lets you change the rules yourself |
+| **Presentation & Impact** · 20 points | |
+| Are the problem, solution and impact clear? | The problem is the first screen: same homework, three marks. [Who it helps](#who-it-helps) and [what it can't do](#limits) are written down, and [we publish our misses](#results) |
+| Is it deployable and practical? | [It is live](https://grade-appeal.vercel.app), and [five steps](#run-it) put your own copy on Vercel. It ends in something to use: corrected wording, a change memo, a PDF report or a polite question for a teacher |
+
+**Responsible AI:** [AI reads, code decides, the teacher chooses](#who-does-what). [Commands hidden in 12 test policies](evidence/results/injection.json) didn't stop the check, and [no student data is needed](#responsible-use).
 
 ## Three published rules, two results each
 

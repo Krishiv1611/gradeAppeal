@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Button, ChoiceButtons, Disclosure, Notice } from "@/components/ui";
+import { Button, ChoiceButtons, CopyButton, Disclosure, Notice } from "@/components/ui";
 import type { Choice, Finding, Wish } from "@/lib/contract";
 import { NotChecked, WhatWeTried } from "./coverage";
 import { Fixed } from "./fixed";
@@ -9,6 +9,7 @@ import { answeredChoice, chosenFix, correctedRules, isSoft, notChecked, repairKe
 import { RepairProgress } from "./repair-panel";
 import { AddItUp, Sides } from "./sides";
 import { TradeOff } from "./trade-off";
+import { noteForStudents } from "./words";
 
 export function FindingView({
   state,
@@ -69,8 +70,13 @@ export function FindingView({
         </h1>
         <p className="mt-4 text-muted">{shortHeadline(finding)}</p>
         <p className="mt-4">We&rsquo;ll remember that on this device and won&rsquo;t raise it again.</p>
-        <div className="mt-5">
-          <Button variant="secondary" onClick={onBringBack}>
+        <div className="mt-5 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
+          {finding.type === "CONDUCT" || finding.type === "DROP" ? (
+            <div>
+              <CopyButton text={noteForStudents(finding)} label="Copy a note for students" variant="secondary" />
+            </div>
+          ) : null}
+          <Button variant="quiet" onClick={onBringBack}>
             Ask me again
           </Button>
         </div>
@@ -91,6 +97,7 @@ export function FindingView({
           pays={state.counts[fix.key]}
           corrected={corrected}
           freshReader={freshReader}
+          unchecked={notChecked(state)}
         />
         <div className="mt-8 border-t border-line pt-6">{next}</div>
         <div className="mt-2 max-sm:text-center">
@@ -129,7 +136,7 @@ export function FindingView({
       {!finding.agreed ? (
         <div className="mb-5">
           <Notice title="We're not sure about this one.">
-            We read your rules twice and the two readings disagreed. Treat this as a question about the wording.
+            We read your rules more than once and the readings disagreed. Treat this as a question about the wording.
           </Notice>
         </div>
       ) : finding.type === "OMISSION" ? (

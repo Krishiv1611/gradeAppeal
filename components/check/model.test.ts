@@ -4,7 +4,8 @@ import { CONDUCT, CONTRADICTION, EXAM_FIX, EXAM_TEXT, LATE_TEXT, OMISSION, PAYS_
 import { combineEdits, correctedRules, currentFinding, emptyState, isSoft, marksOf, notChecked, rank, reduce, repairKey, sampleState, screenOf, splitExample, stepOf } from "./model";
 import { isMark, splitResult } from "./result";
 import { everyDay } from "./days";
-import { meet, questionForTeacher, beyondMarks, newWords } from "./words";
+import { LIVE_EXAMPLES } from "./live-examples";
+import { meet, questionForTeacher, beyondMarks, newWords, atMost, changeMemo, noteForStudents } from "./words";
 
 const started = reduce(emptyState(), { do: "start", text: EXAM_TEXT, source: "paste" });
 const withExam = reduce(started, {
@@ -184,5 +185,62 @@ describe("a student's question", () => {
     for (const side of CONDUCT.sides.slice(0, 2)) expect(text).toContain(`"${side.spans[0].quote}"`);
     expect(text).toMatch(/\?/);
     expect(text).not.toMatch(/wrong|unfair|mistake|error|contradict/i);
+  });
+});
+
+describe("a note for students", () => {
+  it("states every result and that it is meant", () => {
+    expect(noteForStudents(CONDUCT)).toBe(
+      "Note for students: under these rules, the same work can get different results. Came to class: at most 50. Skipped, no excuse: 70. Suspended: 100. This is intended.",
+    );
+  });
+  it("doesn't call it the same work when something was improved", () => {
+    const note = noteForStudents({ ...CONDUCT, type: "DROP" });
+    expect(note).toContain("improving one thing can lower the result");
+    expect(note).not.toContain("same work");
+  });
+});
+
+describe("a change memo", () => {
+  const edits = [{ old: "Late work gets 70.", new: "Late work gets 50." }];
+  const memo = (pays: Parameters<typeof changeMemo>[0]["pays"], unchecked: { quote?: string; why: string }[] = []) =>
+    changeMemo({ finding: CONDUCT, edits, pays, checked: "Checked by code on every day.", unchecked });
+
+  it("has the problem, both wordings, the counts and the caveat", () => {
+    const text = memo(PAYS_LOWER, [{ quote: "Ask me first.", why: "This depends on the teacher's judgement." }]);
+    for (const part of [
+      CONDUCT.headline,
+      '"Late work gets 70."',
+      '"Late work gets 50."',
+      "440 of 2,000 invented students change.",
+      "Lose: 440, up to 20 points.",
+      "Gain: nobody.",
+      "For 60 of them, the work is no longer accepted at all.",
+      "100 students couldn't be compared",
+      "Invented students, including some edge cases. Not a prediction about a class.",
+      "Checked by code on every day.",
+      `"Ask me first." This depends on the teacher's judgement.`,
+    ]) expect(text).toContain(part);
+    expect(text).not.toMatch(/%| in a class of /);
+  });
+  it("says so when nobody could be counted, and never promises that all was checked", () => {
+    expect(memo("failed")).toContain("We couldn't count who gains and who loses.");
+    expect(memo(undefined)).toContain("isn't a promise that nothing was missed");
+  });
+  it("reads well for tiny and single-point changes", () => {
+    expect(atMost("20")).toBe("up to 20 points");
+    expect(atMost("1")).toBe("up to 1 point");
+    expect(atMost("less than 0.01")).toBe("by less than 0.01 points");
+    expect(memo({ ...PAYS_LOWER, largestLoss: "less than 0.01" })).toContain("Lose: 440, by less than 0.01 points.");
+  });
+});
+
+describe("live examples", () => {
+  it("are short, distinct and ready to send", () => {
+    expect(new Set(LIVE_EXAMPLES.map((e) => e.id)).size).toBe(LIVE_EXAMPLES.length);
+    for (const { text } of LIVE_EXAMPLES) {
+      expect(text).toBe(text.trim());
+      expect(text.length).toBeLessThan(400);
+    }
   });
 });

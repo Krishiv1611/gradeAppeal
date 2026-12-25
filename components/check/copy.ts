@@ -8,7 +8,7 @@ export const STAGES: { id: CheckStage; label: string }[] = [
   { id: "find_examples", label: "Looking for your own worked examples" },
   { id: "self_exam", label: "Covering the answers and asking your rules" },
   { id: "vocabulary", label: "Listing what your rules depend on" },
-  { id: "translate", label: "Reading your rules, twice" },
+  { id: "translate", label: "Reading your rules more than once" },
   { id: "search", label: "Trying invented students" },
 ];
 

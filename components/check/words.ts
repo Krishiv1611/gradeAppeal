@@ -48,6 +48,11 @@ export function beyondMarks(pays: WhoPays): string[] {
   ].filter((line) => line !== null);
 }
 
+/** "up to 20 points", or "by less than 0.01 points" when the engine says that. */
+export function atMost(points: string): string {
+  return /^\d/.test(points) ? `up to ${points} ${points === "1" ? "point" : "points"}` : `by ${points} points`;
+}
+
 /** Only the words a rewrite adds, when it keeps the old ones and carries on. */
 export function newWords(edit: Edit): string {
   const kept = edit.old.trim().replace(/[.;,]$/, "");
@@ -73,4 +78,61 @@ export function questionForTeacher(finding: Finding): string {
     "Is that how it's meant to work? I may have misread it, so I wanted to ask.",
     "Thank you.",
   ].join("\n\n");
+}
+
+/** For a teacher who means it: says the result out loud, so nobody is surprised. */
+export function noteForStudents(finding: Finding): string {
+  const what =
+    finding.type === "DROP"
+      ? "improving one thing can lower the result"
+      : "the same work can get different results";
+  const results = finding.sides.map((side) => `${side.label}: ${side.result}.`).join(" ");
+  return `Note for students: under these rules, ${what}. ${results} This is intended.`;
+}
+
+/** For whoever has to approve the change. Every number is the engine's own count. */
+export function changeMemo({
+  finding,
+  edits,
+  pays,
+  checked,
+  unchecked,
+}: {
+  finding: Finding;
+  edits: Edit[];
+  pays: WhoPays | "failed" | undefined;
+  /** How the new wording was checked, in the words shown on screen. */
+  checked: string | null;
+  unchecked: { quote?: string; why: string }[];
+}): string {
+  const results = finding.sides.map((side) => `${side.label}: ${side.result}`).join("\n");
+  const repeats = finding.headline.includes(finding.situation.replace(/\.$/, ""));
+  const changes = edits.map(
+    (edit) => `Old words:\n"${edit.old.trim()}"\n\nNew words:\n${edit.new.trim() === "" ? "(removed)" : `"${edit.new.trim()}"`}`,
+  );
+  return [
+    "Change to the grading rules",
+    ["The problem", finding.headline, ...(repeats ? [] : [finding.situation]), results].join("\n"),
+    ...(finding.assumptions.length > 0 ? [`Assumptions\n${finding.assumptions.join("\n")}`] : []),
+    ...changes,
+    `Who it changes\n${priceLines(pays).join("\n")}`,
+    ...(checked ? [`How it was checked\n${checked}`] : []),
+    `What wasn't checked\n${
+      unchecked.length > 0
+        ? unchecked.map((item) => (item.quote ? `"${item.quote.trim()}" ${item.why}` : item.why)).join("\n")
+        : "No sentence was set aside. That isn't a promise that nothing was missed."
+    }`,
+  ].join("\n\n");
+}
+
+function priceLines(pays: WhoPays | "failed" | undefined): string[] {
+  if (!pays || pays === "failed") return ["We couldn't count who gains and who loses."];
+  const side = (n: number, most: string | null) => (n === 0 ? "nobody" : `${count(n)}${most ? `, ${atMost(most)}` : ""}`);
+  return [
+    `${count(pays.changed)} of ${count(pays.students)} invented students change.`,
+    `Lose: ${side(pays.lose, pays.largestLoss)}.`,
+    `Gain: ${side(pays.gain, pays.largestGain)}.`,
+    ...beyondMarks(pays),
+    "Invented students, including some edge cases. Not a prediction about a class.",
+  ];
 }

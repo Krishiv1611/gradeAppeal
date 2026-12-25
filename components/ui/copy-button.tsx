@@ -21,7 +21,15 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-export function CopyButton({ text, label }: { text: string; label: string }) {
+export function CopyButton({
+  text,
+  label,
+  variant = "primary",
+}: {
+  text: string;
+  label: string;
+  variant?: "primary" | "secondary" | "quiet";
+}) {
   const [state, setState] = useState<State>("ready");
 
   useEffect(() => {
@@ -38,7 +46,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
       <button
         type="button"
         className="ga-button ga-copy"
-        data-variant="primary"
+        data-variant={variant}
         onClick={async (event) => {
           const button = event.currentTarget;
           setState((await copy(text)) ? "copied" : "failed");

@@ -5,7 +5,7 @@ import { Button, EffectDots, Notice, PolicyWords, Steps } from "@/components/ui"
 import type { Affected, Choice, Finding, Policy, WhoPays, Wish } from "@/lib/contract";
 import { problemFor } from "./copy";
 import { repairKey, type CheckState, type Repair } from "./model";
-import { beyondMarks, count, meet, newWords } from "./words";
+import { atMost, beyondMarks, count, meet, newWords } from "./words";
 
 const LETTERS = ["A", "B"] as const;
 
@@ -205,7 +205,7 @@ function Crowd({
       <p className="mt-1 text-[1.5rem] leading-tight font-bold tracking-[-0.02em] tabular-nums sm:text-[2rem]">
         {pays.lose === 0 ? "Nobody loses" : `${count(pays.lose)} ${pays.lose === 1 ? "loses" : "lose"} marks`}
         {pays.lose > 0 && pays.largestLoss ? (
-          <span className="font-normal tracking-normal">, up to {points(pays.largestLoss)}</span>
+          <span className="font-normal tracking-normal">, {atMost(pays.largestLoss)}</span>
         ) : null}
       </p>
       {beyondMarks(pays).map((line) => (
@@ -217,10 +217,8 @@ function Crowd({
         <EffectDots dots={pays.dots} picked={picked} onPick={onMeet} label={`Students under fix ${letter}`} />
       </div>
       <p className="mt-2 text-[0.9375rem] text-muted tabular-nums">
-        {count(pays.changed)} of {count(pays.students)} invented students change
-        {pays.gain > 0 && pays.largestGain
-          ? `${pays.gain === pays.changed ? "" : `. ${count(pays.gain)} of them gain`}, up to ${points(pays.largestGain)} better.`
-          : "."}
+        {count(pays.changed)} of {count(pays.students)} invented students change.
+        {pays.gain > 0 ? ` ${count(pays.gain)} gain${pays.largestGain ? `, ${atMost(pays.largestGain)}` : ""}.` : null}
       </p>
       {pays.lose === 0 && pays.changed > 0 ? (
         <p className="mt-2">
@@ -231,8 +229,6 @@ function Crowd({
     </>,
   );
 }
-
-const points = (n: string) => `${n} ${n === "1" ? "point" : "points"}`;
 
 function Lines({ of }: { of: string[] }) {
   // Phone: a line each. Wider: the question alone on the last line.

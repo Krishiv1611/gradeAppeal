@@ -1,13 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Button, CopyButton, Disclosure, PolicyWords } from "@/components/ui";
+import { useMemo } from "react";
+import { CopyButton, Disclosure, PolicyWords } from "@/components/ui";
 import type { Finding, Policy, WhoPays } from "@/lib/contract";
 import { everyDay, type Days } from "./days";
 import type { FixedRepair } from "./model";
 import { Result } from "./result";
 import { AddItUp } from "./sides";
-import { count, questionForTeacher } from "./words";
+import { atMost, changeMemo, count, questionForTeacher } from "./words";
 
 /** Old sentence, new sentence, what everyone gets now, and the text to take away. */
 export function Fixed({
@@ -17,6 +17,7 @@ export function Fixed({
   pays,
   corrected,
   freshReader,
+  unchecked,
 }: {
   finding: Finding;
   repair: FixedRepair;
@@ -26,6 +27,7 @@ export function Fixed({
   corrected: { text: string; fixes: number };
   /** True only if an AI that never saw the old text really re-read the new one. */
   freshReader: boolean;
+  unchecked: { quote?: string; why: string }[];
 }) {
   const days = useMemo(() => {
     try {
@@ -40,7 +42,9 @@ export function Fixed({
   const howChecked = sentences.filter((s) => /^(re-)?checked\b/i.test(s));
   const headline = sentences.filter((s) => !howChecked.includes(s)).join(" ") || repair.summary;
   const byCode = days?.closed ? "Checked by code on every day." : howChecked.join(" ");
-  const proof = freshReader ? "Re-read by a fresh AI. Problem gone." : byCode;
+  const proof = freshReader
+    ? `Re-read by a fresh AI, then checked by code${days?.closed ? " on every day" : ""}.`
+    : byCode;
   return (
     <div>
       <h1
@@ -80,7 +84,18 @@ export function Fixed({
       </div>
 
       <div className="mt-7">
-        <CopyButton text={corrected.text} label="Copy corrected rules" />
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+          <div>
+            <CopyButton text={corrected.text} label="Copy corrected rules" />
+          </div>
+          <div>
+            <CopyButton
+              text={changeMemo({ finding, edits: repair.edits, pays, checked: proof || null, unchecked })}
+              label="Copy a change memo"
+              variant="secondary"
+            />
+          </div>
+        </div>
         {corrected.fixes > 1 ? (
           <p className="mt-3 text-sm text-muted">
             The copy has all {corrected.fixes} fixes in it. Each was checked on its own, not together.
@@ -112,39 +127,32 @@ export function Fixed({
       {pays && pays !== "failed" ? (
         <p className="mt-4 text-sm text-muted tabular-nums">
           The price: {pays.lose === 0 ? "nobody loses" : `${count(pays.lose)} of ${count(pays.students)} invented students lose marks`}
-          {pays.lose > 0 && pays.largestLoss ? `, up to ${pays.largestLoss} points` : null}.
+          {pays.lose > 0 && pays.largestLoss ? `, ${atMost(pays.largestLoss)}` : null}.
         </p>
       ) : null}
 
-      {days ? <OneMoreDay days={days} /> : null}
+      {days ? <EveryDay days={days} /> : null}
 
       <div className="mt-8 border-t border-line pt-6">
         <h2 className="font-semibold">Are you the student?</h2>
         <p className="mt-1 mb-4 text-muted">
           Take a short, polite question instead. It quotes the exact words and accuses nobody.
         </p>
-        <CopyButton text={questionForTeacher(finding)} label="Copy a question for my teacher" />
+        <CopyButton text={questionForTeacher(finding)} label="Copy a question for my teacher" variant="secondary" />
       </div>
     </div>
   );
 }
 
-/** Walks the same students along the calendar, one tap at a time. */
-function OneMoreDay({ days: { start, days, closed } }: { days: Days }) {
-  const first = days.findIndex((d) => d.from === start);
-  const later = days.length - first;
-  const [shown, setShown] = useState(1);
-  const atEnd = shown >= days.length;
-  // Forward from the finding's own day, then the days before it.
-  const visible = days.filter((_, i) => (i >= first ? i - first < shown : shown > later));
-
+/** The same students on every day the rules cover, before and after. */
+function EveryDay({ days: { days, closed } }: { days: Days }) {
   return (
     <section className="mt-8 border-t border-line pt-6" aria-labelledby="days">
       <h2 id="days" className="text-xl leading-snug font-bold sm:text-2xl">
-        Does it hold on other days?
+        {closed ? "The gap is closed on every day." : "The gap isn't closed on every day."}
       </h2>
-      <ol className="mt-3" aria-live="polite">
-        {visible.map(({ from, to, sides }) => (
+      <ol className="mt-3">
+        {days.map(({ from, to, sides }) => (
           <li key={from} className="border-b border-line py-3">
             <h3 className="font-semibold">{dayName(from, to)}</h3>
             <dl className="mt-1 space-y-1 tabular-nums">
@@ -161,17 +169,6 @@ function OneMoreDay({ days: { start, days, closed } }: { days: Days }) {
           </li>
         ))}
       </ol>
-      {atEnd ? (
-        <p className="mt-4 font-semibold">
-          {closed ? "The gap is closed on every day." : "That was every day. The rules don't settle all of them."}
-        </p>
-      ) : (
-        <div className="mt-4">
-          <Button variant="secondary" onClick={() => setShown(shown < later ? shown + 1 : days.length)}>
-            {shown < later ? "One more day" : "And the days before"}
-          </Button>
-        </div>
-      )}
     </section>
   );
 }

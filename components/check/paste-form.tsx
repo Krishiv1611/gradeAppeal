@@ -6,6 +6,7 @@ import { Button, Notice } from "@/components/ui";
 import { MAX_POLICY_CHARS } from "@/lib/contract";
 import type { Failure } from "@/lib/client/stream";
 import { LIMIT, problemFor } from "./copy";
+import { LIVE_EXAMPLES } from "./live-examples";
 
 /** One box, already focused. Whatever goes wrong, the text stays in it. */
 export function PasteForm({
@@ -98,6 +99,27 @@ export function PasteForm({
       <p className="mt-8 max-w-[62ch] text-sm text-muted">
         We don&rsquo;t save what you paste. It is sent to an AI service to be read, so leave out students&rsquo; names.
       </p>
+      {/* Never offered over someone's own words: one tap would replace them. */}
+      {text.trim() === "" || LIVE_EXAMPLES.some((example) => example.text === text) ? (
+        <div className="mt-8 border-t border-line pt-5">
+          <h2 className="font-semibold">Made-up rules, checked live</h2>
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
+            {LIVE_EXAMPLES.map((example) => (
+              <Button
+                key={example.id}
+                variant="secondary"
+                onClick={() => {
+                  setLocal(null);
+                  onType(example.text);
+                  onGo(example.text);
+                }}
+              >
+                {example.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+      ) : null}
       <SampleLinks />
     </form>
   );
@@ -113,7 +135,7 @@ const SAMPLES = [
 export function SampleLinks() {
   return (
     <div className="mt-8 border-t border-line pt-5 text-[0.9375rem]">
-      <h2 className="font-semibold">Or open an example</h2>
+      <h2 className="font-semibold">Or open a prepared example</h2>
       <ul className="mt-1 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-6">
         {SAMPLES.map(({ id, label }) => (
           <li key={id}>

@@ -13,23 +13,29 @@ Live site: https://grade-appeal.vercel.app. Every push to `main` deploys it.
 - Test C: two separately written engines agreed on all 160,620 results. This tests the calculation, not whether the AI reads a policy correctly.
 - 506 unit tests pass and the types check.
 
-**The AI model just changed.** It is now DeepSeek V4.1 Flash, only on the Fireworks host, with GPT-6 Luna as backup. Both are called through OpenRouter. The settings are in `lib/ai/models.ts`.
+**The AI model is Mistral 5 Flash, with Amazon Ergo as backup**, both through OpenRouter. The settings are in `lib/ai/models.ts`.
 
-What we have seen of this setup:
+Live fixes failed on DeepSeek in 6 of 6 tries before 12:00. Two causes, both fixed:
 
-| Made-up rules | Time | Result |
-|---|---|---|
-| Rule against example | 24 s | Found it: the rule gives 60, the example says 70 |
-| Late or absent? | 35 s | The AI reading finished. Nobody has looked at the finding on screen |
-| Two meanings | 37 s | The AI reading finished, using the backup model for part of it. Nobody has looked at the finding on screen |
+- OpenRouter was sending calls to the host's slow queueing tiers, so they timed out.
+- One fresh reader that slipped threw out a good fix. Now three read and two must agree, and the second try is told why the first failed.
 
-That is one run each, on a laptop. **Live fixes have not been tried with this setup.** The full test (step 2) has not been run.
+The three example buttons and both fixes, on the live site after that:
+
+| Setup | Passed | Checks | Fixes |
+|---|---|---|---|
+| Mistral 5 Flash | 5 of 5, one round | 13 to 23 s | 27 and 48 s |
+| DeepSeek V4.1 Flash, fast tier | 10 of 10, two rounds | 6 to 11 s | 8 to 18 s |
+
+These are the texts the prompts were developed on, so this is not an accuracy result. To rerun it, with no key needed: `npx tsx eval/live-site.ts`.
+
+Visitors can also use their own OpenRouter key, under **Paste my own**.
 
 ## Do these next, in order
 
 ### 1. Check the live site (5 min)
 
-1. Open https://grade-appeal.vercel.app/api/health. It should say `"ok": true` and name the DeepSeek model. If it names Sonnet, the latest commit isn't live yet, or `AI_MODEL` is set in Vercel.
+1. Open https://grade-appeal.vercel.app/api/health. It should say `"ok": true` and name Mistral 5 Flash. If it names another model, the latest commit isn't live yet, or `AI_MODEL` is set in Vercel.
 2. On a phone, open **Paste my own** and press each of the three example buttons.
 
 | Button | Should find |
@@ -42,7 +48,7 @@ That is one run each, on a laptop. **Live fixes have not been tried with this se
 
 If a button keeps failing, delete its entry in `components/check/live-examples.ts`.
 
-**If DeepSeek is unreliable:** set `AI_MODEL` to `openai/gpt-6-luna` or `anthropic/claude-sonnet-5.6` in Vercel and redeploy. No code change is needed. Sonnet costs much more.
+**To switch models:** set `AI_MODEL` to `deepseek/deepseek-v4.1-flash-1214` in Vercel and redeploy. No code change is needed. Then change the name in `README.md` and `media/devpost.md`.
 
 ### 2. Test the AI (20 min, needs the key)
 
@@ -72,7 +78,6 @@ Find every gap:
 grep -rnE "\[(PLACEHOLDER|MODEL)" README.md media
 ```
 
-- `[MODEL]`: DeepSeek V4.1 Flash, with GPT-6 Luna as backup, through OpenRouter.
 - `media/devpost.md`: video link, team names and roles, reused code, test B numbers, a teacher's words.
 - If a test wasn't run, delete its line from the Devpost text and the video script.
 

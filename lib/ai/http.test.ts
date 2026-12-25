@@ -24,6 +24,29 @@ describe("routes", () => {
     expect(await lines(response)).toMatchObject([{ type: "error", code }]);
   });
 
+  it("uses a visitor's own key, tells them if it fails, and never repeats it", async () => {
+    vi.stubEnv("OPENROUTER_API_KEY", "site-key");
+    const own = "sk-or-v1-visitor0000000000";
+    const sent: string[] = [];
+    vi.stubGlobal("fetch", async (_: unknown, init?: RequestInit) => {
+      sent.push(new Headers(init?.headers).get("authorization") ?? "");
+      return new Response("{}", { status: 401 });
+    });
+    const ask = (key: string) =>
+      check(new Request("http://localhost/api", { method: "POST", headers: { "x-openrouter-key": key }, body: JSON.stringify({ text: "Late work loses 10 points per day." }) }));
+    // More often than the shared allowance permits.
+    for (let i = 0; i < 12; i += 1) {
+      const text = await (await ask(own)).text();
+      expect(text).toContain('"code":"BAD_KEY"');
+      expect(text).not.toContain("visitor0000");
+    }
+    expect(new Set(sent)).toEqual(new Set([`Bearer ${own}`]));
+    const calls = sent.length;
+    expect((await ask("not a key")).status).toBe(401);
+    expect(sent).toHaveLength(calls);
+    vi.unstubAllGlobals();
+  });
+
   it("repair refuses a body that isn't a repair", async () => {
     expect(await lines(await repair(post('{"text":"x"}')))).toMatchObject([{ type: "error", code: "BAD_REQUEST" }]);
   });

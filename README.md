@@ -52,7 +52,7 @@ flowchart TD
     E --> F
     F --> Q["Teacher says what was meant"]
     Q --> R["AI writes the fix, changing as few words as it can. Where two students are compared, it writes two: lower one, or raise the other"]
-    R --> V["A fresh AI call reads only the new rules"]
+    R --> V["Fresh AI calls read only the new rules, and two must agree"]
     V --> K{"Code: is the problem gone?"}
     K -- yes --> W["Who pays? The browser runs the same invented students through the old and the new rules"]
     W --> D["Teacher chooses"]
@@ -66,7 +66,7 @@ A neuro-symbolic design: AI translates the rules into a small typed language, an
 - **Exact arithmetic.** The search uses fractions, so 0.4 × 2 + 0.6 × 82 is exactly 50, not 49.999….
 - **Exact quotes.** The AI returns quotes and code finds them in your text. A quote that is not there word for word is rejected. Only line breaks and repeated spaces are ignored.
 - **Two readings must agree.** The rules are translated up to three times, until two versions give every student the same result. If no two agree, the finding is not shown as fact. Calls to one model are repeats, not independent proof.
-- **Fresh re-check.** The call that checks a rewrite never sees the old text.
+- **Fresh re-check.** The calls that check a rewrite never see the old text, and two of them must agree. If the first rewrite fails, the second try is told why.
 
 At the end you can copy the corrected rules and a change memo, which lists what changed and who pays. If you say a result is intended, you can copy a note that tells students so. A student can copy a short, polite question for their teacher instead.
 
@@ -173,6 +173,7 @@ You can ask a chatbot. In our earlier scripts, which are not in this repository,
 - Do not use it to decide a real student's grade or a real appeal.
 - Do not paste names or student records. They are not needed.
 - The app has no accounts and no database. Pasted text goes to OpenRouter and to the company hosting the model. Our server does not store it. If you mark a result as intended, only your own browser remembers that.
+- A visitor can use their own OpenRouter key instead of the site's. It stays in that tab's memory, goes with their own checks through our server to OpenRouter, and is never saved or logged.
 
 ## Related work
 

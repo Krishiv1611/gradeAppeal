@@ -13,6 +13,7 @@ import {
   type RepairEvent,
   type RepairRequest,
 } from "@/lib/contract";
+import { OWN_KEY_HEADER, ownKey } from "./own-key";
 
 export type Failure = {
   /** NETWORK: never reached the server. CUT_OFF: the answer stopped half way. */
@@ -66,6 +67,7 @@ type StreamOptions<T> = {
 
 const BY_STATUS: Record<number, ErrorCode> = {
   400: "BAD_REQUEST",
+  401: "BAD_KEY",
   413: "TOO_LONG",
   429: "RATE_LIMITED",
 };
@@ -84,7 +86,11 @@ async function postNdjson<T extends { type: string }>(
   try {
     response = await fetcher(url, {
       method: "POST",
-      headers: { "content-type": "application/json", accept: "application/x-ndjson" },
+      headers: {
+        "content-type": "application/json",
+        accept: "application/x-ndjson",
+        ...(ownKey.get() ? { [OWN_KEY_HEADER]: ownKey.get() } : {}),
+      },
       body: JSON.stringify(body),
       signal,
     });

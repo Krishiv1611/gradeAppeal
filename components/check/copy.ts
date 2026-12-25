@@ -34,9 +34,10 @@ const PROBLEMS: Record<Failure["code"], Problem> = {
   AI_DOWN: { title: "The AI isn't answering right now.", next: "Try again in a minute, or open an example." },
   NO_KEY: {
     title: "Live checks aren't switched on here.",
-    next: "The server has no AI key, so new rules can't be read. The examples below still open.",
+    next: "The server has no AI key, so new rules can't be read. Use your own key below, or open an example.",
   },
-  RATE_LIMITED: { title: "We've reached the limit on live checks.", next: "Try again later, or open an example." },
+  BAD_KEY: { title: "Your OpenRouter key didn't work.", next: "Check that it is complete and has credit left, or clear it to use ours." },
+  RATE_LIMITED: { title: "We've reached the limit on live checks.", next: "Try again later, use your own key below, or open an example." },
   BAD_AI_OUTPUT: { title: "The AI's answer didn't hold together, so we threw it away.", next: "Try again. It usually differs from run to run." },
   BAD_REQUEST: { title: "The server couldn't read that text.", next: "Paste it again as plain text.", aboutText: true },
   NETWORK: { title: "We couldn't reach the server.", next: "Check your connection, then try again." },

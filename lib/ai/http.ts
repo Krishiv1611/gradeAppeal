@@ -6,6 +6,7 @@ const STATUS: Partial<Record<ErrorCode, number>> = {
   EMPTY: 400,
   TOO_LONG: 413,
   RATE_LIMITED: 429,
+  BAD_KEY: 401,
 };
 
 const HEADERS = {

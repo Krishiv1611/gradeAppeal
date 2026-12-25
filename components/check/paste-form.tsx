@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Button, Notice } from "@/components/ui";
+import { Button, Disclosure, Notice } from "@/components/ui";
 import { MAX_POLICY_CHARS } from "@/lib/contract";
+import { isKeyShaped, ownKey } from "@/lib/client/own-key";
 import type { Failure } from "@/lib/client/stream";
 import { LIMIT, problemFor } from "./copy";
 import { LIVE_EXAMPLES } from "./live-examples";
@@ -99,6 +100,7 @@ export function PasteForm({
       <p className="mt-8 max-w-[62ch] text-sm text-muted">
         We don&rsquo;t save what you paste. It is sent to an AI service to be read, so leave out students&rsquo; names.
       </p>
+      <OwnKey />
       {/* Never offered over someone's own words: one tap would replace them. */}
       {text.trim() === "" || LIVE_EXAMPLES.some((example) => example.text === text) ? (
         <div className="mt-8 border-t border-line pt-5">
@@ -122,6 +124,49 @@ export function PasteForm({
       ) : null}
       <SampleLinks />
     </form>
+  );
+}
+
+/** Optional. Without it, the site's own key is used. */
+function OwnKey() {
+  const [value, setValue] = useState(ownKey.get);
+  const set = (next: string) => {
+    setValue(next);
+    ownKey.set(next);
+  };
+  const odd = value.trim() !== "" && !isKeyShaped(value.trim());
+  return (
+    <div className="mt-5">
+      <Disclosure summary={value.trim() === "" ? "Use your own AI key (optional)" : "Using your own AI key"}>
+        <label htmlFor="own-key" className="font-semibold">
+          OpenRouter key
+        </label>
+        <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+          <input
+            id="own-key"
+            type="password"
+            value={value}
+            onChange={(event) => set(event.target.value)}
+            placeholder="sk-or-..."
+            autoComplete="off"
+            spellCheck={false}
+            aria-describedby="own-key-help"
+            aria-invalid={odd || undefined}
+            className="min-h-11 w-full min-w-0 rounded-[0.25rem] border-[1.5px] border-ink bg-paper px-3"
+          />
+          {value === "" ? null : (
+            <Button variant="quiet" onClick={() => set("")}>
+              Clear
+            </Button>
+          )}
+        </div>
+        <p id="own-key-help" className="mt-3 max-w-[62ch] text-sm text-muted">
+          {odd ? "OpenRouter keys start with sk-or-. " : null}
+          Your checks are then paid from your account, with no limit from us. The key is sent through our server
+          to OpenRouter with each check. We don&rsquo;t save it, and it is gone when you reload this page.
+        </p>
+      </Disclosure>
+    </div>
   );
 }
 

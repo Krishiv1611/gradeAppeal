@@ -43,14 +43,15 @@ const Reply = z.object({
 const STOP: Record<string, string> = { stop: "end_turn", length: "max_tokens", content_filter: "refusal" };
 
 /** Only the status and OpenRouter's own category are read. Its message could repeat pasted text. */
-function toAiError(status: number, body: string, retryAfter: string | null): AiError {
+function toAiError(status: number, body: string, retryAfter: string | null, own: boolean): AiError {
+  if (status === 401 && own) return new AiError("BAD_KEY", SAY.badKey);
   const limit = /"limit_source":\s*"(\w+)"/.exec(body)?.[1];
   const wait = Number(retryAfter);
   const retryAfterMs = Number.isFinite(wait) && wait > 0 ? wait * 1_000 : undefined;
   // Several calls at once can fill the in-flight budget for a moment.
   if (limit === "openrouter_in_flight_budget") return new AiError("RATE_LIMITED", SAY.busy, true, retryAfterMs);
   // No credit, or the key's own limit is spent. Trying again won't help.
-  if (status === 402 || (status === 403 && limit)) return new AiError("RATE_LIMITED", SAY.spent);
+  if (status === 402 || (status === 403 && limit)) return new AiError(own ? "BAD_KEY" : "RATE_LIMITED", own ? SAY.ownSpent : SAY.spent);
   if (status === 429) return new AiError("RATE_LIMITED", SAY.busy, true, retryAfterMs);
   if (status === 408 || status >= 500) return new AiError("AI_DOWN", SAY.down, true, retryAfterMs);
   return new AiError("AI_DOWN", SAY.down);
@@ -73,7 +74,8 @@ export function requestBody(model: string, request: AiRequest) {
   };
 }
 
-export function openRouterTransport(key: string, model: string): Transport {
+/** `own` is true for a visitor's own key, so that they hear what is wrong with it. */
+export function openRouterTransport(key: string, model: string, own = false): Transport {
   return async (request) => {
     let response: Response;
     let body: string;
@@ -89,7 +91,7 @@ export function openRouterTransport(key: string, model: string): Transport {
     } catch {
       throw new AiError("AI_DOWN", SAY.down, true);
     }
-    if (!response.ok) throw toAiError(response.status, body, response.headers.get("retry-after"));
+    if (!response.ok) throw toAiError(response.status, body, response.headers.get("retry-after"), own);
 
     let json: unknown = null;
     try {
@@ -99,7 +101,7 @@ export function openRouterTransport(key: string, model: string): Transport {
     }
     // A host can fail after OpenRouter has already said 200.
     const failed = z.object({ error: z.object({ code: z.number() }) }).safeParse(json);
-    if (failed.success) throw toAiError(failed.data.error.code, body, null);
+    if (failed.success) throw toAiError(failed.data.error.code, body, null, own);
     const parsed = Reply.safeParse(json);
     const choice = parsed.data?.choices[0];
     if (!parsed.success || !choice) throw new AiError("AI_DOWN", SAY.down, true);

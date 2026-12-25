@@ -49,7 +49,7 @@ The app calls Mistral 5 Flash through OpenRouter, for reading and writing. Amazo
 - **Answering with the example hidden.** A separate call gets the rules without the example. It never sees the printed answer.
 - **Turning prose into a small typed language.** AI returns a flat list of typed steps that must fit a strict schema. Code builds the rules from it. This is done up to three times, until two versions give every student the same result. If no two agree, the finding is not shown as fact.
 - **Searching.** This part is code, not AI. It uses exact fractions and looks for the simplest student who shows the problem.
-- **Rewriting and re-reading.** AI writes each fix, changing as few words as it can. A fresh call, which never sees the old text, reads the new rules. Then code checks that the problem is gone.
+- **Rewriting and re-reading.** AI writes each fix, changing as few words as it can. Fresh calls, which never see the old text, read the new rules, and two must agree. Then code checks that the problem is gone.
 - **Counting who pays.** This part is code, not AI. It compares the old and the new marks for the same invented students.
 
 The AI has no tools. Pasted text is treated as data, never as instructions.
@@ -59,7 +59,6 @@ The AI has no tools. Pasted text is treated as data, never as instructions.
 **What we measured**
 
 - **The calculation.** Two calculators, written separately, gave the same answer for all 160,620 results on 2,000 random policies. This tests the calculation, not whether the AI reads a policy correctly. It is the final run: earlier runs found bugs on both sides, and we fixed them first. In the small policies, where the second calculator tried every student, the search left 3 problems out. In all 3 the list was already full, because we show three findings at most.
-- **Schools' own answers.** We collected 20 published policies that contain a worked example, hid the example, and worked it out from the rules. We reached the school's printed answer in [PLACEHOLDER: test A, X] of [PLACEHOLDER: test A, Y]. Of the mismatches, [PLACEHOLDER: test A, count] were a real disagreement in the text, [PLACEHOLDER: test A, count] were a rule that leaves something out, and [PLACEHOLDER: test A, count] were our error. We wrote down how to choose the policies before looking for any. 8 of the 20 are grade-point calculations, so this is not a survey of schools. Their word-for-word texts are not in the public repository, but the links are.
 - **Hidden formulas.** We made grading formulas, planted problems in some, and turned them into sentences with templates. The app saw only the sentences. It found [PLACEHOLDER: test B, found] of [PLACEHOLDER: test B, planted], and reported [PLACEHOLDER: test B, count] that were not planted.
 
 > **What this cannot verify**
@@ -70,7 +69,7 @@ The AI has no tools. Pasted text is treated as data, never as instructions.
 
 **Other limits.** Letter-grade policies are weak in the full search, so the self-exam covers them only when the policy has a worked example. Text must be in English and up to 12,000 characters. The app is not for deciding a real student's grade.
 
-**Privacy.** Pasted text goes to OpenRouter and to the company hosting the model. Our server does not store it. There are no accounts and no database. Please leave out students' names.
+**Privacy.** Pasted text goes to OpenRouter and to the company hosting the model. Our server does not store it. There are no accounts and no database. A visitor can use their own OpenRouter key, which we never save. Please leave out students' names.
 
 ## Working demo
 

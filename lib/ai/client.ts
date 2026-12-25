@@ -39,7 +39,7 @@ export type AiReply = {
 };
 export type Transport = ((request: AiRequest) => Promise<AiReply>) & { hasBackup?: boolean };
 
-export type AiErrorCode = Extract<ErrorCode, "AI_DOWN" | "RATE_LIMITED" | "BAD_AI_OUTPUT"> | "STOPPED";
+export type AiErrorCode = Extract<ErrorCode, "AI_DOWN" | "BAD_KEY" | "RATE_LIMITED" | "BAD_AI_OUTPUT"> | "STOPPED";
 
 /** `message` is safe to show: it never contains pasted text, a key or a raw provider error. */
 export class AiError extends Error {
@@ -62,6 +62,8 @@ export const SAY = {
   bad: "The AI's answer didn't hold together, twice, so we threw it away. Try again.",
   declined: "The AI declined to read this text.",
   limit: "This text needs more AI calls than one check allows.",
+  badKey: "OpenRouter didn't accept your key. Nothing was checked.",
+  ownSpent: "Your OpenRouter key has no credit left, or has reached its limit.",
   noKey: "This copy of Grade Appeal has no AI key, so it can't check new rules. The samples still work.",
 } as const;
 
@@ -197,7 +199,7 @@ export class Session {
         if (signal.aborted) throw this.abortError(spec.signal);
         const known = error instanceof AiError ? error : new AiError("AI_DOWN", SAY.slow, true);
         // No credit left: the second model is paid from the same account.
-        const spent = known.code === "RATE_LIMITED" && !known.transient;
+        const spent = (known.code === "RATE_LIMITED" && !known.transient) || known.code === "BAD_KEY";
         if (final || spent || (!hasBackup && !known.transient)) throw known;
         if (hasBackup) backup = true;
         else await this.pause(Math.min(known.retryAfterMs ?? this.retryDelayMs, 10_000));

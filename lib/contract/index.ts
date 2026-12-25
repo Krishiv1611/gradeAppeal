@@ -315,7 +315,7 @@ export type CheckStage = z.infer<typeof CheckStageSchema>;
 
 export const ErrorCodeSchema = z.enum([
   "TOO_LONG", "EMPTY", "NOT_A_POLICY", "OTHER_LANGUAGE",
-  "AI_DOWN", "NO_KEY", "RATE_LIMITED", "BAD_AI_OUTPUT", "BAD_REQUEST",
+  "AI_DOWN", "NO_KEY", "BAD_KEY", "RATE_LIMITED", "BAD_AI_OUTPUT", "BAD_REQUEST",
 ]);
 export type ErrorCode = z.infer<typeof ErrorCodeSchema>;
 

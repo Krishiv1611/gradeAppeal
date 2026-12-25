@@ -1,36 +1,183 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Grade Appeal
 
-## Getting Started
+**We test grading rules on students who don't exist, so real ones don't pay for the mistake.**
 
-First, run the development server:
+Paste your grading rules. Grade Appeal looks for a student those rules would treat in a way you did not mean, shows the exact words that cause it, and shows who pays for each way of fixing it.
+
+It tests the rules, not the students. No student data is needed.
+
+## The example it opens with
+
+Three students hand in the same perfect homework, two days late. One came to class. One skipped without an excuse. One was suspended.
+
+| Came to class | Skipped, no excuse | Suspended |
+|---|---|---|
+| 50 at most (F) | 70 (C) | 100 (A) |
+
+These marks come from a US public high school handbook, 2025–26. The letters are from the handbook's own scale, and they are for this homework only.
+
+They assume that the work earns 100, the teacher accepts the make-up work, the make-up window is open, and there was no prior arrangement. Full credit after a suspension may be deliberate. The result we ask about is the other one: skipping beats coming to class.
+
+**One more day.** From the third day, the work of the student who came to class is not accepted at all. The one who skipped still gets 70 on this homework.
+
+"Two days late" means two days after the original due date for all three. The handbook also lets each teacher publish their own late-work policy, so a real class may differ. A careful reader could dispute parts of our reading, and the strongest objections are written down with the source.
+
+The wording, the link to the handbook and the check of each mark are in [`evidence/sources/handbook.md`](evidence/sources/handbook.md).
+
+### Two ways to fix it
+
+The app comes with two fixes for this example. We wrote both in advance and checked them with code. They are not AI runs.
+
+- **Lower the student who skipped.** The limit of 50 at two days late, and the refusal from the third day, now apply to them too. This takes back part of their make-up time.
+- **Raise the student who came to class.** Their limit becomes 70, with no last day for late work. No student loses marks, but the teacher gives up a deadline.
+
+## The other samples
+
+- **A rule and its own example.** A US college writing syllabus says late work "will drop a full grade for every day it's late". Its example says that work due on Monday and turned in on Thursday goes from an A to a C. Counting every day gives a D, so the rule and its example give two results. Counting only the days the class meets would give the C, and that may be what was meant. We assume the student's one free late pass is already used. See [`own-example.md`](evidence/sources/own-example.md).
+- **One rule, two readings.** A UK university policy takes off 5% of the maximum mark in one paragraph and 5% of the mark achieved in another. After four deductions, a 67 becomes 47 or 53.6. The page's own example uses the first way, so a reader can argue that the first way wins. See [`uk-policy.md`](evidence/sources/uk-policy.md).
+- **A policy with no problem found.** We wrote this one ourselves, to show what the app says when it finds nothing. See [`clean.md`](evidence/sources/clean.md).
+
+The first two and the handbook are real published text. All four samples were prepared in advance: we typed in the readings or worked out the answers by hand, and code worked out the marks where it could. None is a recorded AI run, and the app labels them that way.
+
+## How it works
+
+```mermaid
+flowchart TD
+    P["Pasted rules"] --> X["AI finds the worked examples"]
+    X --> S["Self-exam: the example is removed and a separate AI call answers it from the rules that are left"]
+    S --> C1["Code compares that answer with the printed one"]
+    P --> T["AI turns the rules into a small typed language, twice"]
+    T --> E["Code tries invented students, using exact fractions"]
+    C1 --> F["Findings, with the exact words that cause them"]
+    E --> F
+    F --> Q["Teacher says what was meant"]
+    Q --> R["AI writes the fix, changing as few words as it can. Where two students are compared, it writes two: lower one, or raise the other"]
+    R --> V["A fresh AI call reads only the new rules"]
+    V --> K{"Code: is the problem gone?"}
+    K -- yes --> W["Who pays? The browser runs the same invented students through the old and the new rules"]
+    W --> D["Teacher chooses"]
+    D --> O["Corrected rules to copy"]
+    K -- no --> N["Nothing is changed, and the app says so"]
+```
+
+- **The AI reads, and code does the sums.** The AI turns prose into typed data. It never writes a formula string, and nothing is run with `eval`.
+- **Exact arithmetic.** The search uses fractions, so 0.4 × 2 + 0.6 × 82 is exactly 50, not 49.999….
+- **Exact quotes.** The AI returns quotes and code finds them in your text. A quote that is not there, character for character, is rejected.
+- **Two readings.** The rules are translated twice. If the two disagree, the finding is not shown as fact. Two calls to one model are repeats, not independent proof.
+- **Fresh re-check.** The call that checks a rewrite never sees the old text.
+
+You can copy the corrected rules. A student can copy a short, polite question for their teacher instead.
+
+### Who pays
+
+Every fix to a rule changes other people's grades. So when the rules put one student above another in a way you did not mean, the app offers two fixes: lower the student who gets too much, or raise the student who gets too little.
+
+For each fix, it runs the same 2,000 invented students through the old rules and the new ones, in your browser. It shows how many gain, how many lose, and by how much. Students it cannot compare are counted too. You choose.
+
+*Invented students, evenly spread. Not a prediction about your class.*
+
+### What it looks for
+
+| Finding | Meaning |
+|---|---|
+| The rule fails its own example | The worked example and the rule give different answers |
+| The rule leaves something out | Only the example settles it |
+| Worse conduct, higher mark | A less responsible student does better |
+| Better work, lower grade | One thing improves and the grade falls |
+| One student, two grades | The wording supports two results |
+
+## Set it up
+
+You need Node.js 20.9 or later and a Claude API key.
+
+```bash
+git clone https://github.com/Krishiv1611/gradeAppeal.git
+cd gradeAppeal
+npm install
+```
+
+Create a file called `.env.local` in the project folder:
+
+```bash
+ANTHROPIC_API_KEY=your-key-here
+```
+
+`.env.local` is ignored by git. Never commit a key.
+
+The Anthropic SDK also accepts a sign-in made with `ant auth login` ([Claude CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)). This app does not use that yet: it looks for `ANTHROPIC_API_KEY` itself and says "no key" without it. So set the key.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open <http://localhost:3000>. The samples open without a key, and so do the two prepared handbook fixes. Checking your own rules, running a sample live and writing any other fix all need one.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the app on your machine |
+| `npm test` | Runs the unit tests |
+| `npm run typecheck` | Checks the types |
+| `npm run lint` | Checks code style |
+| `npm run build` | Makes the production build |
 
-## Learn More
+The evaluation commands are in [`eval/README.md`](eval/README.md). Some of them call the AI and cost money.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. In Vercel, choose **Add New**, then **Project**, and import this repository. Keep the Next.js defaults.
+2. Under **Environment Variables**, add `ANTHROPIC_API_KEY`. Do not give it a `NEXT_PUBLIC_` name, because that would send it to every visitor.
+3. Before you share the link, set a monthly limit under [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits). This is the hard stop on cost.
+4. Choose **Deploy**.
+5. In the project, open **Firewall**, choose **Configure**, then **New Rule**. Match request paths that start with `/api/`, set the action to **Rate Limit**, and pick a number of requests per IP address. Publish the rule. Vercel's Hobby plan [includes one rate limit rule](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting).
+6. Open `/api/health` on the live site. It says whether the key is present and the model can be reached. It never prints the key.
+7. Paste a short policy on the live site and check that a result comes back.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If you change an environment variable later, redeploy. Old deployments keep the old value.
 
-## Deploy on Vercel
+## Results
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Every published number comes from a file in [`evidence/results/`](evidence/results/). The app's "How it works" page reads those files when it is built. A test with no file shows "Not run yet".
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The three samples of real rules were chosen because they show a problem. They say nothing about how common such problems are.
+
+Test A uses 20 published school policies, each with a worked example of its own. The selection rule was written before the search, in [`eval/schools/RULE.md`](eval/schools/RULE.md). We keep the schools' word-for-word texts out of this public repository. The links are in [`eval/schools/sources.json`](eval/schools/sources.json), so test A cannot be rerun from a fresh clone without collecting the texts again. 8 of the 20 are grade-point calculations, so this is not a survey of schools either.
+
+### Why not just ask ChatGPT?
+
+You can. A plain AI that is asked the right question can find these problems and fix them too. In our earlier test scripts it tied with our method at finding them. Those scripts are not in this repository, so please treat that as our report and not as something you can rerun here.
+
+What a chat answer does not show by itself is the bill: whose grade also changed, and by how much. Here, code works that out for the same students each time, and you can add up any result by hand. We have not tested how well a chatbot could estimate it if you asked.
+
+## Limits
+
+- It cannot check rules that depend on judgement, such as "at the teacher's discretion", prior arrangements, or grading on a curve. It says so and shows the sentence.
+- Letter-grade course policies are weak in the full search. For those, the self-exam does most of the work, and it needs a worked example in the policy.
+- The AI can misread a rule. Read the quoted words and add up the marks before you act on a finding.
+- "Nothing found" does not mean the policy is fair. It means these checks found nothing.
+- English text only, up to 12,000 characters. No PDF or photo upload.
+
+## Responsible use
+
+- A finding means "this text supports this result". It does not mean that a school or a teacher is unfair.
+- The teacher decides what the rule should say. The app never picks the meaning.
+- Do not use it to decide a real student's grade or a real appeal.
+- Do not paste names or student records. They are not needed.
+- The app has no accounts and no database, and it does not store or log what you paste. If you mark a result as intended, only your own browser remembers that. To run a check, the text goes to the Claude API, where [Anthropic's own terms and retention rules](https://privacy.claude.com/) apply.
+
+## Related work
+
+These came before us, and we are glad to point to them:
+
+- [PolicyStrike](https://github.com/anuragabhay904-gif/PolicyStrike) tests refund policies against invented abuse cases, with AI reading the policy and code making the decision.
+- [This research prototype](https://arxiv.org/abs/2503.17339) uses natural language and a small planning language to expose loopholes in tax law.
+- [GradeScript](https://github.com/vrun-systems26/GradeScript) is a language for writing grading policies.
+
+## How this was made
+
+The code was written with AI assistance (Claude Code). The app uses Claude Sonnet 5.6 (`claude-sonnet-5-6`) through the Anthropic API. It is built with Next.js, React, Tailwind CSS and Zod.
+
+## Licence
+
+[MIT](LICENSE)

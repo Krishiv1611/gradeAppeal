@@ -1,0 +1,226 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { Button, ChoiceButtons, Disclosure, Notice } from "@/components/ui";
+import type { Choice, Finding, Wish } from "@/lib/contract";
+import { NotChecked, WhatWeTried } from "./coverage";
+import { Fixed } from "./fixed";
+import { answeredChoice, chosenFix, correctedRules, isSoft, notChecked, repairKey, stepOf, type CheckState } from "./model";
+import { RepairProgress } from "./repair-panel";
+import { AddItUp, Sides } from "./sides";
+import { TradeOff } from "./trade-off";
+
+export function FindingView({
+  state,
+  finding,
+  intended,
+  freshReader,
+  next,
+  onSelect,
+  onChoose,
+  onPickFix,
+  onRetry,
+  onUnanswer,
+  onBringBack,
+}: {
+  state: CheckState;
+  finding: Finding;
+  /** The teacher already said this one is meant to be so. */
+  intended: boolean;
+  /** Whether fixes here are really re-read by an AI, now or in a recorded run. */
+  freshReader: boolean;
+  /** Where to go once this one is dealt with. */
+  next: ReactNode;
+  onSelect: (id: string) => void;
+  onChoose: (choice: Choice) => void;
+  onPickFix: (id: Wish["id"] | undefined) => void;
+  onRetry: (choice: Choice, wish?: Wish) => void;
+  onUnanswer: () => void;
+  onBringBack: () => void;
+}) {
+  const step = stepOf(state, finding);
+  const choice = answeredChoice(state, finding);
+  const fix = chosenFix(state, finding.id);
+  const corrected = correctedRules(state, finding.id);
+  const total = state.findings.length;
+  const place = state.findings.indexOf(finding);
+  const other = state.findings[place + 1] ?? state.findings[place - 1];
+
+  const position =
+    total > 1 ? (
+      <div className="mb-3 flex min-h-11 flex-wrap items-center justify-between gap-x-4 text-muted">
+        <p>
+          {place + 1} of {total}, worst first
+        </p>
+        {other ? (
+          <Button variant="quiet" onClick={() => onSelect(other.id)}>
+            {place + 1 < total ? "Skip to the next" : "Back to the previous"}
+          </Button>
+        ) : null}
+      </div>
+    ) : null;
+
+  if (intended) {
+    return (
+      <article>
+        {position}
+        <h1 data-focus tabIndex={-1} className="text-[1.75rem] leading-[1.2] font-bold outline-none sm:text-[2.5rem]">
+          You said this is intended.
+        </h1>
+        <p className="mt-4 text-muted">{finding.headline}</p>
+        <p className="mt-4">We&rsquo;ll remember that on this device and won&rsquo;t raise it again.</p>
+        <div className="mt-5">
+          <Button variant="secondary" onClick={onBringBack}>
+            Ask me again
+          </Button>
+        </div>
+        <div className="mt-8 border-t border-line pt-6">{next}</div>
+      </article>
+    );
+  }
+
+  if (step === "fixed" && fix && corrected) {
+    return (
+      <article>
+        {position}
+        <Fixed
+          key={fix.key}
+          finding={finding}
+          repair={fix.repair}
+          before={state.policy}
+          pays={state.counts[fix.key]}
+          corrected={corrected}
+          freshReader={freshReader}
+        />
+        <div className="mt-8 border-t border-line pt-6">{next}</div>
+        <div className="mt-2 max-sm:text-center">
+          <Button variant="quiet" onClick={() => (choice?.wishes ? onPickFix(undefined) : onUnanswer())}>
+            {choice?.wishes ? "Compare the two fixes again" : "Choose a different answer"}
+          </Button>
+        </div>
+      </article>
+    );
+  }
+
+  if (step === "trade" && choice?.wishes) {
+    const allFailed = choice.wishes.every(
+      (wish) => state.repairs[repairKey(finding.id, choice.id, wish.id)]?.kind === "failed",
+    );
+    return (
+      <article>
+        <p className="mb-4 text-muted">{finding.headline}</p>
+        <TradeOff
+          state={state}
+          finding={finding}
+          choice={{ ...choice, wishes: choice.wishes }}
+          onPick={onPickFix}
+          onRetry={(wish) => onRetry(choice, wish)}
+          onBack={onUnanswer}
+        />
+        {/* A saved example without a fix is still worth moving on from. */}
+        {allFailed && state.source !== "paste" ? <div className="mt-8 border-t border-line pt-6">{next}</div> : null}
+      </article>
+    );
+  }
+
+  const repair = choice ? state.repairs[repairKey(finding.id, choice.id)] : undefined;
+  return (
+    <article>
+      {position}
+      {!finding.agreed ? (
+        <div className="mb-5">
+          <Notice title="We're not sure about this one.">
+            We read your rules twice and the two readings disagreed. Treat this as a question about the wording.
+          </Notice>
+        </div>
+      ) : finding.type === "OMISSION" ? (
+        <div className="mb-5">
+          <Notice title="Your rules leave something out.">
+            This isn&rsquo;t a contradiction. The rules allow more than one answer, and only your example settles it.
+          </Notice>
+        </div>
+      ) : null}
+
+      <h1
+        data-focus
+        tabIndex={-1}
+        className={`leading-[1.2] outline-none ${
+          isSoft(finding) ? "text-[1.375rem] font-semibold sm:text-[1.875rem]" : "text-[1.75rem] font-bold sm:text-[2.75rem] sm:leading-[1.12]"
+        }`}
+      >
+        {finding.headline}
+      </h1>
+      {finding.headline.includes(finding.situation.replace(/\.$/, "")) ? null : (
+        <p className="mt-3 text-muted sm:text-lg">{finding.situation}</p>
+      )}
+
+      <div className="mt-6 sm:mt-8">
+        <Sides finding={finding} text={state.text} />
+      </div>
+      {finding.assumptions.length > 0 ? (
+        <p className="my-4 text-sm text-muted">{assumed(finding.assumptions)}</p>
+      ) : null}
+      {finding.sides.some((side) => side.steps.length > 0) ? (
+        <Disclosure summary="Add it up yourself">
+          <AddItUp sides={finding.sides} />
+        </Disclosure>
+      ) : null}
+
+      <section className="mt-8" aria-labelledby="question">
+        <h2 id="question" className="text-xl leading-snug font-bold sm:text-2xl">
+          {finding.question}
+        </h2>
+        <div className="mt-4">
+          {choice && repair && repair.kind !== "fixed" ? (
+            <>
+              <p className="mb-4 text-muted">You chose: {choice.label}</p>
+              <RepairProgress
+                repair={repair}
+                isSample={state.source === "saved"}
+                onRetry={() => onRetry(choice)}
+                onClear={onUnanswer}
+              />
+            </>
+          ) : (
+            <ChoiceButtons
+              choices={finding.choices}
+              onChoose={(id) => {
+                const picked = finding.choices.find((c) => c.id === id);
+                if (picked) onChoose(picked);
+              }}
+            />
+          )}
+        </div>
+      </section>
+
+      {repair?.kind === "failed" && state.source !== "paste" ? (
+        <div className="mt-8 border-t border-line pt-6">{next}</div>
+      ) : null}
+      <ScopeNote state={state} />
+    </article>
+  );
+}
+
+/** What stands behind the result, and what is missing from it. Folded away: results come first. */
+function ScopeNote({ state }: { state: CheckState }) {
+  if (state.streaming || state.searching) return null;
+  const missing = notChecked(state).length;
+  if (!state.search && !state.selfExam && missing === 0) return null;
+  return (
+    <div className="mt-8">
+      <Disclosure summary={missing > 0 ? "What we tried, and what we couldn't check" : "What we tried"}>
+        <div className="space-y-6">
+          <WhatWeTried state={state} />
+          <NotChecked state={state} />
+        </div>
+      </Disclosure>
+    </div>
+  );
+}
+
+/** Whole sentences are kept word for word. Bare phrases are joined into one. */
+function assumed(items: string[]): string {
+  const sentences = items.filter((item) => item.trim().endsWith("."));
+  const phrases = items.filter((item) => !item.trim().endsWith("."));
+  return [...sentences, ...(phrases.length > 0 ? [`Assumes ${phrases.join("; ")}.`] : [])].join(" ");
+}

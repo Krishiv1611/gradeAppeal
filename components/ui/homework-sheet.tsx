@@ -1,21 +1,6 @@
 import type { Tag } from "./cause-mark";
-import { tick, write } from "./handwriting";
-
-/*
-  One sheet of perfect homework. The drawing never depends on props: only the
-  mark in the corner box does. The name line is blank on purpose.
-*/
-const WORK = [
-  write("3x + 4 = 19", 11, 43),
-  write("3x = 15", 11, 58),
-  write("x = 5", 11, 73),
-  write("3^2 + 4^2 = 25", 11, 102),
-  write("c = 5", 11, 117),
-  // The right triangle the second question is about.
-  "M86.6 119.2L86.2 142.4L106.8 142.1C100 134.4 93.4 126.8 86.6 119.2",
-  "M86.3 138.2L90.4 138.1L90.5 142.2",
-].join("");
-const TICKS = [tick(56, 72, 1.15), tick(56, 116, 1.15)].join("");
+import { TICKS, WORK } from "./homework-drawing";
+import { isWords } from "./words";
 
 export function HomeworkSheet({
   mark,
@@ -26,10 +11,16 @@ export function HomeworkSheet({
   tag?: Tag;
   size?: "sm" | "md" | "lg";
 }) {
+  // Words don't fit the corner box. "Not accepted" is no mark at all, so it shows a dash.
+  const refused = mark !== undefined && /^not accepted$/i.test(mark);
+  const words = mark !== undefined && isWords(mark);
+  const shown = refused ? "\u2013" : words ? "?" : mark;
   const label =
     mark === undefined
       ? "The same perfect homework, not marked yet"
-      : `The same perfect homework, marked ${mark}`;
+      : words
+        ? `The same perfect homework. ${mark}`
+        : `The same perfect homework, marked ${mark}`;
 
   return (
     <span className="ga-sheet" data-size={size}>
@@ -43,15 +34,15 @@ export function HomeworkSheet({
         <path className="ga-sheet-work" d={WORK} />
         <path className="ga-sheet-tick" d={TICKS} />
         <path className="ga-sheet-box" data-filled={mark !== undefined} d="M66 1H119V34H66Z" />
-        {mark !== undefined ? (
+        {shown !== undefined ? (
           <text
             className="ga-sheet-mark"
             x="92.5"
-            y={mark.length > 3 ? 24 : 26}
-            fontSize={mark.length > 3 ? 80 / mark.length : 25}
+            y={shown.length > 3 ? 24 : 26}
+            fontSize={shown.length > 3 ? 80 / shown.length : 25}
             textAnchor="middle"
           >
-            {mark}
+            {shown}
           </text>
         ) : null}
       </svg>

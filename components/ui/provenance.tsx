@@ -21,7 +21,7 @@ export function Provenance({ sample, onRunLive }: { sample: Sample; onRunLive?: 
       <p>
         {provenance.kind === "recorded"
           ? `Recorded run, ${day(provenance.at)}, ${provenance.model}`
-          : "Worked out by code from a hand-checked reading"}
+          : "Prepared in advance, not a live AI run. Marks worked out by code."}
       </p>
       {onRunLive ? (
         <Button variant="quiet" onClick={onRunLive}>

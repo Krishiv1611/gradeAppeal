@@ -8,6 +8,7 @@ import {
   CopyButton,
   CoverStrip,
   Disclosure,
+  EffectDots,
   Grade,
   HomeworkSheet,
   LinkButton,
@@ -17,7 +18,7 @@ import {
   Provenance,
   Steps,
 } from "@/components/ui";
-import type { Sample } from "@/lib/contract";
+import type { Affected, Sample } from "@/lib/contract";
 
 /* Specimen words, written for this page. They are not from a real policy. */
 const POLICY = `Specimen policy
@@ -60,6 +61,25 @@ const handEncoded: Sample = {
   provenance: { kind: "hand_encoded", at: "2026-01-02T00:00:00Z", note: "" },
 };
 
+/* Made-up crowds, only to show the shapes. */
+function crowd(lose: number, gain: number, unknown: number): Affected[] {
+  return Array.from({ length: 100 }, (_, i): Affected => {
+    const student = { specimen: i };
+    if (i < lose) return { student, before: "70", after: "50", effect: "lose" };
+    if (i < lose + gain) return { student, before: "50", after: "70", effect: "gain" };
+    if (i < 100 - unknown) return { student, before: "100", after: "100", effect: "same" };
+    return {
+      student,
+      before: "The rules do not say",
+      after: "The rules do not say",
+      effect: "unknown",
+    };
+  });
+}
+const LOWER = crowd(23, 0, 6);
+const RAISE = crowd(0, 38, 6);
+const MIXED = crowd(12, 9, 4);
+
 function Specimen({ name, children }: { name: string; children: ReactNode }) {
   return (
     <section className="grid gap-5 border-t border-line py-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
@@ -73,6 +93,7 @@ export function Kit() {
   const [landed, setLanded] = useState(false);
   const [covered, setCovered] = useState(true);
   const [redraw, setRedraw] = useState(0);
+  const [picked, setPicked] = useState<Affected>();
   const rows = [
     { who: "Came to class", mark: "50", tag: "A" as const },
     { who: "Skipped, no excuse", mark: "70", tag: "B" as const },
@@ -121,6 +142,57 @@ export function Kit() {
           <Grade value="A-" />
           <Grade value="B+" size="side" />
           <Grade value="82.5" size="hero" />
+        </div>
+      </Specimen>
+
+      <Specimen name="Grade, words and letters">
+        <ul id="words">
+          {[
+            { who: "Came to class", mark: "Not accepted", letter: "" },
+            { who: "Skipped, no excuse", mark: "70", letter: "C" },
+            { who: "Suspended", mark: "100", letter: "A" },
+          ].map((row) => (
+            <li
+              key={row.who}
+              className="flex min-h-28 items-center gap-3 border-b border-line py-4 sm:gap-8"
+            >
+              <HomeworkSheet size="sm" mark={landed ? row.mark : undefined} />
+              <span className="flex-1 font-semibold leading-tight sm:text-2xl">{row.who}</span>
+              <Grade
+                size="hero"
+                value={landed ? row.mark : "?"}
+                letter={landed ? row.letter : ""}
+                tone={landed ? "ink" : "muted"}
+              />
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap items-baseline gap-6">
+          <Grade value="Not accepted" size="side" />
+          <Grade value="70" letter="C" size="side" />
+          <Grade value="Not accepted" />
+          <Grade value="50" letter="F" />
+          <Grade value="The rules do not say" size="side" />
+        </div>
+      </Specimen>
+
+      <Specimen name="EffectDots">
+        <div className="grid gap-10">
+          <div id="mixed">
+            <EffectDots
+              dots={MIXED}
+              picked={picked}
+              onPick={setPicked}
+              label="Pick a student to see their marks"
+            />
+            <p className="mt-4 min-h-6">
+              {picked
+                ? `Before: ${picked.before}. After: ${picked.after}.`
+                : "Tap a dot to see that student."}
+            </p>
+          </div>
+          <EffectDots dots={LOWER} label="Students affected by lowering" />
+          <EffectDots dots={RAISE} label="Students affected by raising" />
         </div>
       </Specimen>
 

@@ -1,0 +1,11 @@
+Late homework
+
+Homework is marked out of 100. Homework handed in on time keeps its full mark.
+
+Homework handed in late loses 10 marks for each day it is late. The mark never goes below 0.
+
+Homework is not accepted from the sixth day.
+
+These rules are the same for every student, whatever the reason for being late.
+
+Example: homework that earned 80 marks and is two days late gets 60.

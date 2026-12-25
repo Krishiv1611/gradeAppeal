@@ -11,4 +11,6 @@ export { Steps } from "./steps";
 export { Notice } from "./notice";
 export { Provenance } from "./provenance";
 export { SiteHeader } from "./site-header";
+export { SiteFooter } from "./site-footer";
 export { CopyButton } from "./copy-button";
+export { EffectDots } from "./effect-dots";

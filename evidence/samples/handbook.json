@@ -1,0 +1,1411 @@
+{
+  "id": "handbook",
+  "title": "US public high school handbook, 2025-26",
+  "sourceUrl": "https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/1537/Tyler_ISD/2302889/ECHS_Grading_Handbook.pdf",
+  "provenance": {
+    "kind": "hand_encoded",
+    "at": "2026-12-25",
+    "note": "The rules were typed in by hand from pages 18 and 21 of the source and the marks were computed by code. No AI run is recorded here. The order of responsibility (came to class, skipped, suspended) is our assumption, not the handbook's. The two fixes were written by us in advance and checked by code."
+  },
+  "text": "Make-Up Work and Late Projects – Grading Penalties\n\nA student will be allowed at least three calendar days from the day the student returns to campus for each day of absence to make up missed class work or assignments. It is the responsibility of the student to secure the assignments from the teacher and make up the work. The student should contact the teacher to make arrangements to obtain the assignments on the day he or she returns to class. In the event the teacher is unable to provide the assignment to the student on the day he/she returns, the three day period will begin at the point the student receives the assignments from the teacher. The make-up work shall be determined by the teacher based on the instructional objectives for the subject or course and the needs of the individual student in mastering the essential knowledge and skills or in meeting subject or course requirements. Any extenuating circumstances or delay in completing the missed work must be approved by the principal or designee.\n\nStudents shall be expected to make up assessments after absences. Make up work of daily assignments will be at teacher discretion as long as the minimum number of required grades is still met. Students shall receive a zero for any assignment or test not made up within the allotted time. Teachers may assign a penalty to any project turned in after the due date in accordance with previously established guidelines approved by the principal and disseminated to students. The grade for late work after an unexcused absence shall be 70 percent of the original score. The allotted time to make up work for excessive unexcused absences will be at the discretion of the principal. Make-up work from absences due to suspension do not incur a penalty as long as completed within the allotted time allowed.\n\nLate assignments apply to students that attend class but did not submit the assignment on or before the assignment deadline or due date. All assignments are expected to be submitted on or before the deadline as stated by the instructor. Seventy (70) is the maximum grade for work submitted one day late. Fifty (50) is the maximum grade for work that is submitted two days late. Work will not be accepted late starting the third day unless prior arrangements have been made with the teacher.\n\nWhen numeric scores are converted, the following scale is applicable:\n\n90 – 100 A\n80 – 89 B\n70 – 79 C\nBelow 70 F\n\nProgress Report and report card grades of 70 or greater indicate that a student is meeting the required state and local passing standard. Any progress report or report card grade below 70 indicates that a student is failing to master the state student expectations (SE’s).",
+  "policy": {
+    "scale": [
+      {
+        "letter": "A",
+        "min": 90,
+        "passes": true,
+        "span": {
+          "quote": "90 – 100 A",
+          "start": 2382,
+          "end": 2392
+        }
+      },
+      {
+        "letter": "B",
+        "min": 80,
+        "passes": true,
+        "span": {
+          "quote": "80 – 89 B",
+          "start": 2393,
+          "end": 2402
+        }
+      },
+      {
+        "letter": "C",
+        "min": 70,
+        "passes": true,
+        "span": {
+          "quote": "70 – 79 C",
+          "start": 2403,
+          "end": 2412
+        }
+      },
+      {
+        "letter": "F",
+        "min": 0,
+        "passes": false,
+        "span": {
+          "quote": "Below 70 F",
+          "start": 2413,
+          "end": 2423
+        }
+      }
+    ],
+    "fields": [
+      {
+        "id": "work_mark",
+        "kind": "number",
+        "label": "Mark the work earned",
+        "unit": "percent",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "better": "up"
+      },
+      {
+        "id": "days_late",
+        "kind": "number",
+        "label": "Days after the original due date",
+        "unit": "days",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "better": "down"
+      },
+      {
+        "id": "status",
+        "kind": "status",
+        "label": "Why it was late",
+        "values": [
+          {
+            "id": "came_to_class",
+            "label": "Came to class",
+            "conduct": 1,
+            "span": {
+              "quote": "students that attend class but did not submit the assignment on or before the assignment deadline or due date",
+              "start": 1845,
+              "end": 1954
+            }
+          },
+          {
+            "id": "unexcused",
+            "label": "Skipped, no excuse",
+            "conduct": 2,
+            "span": {
+              "quote": "late work after an unexcused absence",
+              "start": 1504,
+              "end": 1540
+            }
+          },
+          {
+            "id": "suspended",
+            "label": "Suspended",
+            "conduct": 3,
+            "span": {
+              "quote": "absences due to suspension",
+              "start": 1713,
+              "end": 1739
+            }
+          }
+        ]
+      }
+    ],
+    "readings": [
+      {
+        "id": "as_written",
+        "label": "As written",
+        "because": [
+          {
+            "quote": "Late assignments apply to students that attend class",
+            "start": 1819,
+            "end": 1871
+          },
+          {
+            "quote": "The grade for late work after an unexcused absence shall be 70 percent of the original score",
+            "start": 1490,
+            "end": 1582
+          },
+          {
+            "quote": "absences due to suspension do not incur a penalty",
+            "start": 1713,
+            "end": 1762
+          }
+        ],
+        "result": {
+          "op": "if",
+          "when": {
+            "op": "is",
+            "field": "status",
+            "value": "came_to_class"
+          },
+          "then": {
+            "op": "if",
+            "when": {
+              "op": "eq",
+              "a": {
+                "op": "ref",
+                "id": "days_late"
+              },
+              "b": {
+                "op": "const",
+                "value": 2,
+                "span": {
+                  "quote": "Fifty (50) is the maximum grade for work that is submitted two days late.",
+                  "start": 2123,
+                  "end": 2196
+                }
+              }
+            },
+            "then": {
+              "op": "min",
+              "xs": [
+                {
+                  "op": "ref",
+                  "id": "work_mark"
+                },
+                {
+                  "op": "const",
+                  "value": 50,
+                  "span": {
+                    "quote": "Fifty (50) is the maximum grade for work that is submitted two days late.",
+                    "start": 2123,
+                    "end": 2196
+                  }
+                }
+              ]
+            },
+            "else": {
+              "op": "if",
+              "when": {
+                "op": "eq",
+                "a": {
+                  "op": "ref",
+                  "id": "days_late"
+                },
+                "b": {
+                  "op": "const",
+                  "value": 1,
+                  "span": {
+                    "quote": "Seventy (70) is the maximum grade for work submitted one day late.",
+                    "start": 2056,
+                    "end": 2122
+                  }
+                }
+              },
+              "then": {
+                "op": "min",
+                "xs": [
+                  {
+                    "op": "ref",
+                    "id": "work_mark"
+                  },
+                  {
+                    "op": "const",
+                    "value": 70,
+                    "span": {
+                      "quote": "Seventy (70) is the maximum grade for work submitted one day late.",
+                      "start": 2056,
+                      "end": 2122
+                    }
+                  }
+                ]
+              },
+              "else": {
+                "op": "if",
+                "when": {
+                  "op": "lte",
+                  "a": {
+                    "op": "ref",
+                    "id": "days_late"
+                  },
+                  "b": {
+                    "op": "const",
+                    "value": 0,
+                    "span": {
+                      "quote": "on or before the assignment deadline or due date",
+                      "start": 1906,
+                      "end": 1954
+                    }
+                  }
+                },
+                "then": {
+                  "op": "ref",
+                  "id": "work_mark"
+                },
+                "else": {
+                  "op": "not_accepted",
+                  "span": {
+                    "quote": "Work will not be accepted late starting the third day unless prior arrangements have been made with the teacher.",
+                    "start": 2197,
+                    "end": 2309
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "op": "if",
+            "when": {
+              "op": "is",
+              "field": "status",
+              "value": "unexcused"
+            },
+            "then": {
+              "op": "if",
+              "when": {
+                "op": "lte",
+                "a": {
+                  "op": "ref",
+                  "id": "days_late"
+                },
+                "b": {
+                  "op": "const",
+                  "value": 0,
+                  "span": {
+                    "quote": "on or before the assignment deadline or due date",
+                    "start": 1906,
+                    "end": 1954
+                  }
+                }
+              },
+              "then": {
+                "op": "ref",
+                "id": "work_mark"
+              },
+              "else": {
+                "op": "mul",
+                "xs": [
+                  {
+                    "op": "ref",
+                    "id": "work_mark"
+                  },
+                  {
+                    "op": "const",
+                    "value": 0.7,
+                    "span": {
+                      "quote": "The grade for late work after an unexcused absence shall be 70 percent of the original score.",
+                      "start": 1490,
+                      "end": 1583
+                    }
+                  }
+                ]
+              }
+            },
+            "else": {
+              "op": "sub",
+              "a": {
+                "op": "ref",
+                "id": "work_mark"
+              },
+              "b": {
+                "op": "const",
+                "value": 0,
+                "span": {
+                  "quote": "Make-up work from absences due to suspension do not incur a penalty as long as completed within the allotted time allowed.",
+                  "start": 1695,
+                  "end": 1817
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "examples": [],
+    "notModelled": [
+      {
+        "span": {
+          "quote": "Make up work of daily assignments will be at teacher discretion as long as the minimum number of required grades is still met.",
+          "start": 1085,
+          "end": 1211
+        },
+        "why": "This depends on the teacher's judgement. We assume the teacher accepts the work."
+      },
+      {
+        "span": {
+          "quote": "Students shall receive a zero for any assignment or test not made up within the allotted time.",
+          "start": 1212,
+          "end": 1306
+        },
+        "why": "We assume the make-up window is still open."
+      },
+      {
+        "span": {
+          "quote": "A student will be allowed at least three calendar days from the day the student returns to campus for each day of absence to make up missed class work or assignments.",
+          "start": 52,
+          "end": 218
+        },
+        "why": "The window depends on how many days were missed. We assume it is still open."
+      },
+      {
+        "span": {
+          "quote": "Teachers may assign a penalty to any project turned in after the due date in accordance with previously established guidelines approved by the principal and disseminated to students.",
+          "start": 1307,
+          "end": 1489
+        },
+        "why": "This is about projects, and the guidelines are not in this text. We only checked ordinary homework."
+      },
+      {
+        "span": {
+          "quote": "The allotted time to make up work for excessive unexcused absences will be at the discretion of the principal.",
+          "start": 1584,
+          "end": 1694
+        },
+        "why": "This depends on the principal's judgement. We assume one ordinary unexcused absence."
+      },
+      {
+        "span": {
+          "quote": "Any extenuating circumstances or delay in completing the missed work must be approved by the principal or designee.",
+          "start": 902,
+          "end": 1017
+        },
+        "why": "This depends on the principal's judgement."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "conduct-2c997fa45bae1518",
+      "type": "CONDUCT",
+      "headline": "Skipping class beats coming to class. With everything else the same, it gets 70 instead of 50.",
+      "situation": "The work earned 100 marks. It was handed in 2 days late. Only this differs: why it was late.",
+      "sides": [
+        {
+          "label": "Came to class",
+          "result": "50",
+          "letter": "F",
+          "passes": false,
+          "student": {
+            "work_mark": 100,
+            "days_late": 2,
+            "status": "came_to_class"
+          },
+          "spans": [
+            {
+              "quote": "Fifty (50) is the maximum grade for work that is submitted two days late.",
+              "start": 2123,
+              "end": 2196
+            }
+          ],
+          "steps": [
+            "Days after the original due date (2) is equal to 2",
+            "The lower of 100 and 50 is 50"
+          ]
+        },
+        {
+          "label": "Skipped, no excuse",
+          "result": "70",
+          "letter": "C",
+          "passes": true,
+          "student": {
+            "work_mark": 100,
+            "days_late": 2,
+            "status": "unexcused"
+          },
+          "spans": [
+            {
+              "quote": "The grade for late work after an unexcused absence shall be 70 percent of the original score.",
+              "start": 1490,
+              "end": 1583
+            }
+          ],
+          "steps": [
+            "Days after the original due date (2) is more than 0",
+            "100 × 0.7 = 70"
+          ]
+        },
+        {
+          "label": "Suspended",
+          "result": "100",
+          "letter": "A",
+          "passes": true,
+          "student": {
+            "work_mark": 100,
+            "days_late": 2,
+            "status": "suspended"
+          },
+          "spans": [
+            {
+              "quote": "Make-up work from absences due to suspension do not incur a penalty as long as completed within the allotted time allowed.",
+              "start": 1695,
+              "end": 1817
+            }
+          ],
+          "steps": [
+            "100 - 0 = 100"
+          ]
+        }
+      ],
+      "question": "Should skipping class ever beat coming to class?",
+      "choices": [
+        {
+          "id": "no",
+          "label": "No",
+          "wanted": "A student marked \"Skipped, no excuse\" must never get a better result than a student marked \"Came to class\" when everything else is the same. Every other student must keep exactly the same result as now.",
+          "wishes": [
+            {
+              "id": "lower",
+              "label": "Lower the student who skipped",
+              "wanted": "A student with an unexcused absence must never get more than a student who came to class and handed in the same work on the same day, on any day. If the work would be refused from the student who came, it is refused from the absent student too. Do not change anything for students who came."
+            },
+            {
+              "id": "raise",
+              "label": "Raise the student who came",
+              "wanted": "A student who came to class must never get less than a student with an unexcused absence would get for the same work on the same day, on any day, including the third day and later. Do not lower anyone."
+            }
+          ]
+        },
+        {
+          "id": "intended",
+          "label": "Yes, that's intended",
+          "wanted": null
+        }
+      ],
+      "assumptions": [
+        "Assumes the work earns 100, the teacher accepts the make-up work, the make-up window is open, and there was no prior arrangement."
+      ],
+      "harm": 60,
+      "agreed": true
+    }
+  ],
+  "repairs": {
+    "conduct-2c997fa45bae1518:no:lower": [
+      {
+        "type": "fixed",
+        "edits": [
+          {
+            "old": "The grade for late work after an unexcused absence shall be 70 percent of the original score.",
+            "new": "The grade for late work after an unexcused absence shall be 70 percent of the original score, and never more than fifty (50) for work submitted two days late. This work will not be accepted starting the third day after the due date, even if make-up time remains."
+          }
+        ],
+        "newText": "Make-Up Work and Late Projects – Grading Penalties\n\nA student will be allowed at least three calendar days from the day the student returns to campus for each day of absence to make up missed class work or assignments. It is the responsibility of the student to secure the assignments from the teacher and make up the work. The student should contact the teacher to make arrangements to obtain the assignments on the day he or she returns to class. In the event the teacher is unable to provide the assignment to the student on the day he/she returns, the three day period will begin at the point the student receives the assignments from the teacher. The make-up work shall be determined by the teacher based on the instructional objectives for the subject or course and the needs of the individual student in mastering the essential knowledge and skills or in meeting subject or course requirements. Any extenuating circumstances or delay in completing the missed work must be approved by the principal or designee.\n\nStudents shall be expected to make up assessments after absences. Make up work of daily assignments will be at teacher discretion as long as the minimum number of required grades is still met. Students shall receive a zero for any assignment or test not made up within the allotted time. Teachers may assign a penalty to any project turned in after the due date in accordance with previously established guidelines approved by the principal and disseminated to students. The grade for late work after an unexcused absence shall be 70 percent of the original score, and never more than fifty (50) for work submitted two days late. This work will not be accepted starting the third day after the due date, even if make-up time remains. The allotted time to make up work for excessive unexcused absences will be at the discretion of the principal. Make-up work from absences due to suspension do not incur a penalty as long as completed within the allotted time allowed.\n\nLate assignments apply to students that attend class but did not submit the assignment on or before the assignment deadline or due date. All assignments are expected to be submitted on or before the deadline as stated by the instructor. Seventy (70) is the maximum grade for work submitted one day late. Fifty (50) is the maximum grade for work that is submitted two days late. Work will not be accepted late starting the third day unless prior arrangements have been made with the teacher.\n\nWhen numeric scores are converted, the following scale is applicable:\n\n90 – 100 A\n80 – 89 B\n70 – 79 C\nBelow 70 F\n\nProgress Report and report card grades of 70 or greater indicate that a student is meeting the required state and local passing standard. Any progress report or report card grade below 70 indicates that a student is failing to master the state student expectations (SE’s).",
+        "sides": [
+          {
+            "label": "Came to class",
+            "result": "50",
+            "letter": "F",
+            "passes": false,
+            "student": {
+              "work_mark": 100,
+              "days_late": 2,
+              "status": "came_to_class"
+            },
+            "spans": [
+              {
+                "quote": "Fifty (50) is the maximum grade for work that is submitted two days late.",
+                "start": 2292,
+                "end": 2365
+              }
+            ],
+            "steps": [
+              "Days after the original due date (2) is equal to 2",
+              "The lower of 100 and 50 is 50"
+            ]
+          },
+          {
+            "label": "Skipped, no excuse",
+            "result": "50",
+            "letter": "F",
+            "passes": false,
+            "student": {
+              "work_mark": 100,
+              "days_late": 2,
+              "status": "unexcused"
+            },
+            "spans": [
+              {
+                "quote": "never more than fifty (50) for work submitted two days late",
+                "start": 1588,
+                "end": 1647
+              }
+            ],
+            "steps": [
+              "Days after the original due date (2) is more than 0",
+              "Days after the original due date (2) is equal to 2",
+              "100 × 0.7 = 70",
+              "The lower of 70 and 50 is 50"
+            ]
+          },
+          {
+            "label": "Suspended",
+            "result": "100",
+            "letter": "A",
+            "passes": true,
+            "student": {
+              "work_mark": 100,
+              "days_late": 2,
+              "status": "suspended"
+            },
+            "spans": [
+              {
+                "quote": "Make-up work from absences due to suspension do not incur a penalty as long as completed within the allotted time allowed.",
+                "start": 1864,
+                "end": 1986
+              }
+            ],
+            "steps": [
+              "100 - 0 = 100"
+            ]
+          }
+        ],
+        "summary": "Coming to class and skipping now both get 50. Skipping never gets more. Checked by code for every mark and every day.",
+        "policyAfter": {
+          "scale": [
+            {
+              "letter": "A",
+              "min": 90,
+              "passes": true,
+              "span": {
+                "quote": "90 – 100 A",
+                "start": 2551,
+                "end": 2561
+              }
+            },
+            {
+              "letter": "B",
+              "min": 80,
+              "passes": true,
+              "span": {
+                "quote": "80 – 89 B",
+                "start": 2562,
+                "end": 2571
+              }
+            },
+            {
+              "letter": "C",
+              "min": 70,
+              "passes": true,
+              "span": {
+                "quote": "70 – 79 C",
+                "start": 2572,
+                "end": 2581
+              }
+            },
+            {
+              "letter": "F",
+              "min": 0,
+              "passes": false,
+              "span": {
+                "quote": "Below 70 F",
+                "start": 2582,
+                "end": 2592
+              }
+            }
+          ],
+          "fields": [
+            {
+              "id": "work_mark",
+              "kind": "number",
+              "label": "Mark the work earned",
+              "unit": "percent",
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "better": "up"
+            },
+            {
+              "id": "days_late",
+              "kind": "number",
+              "label": "Days after the original due date",
+              "unit": "days",
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "better": "down"
+            },
+            {
+              "id": "status",
+              "kind": "status",
+              "label": "Why it was late",
+              "values": [
+                {
+                  "id": "came_to_class",
+                  "label": "Came to class",
+                  "conduct": 1,
+                  "span": {
+                    "quote": "students that attend class but did not submit the assignment on or before the assignment deadline or due date",
+                    "start": 2014,
+                    "end": 2123
+                  }
+                },
+                {
+                  "id": "unexcused",
+                  "label": "Skipped, no excuse",
+                  "conduct": 2,
+                  "span": {
+                    "quote": "late work after an unexcused absence",
+                    "start": 1504,
+                    "end": 1540
+                  }
+                },
+                {
+                  "id": "suspended",
+                  "label": "Suspended",
+                  "conduct": 3,
+                  "span": {
+                    "quote": "absences due to suspension",
+                    "start": 1882,
+                    "end": 1908
+                  }
+                }
+              ]
+            }
+          ],
+          "readings": [
+            {
+              "id": "as_written",
+              "label": "As written",
+              "because": [
+                {
+                  "quote": "Late assignments apply to students that attend class",
+                  "start": 1988,
+                  "end": 2040
+                },
+                {
+                  "quote": "The grade for late work after an unexcused absence shall be 70 percent of the original score",
+                  "start": 1490,
+                  "end": 1582
+                },
+                {
+                  "quote": "absences due to suspension do not incur a penalty",
+                  "start": 1882,
+                  "end": 1931
+                }
+              ],
+              "result": {
+                "op": "if",
+                "when": {
+                  "op": "is",
+                  "field": "status",
+                  "value": "came_to_class"
+                },
+                "then": {
+                  "op": "if",
+                  "when": {
+                    "op": "eq",
+                    "a": {
+                      "op": "ref",
+                      "id": "days_late"
+                    },
+                    "b": {
+                      "op": "const",
+                      "value": 2,
+                      "span": {
+                        "quote": "Fifty (50) is the maximum grade for work that is submitted two days late.",
+                        "start": 2292,
+                        "end": 2365
+                      }
+                    }
+                  },
+                  "then": {
+                    "op": "min",
+                    "xs": [
+                      {
+                        "op": "ref",
+                        "id": "work_mark"
+                      },
+                      {
+                        "op": "const",
+                        "value": 50,
+                        "span": {
+                          "quote": "Fifty (50) is the maximum grade for work that is submitted two days late.",
+                          "start": 2292,
+                          "end": 2365
+                        }
+                      }
+                    ]
+                  },
+                  "else": {
+                    "op": "if",
+                    "when": {
+                      "op": "eq",
+                      "a": {
+                        "op": "ref",
+                        "id": "days_late"
+                      },
+                      "b": {
+                        "op": "const",
+                        "value": 1,
+                        "span": {
+                          "quote": "Seventy (70) is the maximum grade for work submitted one day late.",
+                          "start": 2225,
+                          "end": 2291
+                        }
+                      }
+                    },
+                    "then": {
+                      "op": "min",
+                      "xs": [
+                        {
+                          "op": "ref",
+                          "id": "work_mark"
+                        },
+                        {
+                          "op": "const",
+                          "value": 70,
+                          "span": {
+                            "quote": "Seventy (70) is the maximum grade for work submitted one day late.",
+                            "start": 2225,
+                            "end": 2291
+                          }
+                        }
+                      ]
+                    },
+                    "else": {
+                      "op": "if",
+                      "when": {
+                        "op": "lte",
+                        "a": {
+                          "op": "ref",
+                          "id": "days_late"
+                        },
+                        "b": {
+                          "op": "const",
+                          "value": 0,
+                          "span": {
+                            "quote": "on or before the assignment deadline or due date",
+                            "start": 2075,
+                            "end": 2123
+                          }
+                        }
+                      },
+                      "then": {
+                        "op": "ref",
+                        "id": "work_mark"
+                      },
+                      "else": {
+                        "op": "not_accepted",
+                        "span": {
+                          "quote": "Work will not be accepted late starting the third day unless prior arrangements have been made with the teacher.",
+                          "start": 2366,
+                          "end": 2478
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "op": "if",
+                  "when": {
+                    "op": "is",
+                    "field": "status",
+                    "value": "unexcused"
+                  },
+                  "then": {
+                    "op": "if",
+                    "when": {
+                      "op": "lte",
+                      "a": {
+                        "op": "ref",
+                        "id": "days_late"
+                      },
+                      "b": {
+                        "op": "const",
+                        "value": 0,
+                        "span": {
+                          "quote": "on or before the assignment deadline or due date",
+                          "start": 2075,
+                          "end": 2123
+                        }
+                      }
+                    },
+                    "then": {
+                      "op": "ref",
+                      "id": "work_mark"
+                    },
+                    "else": {
+                      "op": "if",
+                      "when": {
+                        "op": "eq",
+                        "a": {
+                          "op": "ref",
+                          "id": "days_late"
+                        },
+                        "b": {
+                          "op": "const",
+                          "value": 2,
+                          "span": {
+                            "quote": "never more than fifty (50) for work submitted two days late",
+                            "start": 1588,
+                            "end": 1647
+                          }
+                        }
+                      },
+                      "then": {
+                        "op": "min",
+                        "xs": [
+                          {
+                            "op": "mul",
+                            "xs": [
+                              {
+                                "op": "ref",
+                                "id": "work_mark"
+                              },
+                              {
+                                "op": "const",
+                                "value": 0.7,
+                                "span": {
+                                  "quote": "The grade for late work after an unexcused absence shall be 70 percent of the original score",
+                                  "start": 1490,
+                                  "end": 1582
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "op": "const",
+                            "value": 50,
+                            "span": {
+                              "quote": "never more than fifty (50) for work submitted two days late",
+                              "start": 1588,
+                              "end": 1647
+                            }
+                          }
+                        ]
+                      },
+                      "else": {
+                        "op": "if",
+                        "when": {
+                          "op": "gte",
+                          "a": {
+                            "op": "ref",
+                            "id": "days_late"
+                          },
+                          "b": {
+                            "op": "const",
+                            "value": 3,
+                            "span": {
+                              "quote": "This work will not be accepted starting the third day after the due date, even if make-up time remains.",
+                              "start": 1649,
+                              "end": 1752
+                            }
+                          }
+                        },
+                        "then": {
+                          "op": "not_accepted",
+                          "span": {
+                            "quote": "This work will not be accepted starting the third day after the due date, even if make-up time remains.",
+                            "start": 1649,
+                            "end": 1752
+                          }
+                        },
+                        "else": {
+                          "op": "mul",
+                          "xs": [
+                            {
+                              "op": "ref",
+                              "id": "work_mark"
+                            },
+                            {
+                              "op": "const",
+                              "value": 0.7,
+                              "span": {
+                                "quote": "The grade for late work after an unexcused absence shall be 70 percent of the original score",
+                                "start": 1490,
+                                "end": 1582
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "op": "sub",
+                    "a": {
+                      "op": "ref",
+                      "id": "work_mark"
+                    },
+                    "b": {
+                      "op": "const",
+                      "value": 0,
+                      "span": {
+                        "quote": "Make-up work from absences due to suspension do not incur a penalty as long as completed within the allotted time allowed.",
+                        "start": 1864,
+                        "end": 1986
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "examples": [],
+          "notModelled": [
+            {
+              "span": {
+                "quote": "Make up work of daily assignments will be at teacher discretion as long as the minimum number of required grades is still met.",
+                "start": 1085,
+                "end": 1211
+              },
+              "why": "This depends on the teacher's judgement. We assume the teacher accepts the work."
+            },
+            {
+              "span": {
+                "quote": "Students shall receive a zero for any assignment or test not made up within the allotted time.",
+                "start": 1212,
+                "end": 1306
+              },
+              "why": "We assume the make-up window is still open."
+            },
+            {
+              "span": {
+                "quote": "A student will be allowed at least three calendar days from the day the student returns to campus for each day of absence to make up missed class work or assignments.",
+                "start": 52,
+                "end": 218
+              },
+              "why": "The window depends on how many days were missed. We assume it is still open."
+            },
+            {
+              "span": {
+                "quote": "Teachers may assign a penalty to any project turned in after the due date in accordance with previously established guidelines approved by the principal and disseminated to students.",
+                "start": 1307,
+                "end": 1489
+              },
+              "why": "This is about projects, and the guidelines are not in this text. We only checked ordinary homework."
+            },
+            {
+              "span": {
+                "quote": "The allotted time to make up work for excessive unexcused absences will be at the discretion of the principal.",
+                "start": 1753,
+                "end": 1863
+              },
+              "why": "This depends on the principal's judgement. We assume one ordinary unexcused absence."
+            },
+            {
+              "span": {
+                "quote": "Any extenuating circumstances or delay in completing the missed work must be approved by the principal or designee.",
+                "start": 902,
+                "end": 1017
+              },
+              "why": "This depends on the principal's judgement."
+            }
+          ]
+        }
+      },
+      {
+        "type": "done",
+        "model": "prepared in advance",
+        "at": "2026-12-25T00:00:00.000Z",
+        "aiCalls": 0,
+        "ms": 0
+      }
+    ],
+    "conduct-2c997fa45bae1518:no:raise": [
+      {
+        "type": "fixed",
+        "edits": [
+          {
+            "old": "Fifty (50) is the maximum grade for work that is submitted two days late. Work will not be accepted late starting the third day unless prior arrangements have been made with the teacher.",
+            "new": "Seventy (70) is also the maximum grade for work submitted two or more days late."
+          }
+        ],
+        "newText": "Make-Up Work and Late Projects – Grading Penalties\n\nA student will be allowed at least three calendar days from the day the student returns to campus for each day of absence to make up missed class work or assignments. It is the responsibility of the student to secure the assignments from the teacher and make up the work. The student should contact the teacher to make arrangements to obtain the assignments on the day he or she returns to class. In the event the teacher is unable to provide the assignment to the student on the day he/she returns, the three day period will begin at the point the student receives the assignments from the teacher. The make-up work shall be determined by the teacher based on the instructional objectives for the subject or course and the needs of the individual student in mastering the essential knowledge and skills or in meeting subject or course requirements. Any extenuating circumstances or delay in completing the missed work must be approved by the principal or designee.\n\nStudents shall be expected to make up assessments after absences. Make up work of daily assignments will be at teacher discretion as long as the minimum number of required grades is still met. Students shall receive a zero for any assignment or test not made up within the allotted time. Teachers may assign a penalty to any project turned in after the due date in accordance with previously established guidelines approved by the principal and disseminated to students. The grade for late work after an unexcused absence shall be 70 percent of the original score. The allotted time to make up work for excessive unexcused absences will be at the discretion of the principal. Make-up work from absences due to suspension do not incur a penalty as long as completed within the allotted time allowed.\n\nLate assignments apply to students that attend class but did not submit the assignment on or before the assignment deadline or due date. All assignments are expected to be submitted on or before the deadline as stated by the instructor. Seventy (70) is the maximum grade for work submitted one day late. Seventy (70) is also the maximum grade for work submitted two or more days late.\n\nWhen numeric scores are converted, the following scale is applicable:\n\n90 – 100 A\n80 – 89 B\n70 – 79 C\nBelow 70 F\n\nProgress Report and report card grades of 70 or greater indicate that a student is meeting the required state and local passing standard. Any progress report or report card grade below 70 indicates that a student is failing to master the state student expectations (SE’s).",
+        "sides": [
+          {
+            "label": "Came to class",
+            "result": "70",
+            "letter": "C",
+            "passes": true,
+            "student": {
+              "work_mark": 100,
+              "days_late": 2,
+              "status": "came_to_class"
+            },
+            "spans": [
+              {
+                "quote": "Seventy (70) is also the maximum grade for work submitted two or more days late.",
+                "start": 2123,
+                "end": 2203
+              }
+            ],
+            "steps": [
+              "Days after the original due date (2) is not equal to 1",
+              "Days after the original due date (2) is more than 0",
+              "The lower of 100 and 70 is 70"
+            ]
+          },
+          {
+            "label": "Skipped, no excuse",
+            "result": "70",
+            "letter": "C",
+            "passes": true,
+            "student": {
+              "work_mark": 100,
+              "days_late": 2,
+              "status": "unexcused"
+            },
+            "spans": [
+              {
+                "quote": "The grade for late work after an unexcused absence shall be 70 percent of the original score.",
+                "start": 1490,
+                "end": 1583
+              }
+            ],
+            "steps": [
+              "Days after the original due date (2) is more than 0",
+              "100 × 0.7 = 70"
+            ]
+          },
+          {
+            "label": "Suspended",
+            "result": "100",
+            "letter": "A",
+            "passes": true,
+            "student": {
+              "work_mark": 100,
+              "days_late": 2,
+              "status": "suspended"
+            },
+            "spans": [
+              {
+                "quote": "Make-up work from absences due to suspension do not incur a penalty as long as completed within the allotted time allowed.",
+                "start": 1695,
+                "end": 1817
+              }
+            ],
+            "steps": [
+              "100 - 0 = 100"
+            ]
+          }
+        ],
+        "summary": "Coming to class and skipping now both get 70. Skipping never gets more. Checked by code for every mark and every day.",
+        "policyAfter": {
+          "scale": [
+            {
+              "letter": "A",
+              "min": 90,
+              "passes": true,
+              "span": {
+                "quote": "90 – 100 A",
+                "start": 2276,
+                "end": 2286
+              }
+            },
+            {
+              "letter": "B",
+              "min": 80,
+              "passes": true,
+              "span": {
+                "quote": "80 – 89 B",
+                "start": 2287,
+                "end": 2296
+              }
+            },
+            {
+              "letter": "C",
+              "min": 70,
+              "passes": true,
+              "span": {
+                "quote": "70 – 79 C",
+                "start": 2297,
+                "end": 2306
+              }
+            },
+            {
+              "letter": "F",
+              "min": 0,
+              "passes": false,
+              "span": {
+                "quote": "Below 70 F",
+                "start": 2307,
+                "end": 2317
+              }
+            }
+          ],
+          "fields": [
+            {
+              "id": "work_mark",
+              "kind": "number",
+              "label": "Mark the work earned",
+              "unit": "percent",
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "better": "up"
+            },
+            {
+              "id": "days_late",
+              "kind": "number",
+              "label": "Days after the original due date",
+              "unit": "days",
+              "min": 0,
+              "max": 10,
+              "step": 1,
+              "better": "down"
+            },
+            {
+              "id": "status",
+              "kind": "status",
+              "label": "Why it was late",
+              "values": [
+                {
+                  "id": "came_to_class",
+                  "label": "Came to class",
+                  "conduct": 1,
+                  "span": {
+                    "quote": "students that attend class but did not submit the assignment on or before the assignment deadline or due date",
+                    "start": 1845,
+                    "end": 1954
+                  }
+                },
+                {
+                  "id": "unexcused",
+                  "label": "Skipped, no excuse",
+                  "conduct": 2,
+                  "span": {
+                    "quote": "late work after an unexcused absence",
+                    "start": 1504,
+                    "end": 1540
+                  }
+                },
+                {
+                  "id": "suspended",
+                  "label": "Suspended",
+                  "conduct": 3,
+                  "span": {
+                    "quote": "absences due to suspension",
+                    "start": 1713,
+                    "end": 1739
+                  }
+                }
+              ]
+            }
+          ],
+          "readings": [
+            {
+              "id": "as_written",
+              "label": "As written",
+              "because": [
+                {
+                  "quote": "Late assignments apply to students that attend class",
+                  "start": 1819,
+                  "end": 1871
+                },
+                {
+                  "quote": "The grade for late work after an unexcused absence shall be 70 percent of the original score",
+                  "start": 1490,
+                  "end": 1582
+                },
+                {
+                  "quote": "absences due to suspension do not incur a penalty",
+                  "start": 1713,
+                  "end": 1762
+                }
+              ],
+              "result": {
+                "op": "if",
+                "when": {
+                  "op": "is",
+                  "field": "status",
+                  "value": "came_to_class"
+                },
+                "then": {
+                  "op": "if",
+                  "when": {
+                    "op": "eq",
+                    "a": {
+                      "op": "ref",
+                      "id": "days_late"
+                    },
+                    "b": {
+                      "op": "const",
+                      "value": 1,
+                      "span": {
+                        "quote": "Seventy (70) is the maximum grade for work submitted one day late.",
+                        "start": 2056,
+                        "end": 2122
+                      }
+                    }
+                  },
+                  "then": {
+                    "op": "min",
+                    "xs": [
+                      {
+                        "op": "ref",
+                        "id": "work_mark"
+                      },
+                      {
+                        "op": "const",
+                        "value": 70,
+                        "span": {
+                          "quote": "Seventy (70) is the maximum grade for work submitted one day late.",
+                          "start": 2056,
+                          "end": 2122
+                        }
+                      }
+                    ]
+                  },
+                  "else": {
+                    "op": "if",
+                    "when": {
+                      "op": "lte",
+                      "a": {
+                        "op": "ref",
+                        "id": "days_late"
+                      },
+                      "b": {
+                        "op": "const",
+                        "value": 0,
+                        "span": {
+                          "quote": "on or before the assignment deadline or due date",
+                          "start": 1906,
+                          "end": 1954
+                        }
+                      }
+                    },
+                    "then": {
+                      "op": "ref",
+                      "id": "work_mark"
+                    },
+                    "else": {
+                      "op": "min",
+                      "xs": [
+                        {
+                          "op": "ref",
+                          "id": "work_mark"
+                        },
+                        {
+                          "op": "const",
+                          "value": 70,
+                          "span": {
+                            "quote": "Seventy (70) is also the maximum grade for work submitted two or more days late.",
+                            "start": 2123,
+                            "end": 2203
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "else": {
+                  "op": "if",
+                  "when": {
+                    "op": "is",
+                    "field": "status",
+                    "value": "unexcused"
+                  },
+                  "then": {
+                    "op": "if",
+                    "when": {
+                      "op": "lte",
+                      "a": {
+                        "op": "ref",
+                        "id": "days_late"
+                      },
+                      "b": {
+                        "op": "const",
+                        "value": 0,
+                        "span": {
+                          "quote": "on or before the assignment deadline or due date",
+                          "start": 1906,
+                          "end": 1954
+                        }
+                      }
+                    },
+                    "then": {
+                      "op": "ref",
+                      "id": "work_mark"
+                    },
+                    "else": {
+                      "op": "mul",
+                      "xs": [
+                        {
+                          "op": "ref",
+                          "id": "work_mark"
+                        },
+                        {
+                          "op": "const",
+                          "value": 0.7,
+                          "span": {
+                            "quote": "The grade for late work after an unexcused absence shall be 70 percent of the original score.",
+                            "start": 1490,
+                            "end": 1583
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "else": {
+                    "op": "sub",
+                    "a": {
+                      "op": "ref",
+                      "id": "work_mark"
+                    },
+                    "b": {
+                      "op": "const",
+                      "value": 0,
+                      "span": {
+                        "quote": "Make-up work from absences due to suspension do not incur a penalty as long as completed within the allotted time allowed.",
+                        "start": 1695,
+                        "end": 1817
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "examples": [],
+          "notModelled": [
+            {
+              "span": {
+                "quote": "Make up work of daily assignments will be at teacher discretion as long as the minimum number of required grades is still met.",
+                "start": 1085,
+                "end": 1211
+              },
+              "why": "This depends on the teacher's judgement. We assume the teacher accepts the work."
+            },
+            {
+              "span": {
+                "quote": "Students shall receive a zero for any assignment or test not made up within the allotted time.",
+                "start": 1212,
+                "end": 1306
+              },
+              "why": "We assume the make-up window is still open."
+            },
+            {
+              "span": {
+                "quote": "A student will be allowed at least three calendar days from the day the student returns to campus for each day of absence to make up missed class work or assignments.",
+                "start": 52,
+                "end": 218
+              },
+              "why": "The window depends on how many days were missed. We assume it is still open."
+            },
+            {
+              "span": {
+                "quote": "Teachers may assign a penalty to any project turned in after the due date in accordance with previously established guidelines approved by the principal and disseminated to students.",
+                "start": 1307,
+                "end": 1489
+              },
+              "why": "This is about projects, and the guidelines are not in this text. We only checked ordinary homework."
+            },
+            {
+              "span": {
+                "quote": "The allotted time to make up work for excessive unexcused absences will be at the discretion of the principal.",
+                "start": 1584,
+                "end": 1694
+              },
+              "why": "This depends on the principal's judgement. We assume one ordinary unexcused absence."
+            },
+            {
+              "span": {
+                "quote": "Any extenuating circumstances or delay in completing the missed work must be approved by the principal or designee.",
+                "start": 902,
+                "end": 1017
+              },
+              "why": "This depends on the principal's judgement."
+            }
+          ]
+        }
+      },
+      {
+        "type": "done",
+        "model": "prepared in advance",
+        "at": "2026-12-25T00:00:00.000Z",
+        "aiCalls": 0,
+        "ms": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+/** The same invented students under the old and the new rules: who gains, who loses, and by how much. */
+import type { Affected, Policy, Student, WhoPays } from "../contract";
+import { cmp, format, isRefused, sub, undecided, type Q } from "./fraction";
+import type { Point } from "./evaluate";
+import { matchFields } from "./match";
+import { readingsOf } from "./repair";
+import { Search } from "./search";
+import { Runner, compareResults, decided, idsIn, makeSpace, random, toStudent, type Result, type Space } from "./space";
+import { passDiffers } from "./words";
+
+const NO_ANSWER = "The rules do not say";
+export const STUDENTS = 2000;
+const PER_DOT = 20;
+type Options = { seed?: number; students?: number };
+
+/**
+ * Depends only on the old rules' fields, so both fixes meet the same students.
+ * All of them when there are few enough. Otherwise one from each equal slice of the
+ * whole list, or, when that list is far too long, an even spread over every field.
+ */
+function pickPoints(space: Space, { seed = 1, students = STUDENTS }: Options): Point[] {
+  const n = Math.max(1, Math.floor(students));
+  const { axes, total } = space;
+  // Slowest first: situations, then short ranges, so every combination of those gets its share.
+  const order = axes.map((_, i) => i).sort((a, b) =>
+    Number(axes[a].field.kind === "number") - Number(axes[b].field.kind === "number") || axes[a].size - axes[b].size || a - b);
+  const decode = (at: number): Point => {
+    const x: Point = axes.map(() => 0);
+    for (let k = order.length - 1; k >= 0; k--) {
+      const { size } = axes[order[k]];
+      x[order[k]] = at % size;
+      at = Math.floor(at / size);
+    }
+    return x;
+  };
+  if (total <= n) return Array.from({ length: total }, (_, i) => decode(i));
+  const next = random(seed);
+  if (total <= n * 200) {
+    const shift = next();
+    const wide = total / n >= 20;
+    return Array.from({ length: n }, (_, i) => decode(Math.min(total - 1, Math.floor(((i + (wide ? next() : shift)) * total) / n))));
+  }
+  const columns = axes.map(({ size }) => {
+    const slots = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(next() * (i + 1));
+      [slots[i], slots[j]] = [slots[j], slots[i]];
+    }
+    return slots.map((v) => Math.floor(((v + 0.5) * size) / n));
+  });
+  return Array.from({ length: n }, (_, i) => columns.map((c) => c[i]));
+}
+
+/** The students whoPays counts, in the same order. */
+export function whoPaysStudents(before: Policy, options: Options = {}): Student[] {
+  const space = makeSpace(before.fields);
+  return pickPoints(space, options).map((x) => toStudent(space, x));
+}
+
+/** One result for all honest readings. If they disagree, the rules do not say. */
+function together(runners: Runner[], x: Point): Result {
+  const [a, ...rest] = runners.map((r) => r.at(x));
+  const agree = rest.every((b) => decided(a) === decided(b) && (!decided(a) || (cmp(a.value, b.value) === 0 && !passDiffers([a, b]))));
+  return agree ? a : { value: undecided("The rules can be read in more than one way."), pass: 0 };
+}
+
+type Row = { x: Point; was: Result; is: Result; effect: Affected["effect"] };
+
+const print = (r: Result, other: Result) => {
+  if (!decided(r)) return NO_ANSWER;
+  const mark = format(r.value);
+  // The same mark can still pass before and fail after.
+  return decided(other) && passDiffers([r, other]) && !isRefused(r.value) ? `${mark} (${r.pass === 1 ? "pass" : "fail"})` : mark;
+};
+
+export function whoPays(before: Policy, after: Policy, options: Options = {}): WhoPays {
+  const oldReadings = readingsOf(before);
+  const newReadings = readingsOf(after);
+  const s = new Search(before, oldReadings);
+  const { space, runners: olds } = s;
+  const match = matchFields(space, before, after, idsIn(oldReadings), idsIn(after.readings));
+  if (typeof match === "string") throw new Error(match);
+  const news = newReadings.map((r) => new Runner(space, r, match.bindings));
+
+  const look = (x: Point): Row => {
+    const was = together(olds, x);
+    const is = together(news, x);
+    const c = decided(was) && decided(is) ? compareResults(is, was) : null;
+    return { x, was, is, effect: c === null ? "unknown" : c > 0 ? "gain" : c < 0 ? "lose" : "same" };
+  };
+  const show = ({ x, was, is, effect }: Row): Affected => ({ student: toStudent(space, x), before: print(was, is), after: print(is, was), effect });
+
+  const rows = pickPoints(space, options).map(look);
+  const groups = { lose: [] as Row[], gain: [] as Row[], same: [] as Row[], unknown: [] as Row[] };
+  for (const r of rows) groups[r.effect].push(r);
+
+  const bothMarks = (r: Row) => !isRefused(r.was.value) && !isRefused(r.is.value);
+  const largest = (list: Row[], change: (r: Row) => Q): string | null => {
+    let best: Q | null = null;
+    for (const r of list) {
+      if (!bothMarks(r)) continue;
+      const c = change(r);
+      if (c.n !== 0 && (!best || cmp(c, best) > 0)) best = c;
+    }
+    return best && cmp(best, { n: 0, d: 1, b: null }) > 0 ? format(best) : null;
+  };
+
+  /** The most ordinary student with this effect, starting from one of those counted. */
+  const simplest = (list: Row[]): Affected | undefined => {
+    if (!list.length) return undefined;
+    const cost = (x: Point) => x.reduce((n, v, at) => n + s.costAt(at)[v], 0);
+    let row = list.reduce((a, b) => (cost(b.x) < cost(a.x) ? b : a));
+    const { effect } = row;
+    for (let pass = 0, changed = true; pass < 3 && changed; pass++) {
+      changed = false;
+      for (let at = 0; at < row.x.length; at++) {
+        for (const i of s.byOrdinariness(at)) {
+          if (i === row.x[at]) break;
+          const x = row.x.slice();
+          x[at] = i;
+          const r = look(x);
+          if (r.effect !== effect) continue;
+          row = r;
+          changed = true;
+          break;
+        }
+      }
+    }
+    return show(row);
+  };
+
+  const kinds = ["lose", "gain", "same", "unknown"] as const;
+  const dotCount = Math.max(1, Math.round(rows.length / PER_DOT));
+  const shares = apportion(kinds.map((k) => groups[k].length), dotCount);
+  const dots = kinds.flatMap((k, i) =>
+    Array.from({ length: shares[i] }, (_, j) => show(groups[k][Math.floor(((j + 0.5) * groups[k].length) / shares[i])])));
+
+  const out: WhoPays = {
+    students: rows.length,
+    changed: groups.gain.length + groups.lose.length,
+    gain: groups.gain.length,
+    lose: groups.lose.length,
+    largestGain: largest(groups.gain, (r) => sub(r.is.value, r.was.value)),
+    largestLoss: largest(groups.lose, (r) => sub(r.was.value, r.is.value)),
+    nowRefused: rows.filter((r) => decided(r.was) && decided(r.is) && !isRefused(r.was.value) && isRefused(r.is.value)).length,
+    nowAccepted: rows.filter((r) => decided(r.was) && decided(r.is) && isRefused(r.was.value) && !isRefused(r.is.value)).length,
+    notCompared: groups.unknown.length,
+    dots,
+  };
+  const gain = simplest(groups.gain);
+  const loss = simplest(groups.lose);
+  if (gain) out.simplestGain = gain;
+  if (loss) out.simplestLoss = loss;
+  return out;
+}
+
+/** Shares in proportion. A group that exists always gets a dot, so nobody who loses is hidden. */
+function apportion(counts: number[], dots: number): number[] {
+  const total = counts.reduce((a, b) => a + b, 0);
+  const exact = counts.map((c) => (c * dots) / total);
+  const out = exact.map((e, i) => (counts[i] ? Math.max(1, Math.floor(e)) : 0));
+  let left = dots - out.reduce((a, b) => a + b, 0);
+  const byRest = exact.map((_, i) => i).sort((a, b) => exact[b] - Math.floor(exact[b]) - (exact[a] - Math.floor(exact[a])) || a - b);
+  for (const i of byRest) {
+    if (left <= 0 || exact[i] < 1) continue;
+    out[i]++;
+    left--;
+  }
+  const biggest = () => out.indexOf(Math.max(...out));
+  for (; left > 0; left--) out[biggest()]++;
+  for (; left < 0 && out[biggest()] > 1; left++) out[biggest()]--;
+  return out;
+}

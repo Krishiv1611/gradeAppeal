@@ -1,0 +1,93 @@
+{
+  "id": "own-example",
+  "title": "US college writing course syllabus",
+  "sourceUrl": "https://keisercomptwo.wordpress.com/syllabus/",
+  "provenance": {
+    "kind": "hand_encoded",
+    "at": "2026-12-25",
+    "note": "The rule's answer (D) was worked out by hand with the example covered. The example's answer (C) is copied from the source. No AI run is recorded here. This source stands in for the syllabus named in our plan, which we could not find."
+  },
+  "text": "Late Policy\n\nI do accept late work, but for each day a paper is late it drops a full letter grade.\n\nI will accept work via e-mail, but only with my approval.\n\nBecause I know that life happens, each of you gets one opportunity to turn in work late with no consequence. This “get out of jail free” pass still requires you to turn in the late work – only there will be no punishment in the form of grade reduction. However, if you do not turn in this late work on the final day of class before sitting for your final, it will be marked as a zero.\n\nIf you miss class, you need to email me your work off ahead of class time or you may have a friend bring it to class. If I do not receive it before 9am on the day of your absence than it will be marked late. Any variance in this policy will be at my discretion.\n\nLate work will drop a full grade for every day it’s late. In other words if your work is due on Monday and you don’t turn it in till Thursday, then your A will become a C. Everyone receives one late “freebie.”",
+  "findings": [
+    {
+      "id": "self-3j0wjxkbbvxx0",
+      "type": "CONTRADICTION",
+      "headline": "An A paper is due on Monday and turned in on Thursday. Your rules and your own example give different results.",
+      "situation": "An A paper is due on Monday and turned in on Thursday.",
+      "sides": [
+        {
+          "label": "Your rules say",
+          "result": "D",
+          "spans": [
+            {
+              "quote": "for each day a paper is late it drops a full letter grade.",
+              "start": 40,
+              "end": 98
+            },
+            {
+              "quote": "Late work will drop a full grade for every day it’s late.",
+              "start": 808,
+              "end": 865
+            }
+          ],
+          "steps": [
+            "Monday to Thursday is 3 days late",
+            "3 full letters down from A: B, C, D"
+          ]
+        },
+        {
+          "label": "Your example says",
+          "result": "C",
+          "spans": [
+            {
+              "quote": "In other words if your work is due on Monday and you don’t turn it in till Thursday, then your A will become a C.",
+              "start": 866,
+              "end": 979
+            }
+          ],
+          "steps": [
+            "The example prints C."
+          ]
+        }
+      ],
+      "question": "Which did you mean?",
+      "choices": [
+        {
+          "id": "rule-1",
+          "label": "D",
+          "wanted": "An A paper is due on Monday and turned in on Thursday. The result must be D. The rules must say so on their own, and the example must match.",
+          "target": "D"
+        },
+        {
+          "id": "example",
+          "label": "C",
+          "wanted": "An A paper is due on Monday and turned in on Thursday. The result must be C. The rules must say so on their own, and the example must match.",
+          "target": "C"
+        }
+      ],
+      "assumptions": [
+        "Counts every calendar day, as the words \"every day\" say. Counting only days when the class meets could give C.",
+        "Assumes the student's one free late pass is already used."
+      ],
+      "harm": 100,
+      "agreed": true,
+      "example": {
+        "span": {
+          "quote": "In other words if your work is due on Monday and you don’t turn it in till Thursday, then your A will become a C.",
+          "start": 866,
+          "end": 979
+        },
+        "expected": "C",
+        "expectedSpan": {
+          "quote": "C",
+          "start": 977,
+          "end": 978
+        },
+        "ruleAnswers": [
+          "D"
+        ]
+      }
+    }
+  ],
+  "repairs": {}
+}

@@ -5,9 +5,10 @@ import { CopyButton, Disclosure, PolicyWords } from "@/components/ui";
 import type { Finding, Policy, WhoPays } from "@/lib/contract";
 import { everyDay, type Days } from "./days";
 import type { FixedRepair } from "./model";
+import { SaveReport } from "./report";
 import { Result } from "./result";
 import { AddItUp } from "./sides";
-import { atMost, changeMemo, count, questionForTeacher } from "./words";
+import { atMost, changeMemo, count, mailTo, questionForTeacher } from "./words";
 
 /** Old sentence, new sentence, what everyone gets now, and the text to take away. */
 export function Fixed({
@@ -45,6 +46,9 @@ export function Fixed({
   const proof = freshReader
     ? `Re-read by a fresh AI, then checked by code${days?.closed ? " on every day" : ""}.`
     : byCode;
+  const memo = changeMemo({ finding, edits: repair.edits, pays, checked: proof || null, unchecked });
+  const question = questionForTeacher(finding);
+  const mail = mailTo("A question about the grading rules", question);
   return (
     <div>
       <h1
@@ -90,10 +94,13 @@ export function Fixed({
           </div>
           <div>
             <CopyButton
-              text={changeMemo({ finding, edits: repair.edits, pays, checked: proof || null, unchecked })}
+              text={memo}
               label="Copy a change memo"
               variant="secondary"
             />
+          </div>
+          <div>
+            <SaveReport memo={memo} rules={corrected.text} />
           </div>
         </div>
         {corrected.fixes > 1 ? (
@@ -138,7 +145,16 @@ export function Fixed({
         <p className="mt-1 mb-4 text-muted">
           Take a short, polite question instead. It quotes the exact words and accuses nobody.
         </p>
-        <CopyButton text={questionForTeacher(finding)} label="Copy a question for my teacher" variant="secondary" />
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div>
+            <CopyButton text={question} label="Copy a question for my teacher" variant="secondary" />
+          </div>
+          {mail ? (
+            <a href={mail} className="inline-flex min-h-11 items-center font-semibold text-action underline underline-offset-4">
+              Open it in my email
+            </a>
+          ) : null}
+        </div>
       </div>
     </div>
   );

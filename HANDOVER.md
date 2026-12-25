@@ -25,11 +25,15 @@ The three example buttons and both fixes, on the live site after that:
 | Setup | Passed | Checks | Fixes |
 |---|---|---|---|
 | Mistral 5 Flash | 9 of 10, two rounds. It once missed "Two meanings" | 13 to 23 s | 25 to 48 s |
-| DeepSeek V4.1 Flash, fast tier | 10 of 10, two rounds | 6 to 11 s | 8 to 18 s |
+| DeepSeek V4.1 Flash, fast tier | 15 of 15, three rounds | 6 to 11 s | 8 to 18 s |
 
 These are the texts the prompts were developed on, so this is not an accuracy result. To rerun it, with no key needed: `npx tsx eval/live-site.ts`.
 
 Visitors can also use their own OpenRouter key, under **Paste my own**.
+
+**New at 00:30:** change the student and watch the mark, on every typed finding. Open a PDF, Word or text file. Save a report as PDF, or open the student's question in an email. Tests run on GitHub for every push.
+
+**Test B has not been finished.** On DeepSeek, an unfinished run showed that a full-course policy costs about 5 to 10 cents to read, so all 40 with their fixes would cost about $5. In the 10 rules it got through, it found 5 of 10 planted problems. After that, the answer limit was raised for long policies, because another long policy we tried had hit it. An unfinished run is not a result: don't quote it, and don't leave out that it was started.
 
 ## Do these next, in order
 

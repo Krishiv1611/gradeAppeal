@@ -2,6 +2,19 @@
 
 **We test grading rules on students who don't exist, so real ones don't pay for the mistake.**
 
+**[Try it live](https://grade-appeal.vercel.app)**: no login, no key.
+
+[![Tests](https://github.com/Krishiv1611/gradeAppeal/actions/workflows/test.yml/badge.svg)](https://github.com/Krishiv1611/gradeAppeal/actions/workflows/test.yml)
+
+| Checked | How much |
+|---|---|
+| Two calculators, written separately, compared | [160,620 of 160,620 results agree](evidence/results/test-c.json) |
+| Unit tests, run on every push | Over 500 |
+| Invented students behind every "who pays" | 2,000 |
+| Student data needed | None |
+
+The first line tests the calculation, not whether the AI reads a policy correctly.
+
 Paste your grading rules. Grade Appeal looks for a student those rules would treat in a way you did not mean, shows the exact words that cause it, and shows who pays for each way of fixing it.
 
 It tests the rules, not the students. No student data is needed.
@@ -164,7 +177,7 @@ You can ask a chatbot. In our earlier scripts, which are not in this repository,
 
 - It cannot check rules that depend on judgement, such as "at the teacher's discretion", prior arrangements, or grading on a curve. It says so and shows the sentence.
 - Letter-grade course policies are weak in the full search. For those, the self-exam does most of the work, and it needs a worked example in the policy.
-- English text only, up to 12,000 characters. No PDF or photo upload.
+- English text only, up to 12,000 characters. PDF, Word and text files are opened in the browser. From a long file, only the parts about marks are kept. Photos and scans can't be read.
 
 ## Responsible use
 

@@ -705,3 +705,39 @@
     color: GrayText;
   }
 }
+
+/* ---------- The printed report ---------- */
+
+.ga-report {
+  display: none;
+}
+@media print {
+  body:has(> .ga-report) > :not(.ga-report) {
+    display: none !important;
+  }
+  .ga-report {
+    display: block;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .ga-report h1 {
+    margin-bottom: 1rem;
+    font-size: 20pt;
+    font-weight: 700;
+  }
+  .ga-report h2 {
+    margin-top: 1rem;
+    font-size: 12pt;
+    font-weight: 700;
+    break-after: avoid;
+  }
+  .ga-report p {
+    white-space: pre-wrap;
+  }
+  .ga-report footer {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.5rem;
+    font-size: 9pt;
+  }
+}

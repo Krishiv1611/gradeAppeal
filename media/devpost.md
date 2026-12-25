@@ -67,7 +67,7 @@ The AI has no tools. Pasted text is treated as data, never as instructions.
 > - "Nothing found" does not mean a policy is fair.
 > - Rules that depend on a teacher's judgement are listed, not checked.
 
-**Other limits.** Letter-grade policies are weak in the full search, so the self-exam covers them only when the policy has a worked example. Text must be in English and up to 12,000 characters. The app is not for deciding a real student's grade.
+**Other limits.** Letter-grade policies are weak in the full search, so the self-exam covers them only when the policy has a worked example. Text must be in English and up to 12,000 characters. PDF, Word and text files open in the browser, but scans can't be read. The app is not for deciding a real student's grade.
 
 **Privacy.** Pasted text goes to OpenRouter and to the company hosting the model. Our server does not store it. There are no accounts and no database. A visitor can use their own OpenRouter key, which we never save. Please leave out students' names.
 

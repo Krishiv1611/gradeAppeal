@@ -186,7 +186,7 @@ export default function HowItWorksPage() {
             relies on your worked example. If there isn&apos;t one, it may find very little.
           </li>
           <li>
-            PDFs, photos, other languages, or text longer than{" "}
+            Photos and scans, other languages, or more than{" "}
             {MAX_POLICY_CHARS.toLocaleString("en-GB")} characters.
           </li>
         </ul>

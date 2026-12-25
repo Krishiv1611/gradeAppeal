@@ -80,6 +80,12 @@ export function questionForTeacher(finding: Finding): string {
   ].join("\n\n");
 }
 
+/** Opens the visitor's own email app, with nobody filled in. Null when it is too long for that. */
+export function mailTo(subject: string, body: string): string | null {
+  const link = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
+  return link.length > 1_900 ? null : link;
+}
+
 /** For a teacher who means it: says the result out loud, so nobody is surprised. */
 export function noteForStudents(finding: Finding): string {
   const what =

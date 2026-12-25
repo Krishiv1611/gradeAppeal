@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Button, ChoiceButtons, CopyButton, Disclosure, Notice } from "@/components/ui";
 import type { Choice, Finding, Wish } from "@/lib/contract";
+import { AnotherStudent } from "./another-student";
 import { NotChecked, WhatWeTried } from "./coverage";
 import { Fixed } from "./fixed";
 import { answeredChoice, chosenFix, correctedRules, isSoft, notChecked, repairKey, stepOf, type CheckState } from "./model";
@@ -198,6 +199,8 @@ export function FindingView({
           )}
         </div>
       </section>
+
+      {state.policy && finding.agreed ? <AnotherStudent finding={finding} policy={state.policy} text={state.text} /> : null}
 
       {repair?.kind === "failed" && state.source !== "paste" ? (
         <div className="mt-8 border-t border-line pt-6">{next}</div>

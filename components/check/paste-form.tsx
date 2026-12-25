@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button, Disclosure, Notice } from "@/components/ui";
 import { MAX_POLICY_CHARS } from "@/lib/contract";
 import { isKeyShaped, ownKey } from "@/lib/client/own-key";
+import { FILE_TYPES, readFile } from "@/lib/client/read-file";
 import type { Failure } from "@/lib/client/stream";
 import { LIMIT, problemFor } from "./copy";
 import { LIVE_EXAMPLES } from "./live-examples";
@@ -24,6 +25,8 @@ export function PasteForm({
   const box = useRef<HTMLTextAreaElement>(null);
   // Problems found here, before anything is sent. The server checks again.
   const [local, setLocal] = useState<Failure | null>(null);
+  const [file, setFile] = useState<{ note: string; bad?: true } | null>(null);
+  const picker = useRef<HTMLInputElement>(null);
   const shown = local ?? failure;
   const problem = shown ? problemFor(shown) : null;
   const tooLong = text.length > MAX_POLICY_CHARS;
@@ -40,6 +43,20 @@ export function PasteForm({
       return;
     }
     onGo(text);
+  }
+
+  async function open(chosen: File | undefined) {
+    if (!chosen) return;
+    setFile({ note: `Opening ${chosen.name}\u2026` });
+    const read = await readFile(chosen);
+    if (!read.ok) return setFile({ note: read.why, bad: true });
+    setLocal(null);
+    onType(read.text);
+    setFile({
+      note: read.from
+        ? `${chosen.name} is long, so we kept the parts about marks, late work and absences. Read them before you check: something may be missing.`
+        : `Opened ${chosen.name}. Read it through before you check.`,
+    });
   }
 
   return (
@@ -66,6 +83,27 @@ export function PasteForm({
         </div>
       ) : null}
 
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Button variant="secondary" onClick={() => picker.current?.click()}>
+          Open a file
+        </Button>
+        <p className={file?.bad ? "font-semibold" : "text-muted"} role="status">
+          {file?.note ?? "PDF, Word or text. It stays on your device until you check it."}
+        </p>
+        <input
+          ref={picker}
+          type="file"
+          accept={FILE_TYPES}
+          className="sr-only"
+          tabIndex={-1}
+          aria-label="Open a file with your grading rules"
+          onChange={(event) => {
+            void open(event.target.files?.[0]);
+            event.target.value = "";
+          }}
+        />
+      </div>
+
       <textarea
         ref={box}
         id="rules"
@@ -84,7 +122,7 @@ export function PasteForm({
         aria-invalid={tooLong || undefined}
         autoComplete="off"
         spellCheck={false}
-        className="mt-6 block h-[46vh] min-h-56 w-full resize-y rounded-[0.25rem] border-[1.5px] border-ink bg-paper p-4 font-policy text-[1.0625rem] leading-[1.7] sm:p-5"
+        className="mt-4 block h-[40vh] min-h-56 w-full resize-y rounded-[0.25rem] border-[1.5px] border-ink bg-paper p-4 font-policy text-[1.0625rem] leading-[1.7] sm:p-5"
       />
 
       <div className="mt-4 flex flex-col gap-4 sm:flex-row-reverse sm:items-center sm:justify-between">

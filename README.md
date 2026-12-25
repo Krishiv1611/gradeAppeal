@@ -8,32 +8,20 @@
 
 <a href="https://grade-appeal.vercel.app"><img src="media/readme/hero.svg" width="820" alt="Same perfect homework, two days late. Came to class: at most 50, an F. Skipped with no excuse: 70, a C. Suspended: 100, an A."></a>
 
-**[Try it live](https://grade-appeal.vercel.app)**. No login, no key, works on a phone.
+**[Try it live](https://grade-appeal.vercel.app)** · No login, no key, works on a phone · Built for [SLAY HACKS 2026](https://slayy-hacks.devpost.com/)
 
-[See it work](#see-it-work) · [For judges](#for-judges) · [How it works](#how-it-works) · [Results](#results) · [Limits](#limits) · [Run it](#run-it)
+[For judges](#for-judges) · [Real rules](#three-published-rules-two-results-each) · [How it works](#how-it-works) · [Who pays](#who-pays-for-the-fix) · [Results](#results) · [Limits](#limits) · [Run it](#run-it)
 
 </div>
 
 ---
 
-Those three marks come from the published rules of a real US public high school. We doubt anyone set out to reward skipping class. Two rules did it when they met.
+Those three marks come from the published rules of a real US public high school. We doubt anyone set out to reward skipping class. Two sentences did it when they met.
 
-A marking tool checks one answer. A grading policy is different: it ranks every student against every other, so closing a gap for one can quietly take marks from another.
-
-**Paste your grading rules, and Grade Appeal looks for a student they would treat in a way you did not mean.** It shows the exact words that cause it, offers fixes, and shows who gains and who loses under each one. It tests the rules, not the students, so it needs no student data.
-
-## See it work
+A clash like that can sit unnoticed until a student has already been graded. **Paste your grading rules, and Grade Appeal looks for that student first.** It shows the exact words that cause the result, offers fixes, and shows who gains and who loses under each one. It tests the rules, not the students, so it needs no student data.
 
 <p align="center"><img src="media/readme/demo.gif" width="340" alt="A 32-second recording on a phone screen: picking a student, moving to one more day late, comparing two fixes, choosing one, and seeing the gap close on every day."></p>
-
-**The whole story in 32 seconds:**
-
-1. **Guess.** Three students, one perfect homework, two days late. Who gets the highest mark?
-2. **One more day.** The student who came to class is now refused. The one who skipped still gets 70.
-3. **Who should pay?** There are two fixes, both checked by code. Lower the one who skipped, and 479 of 2,000 invented students lose marks. Raise the one who came, and nobody loses, but the teacher gives up a deadline.
-4. **Choose.** Copy the new wording, and see the gap closed on every day.
-
-<sub>Recorded on the live site. This sample was prepared in advance and is not a live AI run. The marks and counts are worked out by code. The students are invented, include some edge cases, and are not a prediction about a real class.</sub>
+<p align="center"><sub>32 seconds on the live site. This sample was prepared in advance and is not a live AI run. Code works out the marks and counts.</sub></p>
 
 <details>
 <summary><b>What these marks assume</b></summary>
@@ -48,48 +36,79 @@ Full credit after a suspension may be deliberate. The result we ask about is the
 
 ## For judges
 
-**Three things to try, about two minutes:**
+**Two minutes, nothing to install:**
 
-1. Open the [live site](https://grade-appeal.vercel.app), pick a student, then press **One more day**.
-2. Press **Fix these rules**, answer **No**, and compare the two crowds of dots.
-3. Open [**Paste my own**](https://grade-appeal.vercel.app/check?paste=1) and press **Rule against example**. That one is a live AI check on rules we made up.
+1. [**Open the handbook sample**](https://grade-appeal.vercel.app/check?sample=handbook). Read the two marks and the yellow words that cause them.
+2. Answer **No** to the question, then compare the two fixes. Tap any dot to meet that student.
+3. [**Paste my own**](https://grade-appeal.vercel.app/check?paste=1) and press **Rule against example**. This one is a live AI check, on rules we made up.
+
+**Five more minutes, with no key:** `npm ci`, then `npm test` for the unit tests, and `npx tsx eval/test-c.ts` to make two separate engines check each other 160,620 times.
 
 | Criterion | What we built | Check it yourself |
 |---|---|---|
 | **Innovation and creativity** | A policy is tested like software, on invented students. Its own worked example becomes an exam it has to pass. Every fix comes with a list of who pays for it | [Who pays](lib/engine/who-pays.ts), [self-exam](lib/ai/self-exam.ts) |
-| **Technical execution and complexity** | AI turns prose into a small typed language. Exact code searches it with fractions, never `eval`. A second engine, written separately, checks the first | [Engine](lib/engine), [second engine](eval/second-engine), [test C](evidence/results/test-c.json) |
-| **AI integration and responsible use** | AI reads and code decides. Quotes that aren't in the text are rejected. Two readings must agree before a result is stated as fact. The teacher makes the choice | [How it works](#how-it-works), [responsible use](#responsible-use), [limits](#limits) |
+| **Technical execution and complexity** | AI turns prose into a small typed language. Exact code searches it with fractions, never `eval`. A second engine, written separately, checks the first | [Engine](lib/engine), [second engine](eval/second-engine), [results](evidence/results/test-c.json) |
+| **AI integration and responsible use** | AI reads, code decides, and the teacher chooses. Quotes that aren't in the text are rejected. We publish our misses | [Who does what](#who-does-what), [results](#results), [responsible use](#responsible-use) |
 | **Design and user experience** | One question at a time, built for a phone first. Yellow means only one thing: these exact words caused this result | [Live site](https://grade-appeal.vercel.app), [screens](#the-screens) |
-| **Presentation and real-world impact** | It opens on real published rules and ends with something a teacher can use: new wording, a change memo, a printable report, or a note for students | [Sources](evidence/sources), [who it helps](#who-it-helps) |
+| **Presentation and real-world impact** | It starts from real published rules and ends with something a teacher can use: new wording, a change memo, a PDF report, or a note for students | [Sources](evidence/sources), [who it helps](#who-it-helps) |
 
-## Who it helps
+## Three published rules, two results each
 
-| You are | You get |
-|---|---|
-| **A teacher** writing a syllabus | The clash, before a student finds it, and corrected wording to copy |
-| **A department or school** changing a policy | A change memo that says what changed, and who gains and loses |
-| **A student** who thinks a rule is odd | A short, polite question for the teacher that quotes the rule |
+These are real, public grading rules. Open any of them on the live site.
 
-## The screens
+| Published by | What the words say | What comes out | Try it |
+|---|---|---|---|
+| A US public high school | Late work is capped if you came to class, but not if you skipped | Came: **50**. Skipped: **70** | [Open](https://grade-appeal.vercel.app/check?sample=handbook) |
+| A US college writing course | A full letter grade off "for every day it's late", then an example | The rule: **D**. Its own example: **C** | [Open](https://grade-appeal.vercel.app/check?sample=own-example) |
+| A UK university | One late penalty, described in two paragraphs | The same paper: **47** or **53.6** | [Open](https://grade-appeal.vercel.app/check?sample=uk-policy) |
 
-| The question | Who pays | The self-exam |
-|:---:|:---:|:---:|
-| <img src="media/readme/open.png" width="250" alt="Three students with 50 F, 70 C and 100 A, each with the rule that caused it highlighted in yellow."> | <img src="media/readme/pays.png" width="250" alt="Two ways to fix the rules, each with a crowd of 100 dots showing who is worse or better off."> | <img src="media/readme/exam.png" width="250" alt="Can your rule pass its own example? The rule says D and the example says C."> |
-| Real rules, and the exact words behind each mark | The same 2,000 invented students, old rules against new | The rule gives a D. Its own example says C |
+There is also [a policy we wrote ourselves](https://grade-appeal.vercel.app/check?sample=clean), to show what the app says when it finds nothing.
 
-On most findings, you can also change the student and watch the mark move, or open **See the rules as code** to read what the AI turned your sentences into. Both run in your browser, with no AI call.
+We chose the three because they show a problem, so they say nothing about how common such problems are. A careful reader could dispute parts of our reading: in the writing course, counting only class days gives the C, and the UK page's own example follows the first result. The wording, the links and the strongest objections are in [`evidence/sources/`](evidence/sources). All four samples were prepared by hand and with code, not recorded from an AI run, and the app says so.
 
 ## How it works
 
 <p align="center"><img src="media/readme/flow.svg" width="820" alt="AI reads the policy into typed rules. Code tests invented students. You decide what was meant. Code rechecks the fix."></p>
 
-A neuro-symbolic design: AI translates the rules into a small typed language, and exact code tests them.
+A neuro-symbolic design: AI translates the rules into a small typed language, and exact code tests them. This is the handbook in that language, as the app prints it under **See the rules as code**:
 
-- **The AI reads, and code does the sums.** The AI turns prose into typed data. It never writes a formula string, and nothing is run with `eval`.
-- **Exact arithmetic.** The search uses fractions, so 0.4 × 2 + 0.6 × 82 is exactly 50, not 49.999….
-- **Exact quotes.** Code looks for each quote in your text and rejects it if it isn't there word for word. Only line breaks and repeated spaces are ignored.
+```text
+work_mark: 0 to 100, in steps of 1
+days_late: 0 to 10, in steps of 1
+status: came_to_class | unexcused | suspended
+
+result =
+  if status is came_to_class
+    if days_late = 2
+      min(work_mark, 50)          <- came to class, two days late: 50 at most
+    else if days_late = 1
+      min(work_mark, 70)
+    else if days_late ≤ 0
+      work_mark
+    else
+      not_accepted                <- one more day: refused
+  else if status is unexcused
+    if days_late ≤ 0
+      work_mark
+    else
+      work_mark × 0.7             <- skipped: 70, however late
+  else
+    work_mark − 0
+```
+
+<sub>The arrows are ours. Everything else is the app's own output.</sub>
+
+### Who does what
+
+| | Does | Never does |
+|---|---|---|
+| **AI** | Finds the worked examples, turns sentences into typed rules, writes the new wording | Sums, comparing marks, or deciding what a rule should mean |
+| **Code** | Checks every quote word for word, works out marks with exact fractions, searches for the student, counts who pays | Runs anything the AI wrote as a program |
+| **The teacher** | Says what was meant, and picks the fix | |
+
 - **Two readings must agree.** The rules are translated up to three times, until two versions give every student the same result. If no two agree, the finding is shown as a question, not a fact. Repeat calls to one model are not independent proof.
-- **A fresh re-check.** The calls that check a rewrite never see the old text, and two of them must agree. Then code tests whether the problem is gone. If it isn't, nothing is changed, and the app says so.
+- **The rules sit their own exam.** If a policy has a worked example, code cuts it out and a separate AI call answers it from the rules that are left. It never sees the printed answer.
+- **Fixes get a fresh reader.** The calls that check a rewrite never see the old text, and two must agree. Then code tests whether the problem is gone. If it isn't, nothing is changed, and the app says so.
 
 <details>
 <summary><b>The full pipeline</b></summary>
@@ -119,21 +138,57 @@ flowchart TD
 
 | Finding | Meaning |
 |---|---|
-| The rule fails its own example | The worked example and the rule give different answers |
-| The rule leaves something out | Only the example settles it |
 | Worse conduct, higher mark | A less responsible student does better |
 | Better work, lower grade | One thing improves and the grade falls |
+| The rule fails its own example | The worked example and the rule give different answers |
 | One student, two grades | The wording supports two results |
+| The rule leaves something out | Only the example settles it |
 
-### Who pays
+## Who pays for the fix?
 
-Every fix to a rule changes other people's grades. So when the rules rank two students in a way you did not mean, the app offers two fixes: lower the one who gets too much, or raise the one who gets too little. It runs the same 2,000 invented students through the old and new rules in your browser, and shows how many gain, how many lose, and by how much. Students it cannot compare are counted too.
+A marking tool checks one answer. A policy ranks every student against every other, so closing a gap for one can quietly take marks from another. The app offers two fixes and runs the same 2,000 invented students through the old and the new rules, in your browser.
+
+For the handbook:
+
+| Fix | Who pays |
+|---|---|
+| **A.** Lower the student who skipped | 479 of 2,000 invented students lose marks |
+| **B.** Raise the student who came | Nobody loses marks, but the teacher gives up a deadline |
+
+Fix A changes one sentence:
+
+```diff
+  The grade for late work after an unexcused absence shall be
+- 70 percent of the original score.
++ 70 percent of the original score, and never more than fifty (50)
++ for work submitted two days late. This work will not be accepted
++ starting the third day after the due date, even if make-up time
++ remains.
+```
+
+The students are invented and include some edge cases. The counts are not a prediction about a real class.
+
+## The screens
+
+| The question | Who pays | The self-exam |
+|:---:|:---:|:---:|
+| <img src="media/readme/open.png" width="250" alt="Three students with 50 F, 70 C and 100 A, each with the rule that caused it highlighted in yellow."> | <img src="media/readme/pays.png" width="250" alt="Two ways to fix the rules, each with a crowd of 100 dots showing who is worse or better off."> | <img src="media/readme/exam.png" width="250" alt="Can your rule pass its own example? The rule says D and the example says C."> |
+
+On most findings you can also change the student and watch the mark move. That runs in your browser, with no AI call.
+
+## Who it helps
+
+| You are | You get |
+|---|---|
+| **A teacher** writing a syllabus | The clash, before a student finds it, and corrected wording to copy |
+| **A department or school** changing a policy | A change memo or PDF that says what changed, and who gains and loses |
+| **A student** who thinks a rule is odd | A short, polite question for the teacher that quotes the rule |
 
 ## Results
 
-Every number here comes from a file in [`evidence/results/`](evidence/results/).
+Every number here comes from a file in [`evidence/results/`](evidence/results/), misses included.
 
-### The calculation: two engines, no disagreements
+### The calculation: 160,620 of 160,620
 
 We wrote the engine twice, separately, from one contract, and ran both on 2,000 random policies.
 
@@ -146,21 +201,21 @@ We wrote the engine twice, separately, from one contract, and ran both on 2,000 
 
 **This tests the calculation, not whether the AI reads a policy correctly.** It is the final run. Earlier runs found bugs on both sides, and we fixed them first. On 1,146 small policies, where all 720,609 possible students were tried, the search reported 822 of 825 problems. The other 3 were left out because the app shows three findings at most.
 
-To repeat it, with no key: `npx tsx eval/test-c.ts`
-
-### Our method against one plain question
+### The method: one problem fewer than a plain question, and fewer false alarms
 
 We gave the same 40 made-up policies to Claude Sonnet 5.6 two ways: through this app's check, and as one direct question that listed the five kinds of problem to look for.
 
 | | Our method | One plain question |
 |---|---:|---:|
-| Planted problems found | 29 of 30 | **30 of 30** |
-| Reported, but not planted | **1** | 7 |
 | Clean policies left alone | **10 of 10** | 8 of 10 |
+| Reported, but not planted | **1** | 7 |
+| Planted problems found | 29 of 30 | **30 of 30** |
 
-**A plain question finds just as much. Ours raised fewer false alarms.** Four of its seven were a real problem given a second label, so the clean policies are the fairer comparison. This is one run, on policies written by templates, and we had tried ten of them on this model before. Everything both sides said is in [`versus-plain.json`](evidence/results/versus-plain.json).
+Four of the plain question's seven were a real problem given a second label, so the clean policies are the fairer comparison. This is one run, on policies written by templates, and we had tried ten of them on this model before. Everything both sides said is in [`versus-plain.json`](evidence/results/versus-plain.json).
 
-**This is not the live site's score.** The site uses DeepSeek V4.1 Flash, and there the same test is still unfinished. We stopped the first try early because of its cost. In the second, our spending cap cut 14 of the 40 checks short, and 16 more could not be searched in full. Of the checks that finished, it did well on "worse conduct, higher mark" (7 of 8) and found none of the "better work, lower grade" or "one student, two grades" problems. It is a trial run, not a score, and it is published as it is in [`test-b.partial.json`](evidence/results/test-b.partial.json).
+### The live site's model: no score yet
+
+The site uses DeepSeek V4.1 Flash, not Sonnet, and there the same test is unfinished. We stopped the first try early because of its cost. In the second, our spending cap cut 14 of the 40 checks short, and 16 more could not be searched in full. Of the checks that finished, it did well on "worse conduct, higher mark" (7 of 8) and found none of the "better work, lower grade" or "one student, two grades" problems. It is a trial run, not a score, and it is published as it is in [`test-b.partial.json`](evidence/results/test-b.partial.json).
 
 ### Why not just ask a chatbot?
 
@@ -188,52 +243,32 @@ You can, and it is good at *finding* these problems. Grade Appeal adds what come
 - **Privacy.** There are no accounts and no database. Pasted text goes to OpenRouter and to the company hosting the model. Our server does not store it. If you mark a result as intended, only your browser remembers that.
 - **Your own key, if you prefer.** It stays in that tab's memory, goes with your checks through our server to OpenRouter, and is never saved or logged.
 
-## The samples
-
-| Sample | What it shows | Source and objections |
-|---|---|---|
-| US high school handbook | Skipping class beats coming to class | [`handbook.md`](evidence/sources/handbook.md) |
-| US college writing syllabus | A letter grade "for every day it's late" gives a D. Its own example says C | [`own-example.md`](evidence/sources/own-example.md) |
-| UK university policy | A 67 after four deductions becomes 47 or 53.6, depending on the paragraph | [`uk-policy.md`](evidence/sources/uk-policy.md) |
-| Rules we wrote ourselves | What the app says when it finds nothing | [`clean.md`](evidence/sources/clean.md) |
-
-The first three are real published text, and a careful reader could dispute parts of our reading. In the syllabus, counting only class days would give the C. In the UK policy, the page's own example follows the first reading. All four were prepared in advance, not recorded from an AI run, and the app labels them that way.
-
 ## Run it
 
-You need Node.js 20.9 or later and an [OpenRouter](https://openrouter.ai/settings/keys) API key.
+You need Node.js 20.9 or later.
 
 ```bash
 git clone https://github.com/Krishiv1611/gradeAppeal.git
 cd gradeAppeal
-npm install
+npm ci
+npm run dev
 ```
 
-Create a file called `.env.local` in the project folder:
+Open <http://localhost:3000>. The samples and the two prepared handbook fixes work without a key.
+
+To check your own rules, put an [OpenRouter](https://openrouter.ai/settings/keys) API key in a file called `.env.local`, which git ignores:
 
 ```bash
 OPENROUTER_API_KEY=your-key-here
 ```
 
-`.env.local` is ignored by git. Never commit a key.
-
-The model is set in [`lib/ai/models.ts`](lib/ai/models.ts). To try another one, set `AI_MODEL` to an OpenRouter model id. If the model is a Claude model, you can set `ANTHROPIC_API_KEY` instead, and the app calls Anthropic directly.
-
-```bash
-npm run dev
-```
-
-Then open <http://localhost:3000>. The samples open without a key, and so do the two prepared handbook fixes. Checking your own rules, running a sample live and writing any other fix all need one.
-
 | Command | What it does |
 |---|---|
-| `npm run dev` | Runs the app on your machine |
 | `npm test` | Runs the unit tests, over 500 of them |
-| `npm run typecheck` | Checks the types |
-| `npm run lint` | Checks code style |
-| `npm run build` | Makes the production build |
+| `npx tsx eval/test-c.ts` | Runs the two engines against each other. About two and a half minutes, no key |
+| `npm run typecheck` · `npm run lint` · `npm run build` | Types, code style, production build |
 
-The evaluation commands are in [`eval/README.md`](eval/README.md). Some of them call the AI and cost money.
+The other tests are in [`eval/README.md`](eval/README.md). Some call the AI and cost money. The model is set in [`lib/ai/models.ts`](lib/ai/models.ts). To try another, set `AI_MODEL` to an OpenRouter model id. For a Claude model you can set `ANTHROPIC_API_KEY` instead, and the app calls Anthropic directly.
 
 <details>
 <summary><b>Where things are</b></summary>

@@ -39,7 +39,7 @@ export type OpeningRow = OpeningResult & {
  * shows. Read once, while the page is prerendered.
  */
 export function loadOpeningRows(): OpeningRow[] | null {
-  const sample = readSample();
+  const sample = readSample("handbook");
   const finding = sample?.findings.find((f) => f.type === "CONDUCT" && f.agreed);
   if (!sample || !finding || finding.sides.length !== 3) return null;
 
@@ -63,9 +63,37 @@ export function loadOpeningRows(): OpeningRow[] | null {
   }));
 }
 
-function readSample(): Sample | null {
+/** Another published rule that gives two results. */
+export type RealRule = {
+  id: Sample["id"];
+  title: string;
+  situation: string;
+  sides: { label: string; result: string; quote: string }[];
+  /** What someone could fairly say against our reading. */
+  caveat: string;
+};
+
+/** The two other real samples. Null unless both still show two results in the policy's exact words. */
+export function loadMoreRules(): RealRule[] | null {
+  const rules = (["own-example", "uk-policy"] as const).map((id): RealRule | null => {
+    const sample = readSample(id);
+    const finding = sample?.findings.find((f) => f.agreed);
+    if (!sample || finding?.sides.length !== 2 || finding.sides[0].result === finding.sides[1].result) return null;
+    const sides = finding.sides.map((side) => {
+      const span = side.spans.at(-1);
+      if (!span || sample.text.slice(span.start, span.end) !== span.quote) return null;
+      // The sample's own page talks to the teacher whose rules they are.
+      return { label: side.label.replace(/^Your /, "Its "), result: side.result, quote: span.quote };
+    });
+    if (!sides.every((side) => side !== null) || !finding.assumptions[0]) return null;
+    return { id, title: sample.title, situation: finding.situation, sides, caveat: finding.assumptions[0] };
+  });
+  return rules.every((rule) => rule !== null) ? rules : null;
+}
+
+function readSample(id: Sample["id"]): Sample | null {
   try {
-    const file = join(process.cwd(), "evidence", "samples", "handbook.json");
+    const file = join(process.cwd(), "evidence", "samples", `${id}.json`);
     const parsed = SampleSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
     return parsed.success ? parsed.data : null;
   } catch {

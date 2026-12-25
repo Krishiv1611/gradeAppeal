@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, CauseMark, Grade, HomeworkSheet, LinkButton, PolicyWords } from "@/components/ui";
 import type { OpeningResult, OpeningRow } from "./data";
 import styles from "./opening.module.css";
@@ -13,7 +13,7 @@ const DONE = MARK_LANDS_AT.length + 1;
 const CHALLENGE = "Would you choose this order?";
 const BLANK = "\u00a0";
 
-export function Opening({ rows }: { rows: OpeningRow[] }) {
+export function Opening({ rows, children }: { rows: OpeningRow[]; /** Whatever comes below. */ children?: ReactNode }) {
   const [picked, setPicked] = useState<number | null>(null);
   /** 0 before the tap, 1 to 3 as each mark lands, then DONE. */
   const [step, setStep] = useState(0);
@@ -146,6 +146,8 @@ export function Opening({ rows }: { rows: OpeningRow[] }) {
         accepts the make-up work, the make-up window is open, and there was no prior arrangement.
         These are marks on this homework, not on the course.
       </p>
+
+      {children}
 
       <p className={styles.announce} role="status">
         {done

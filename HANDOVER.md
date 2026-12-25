@@ -41,6 +41,8 @@ The prompts were developed on these texts, so this is not an accuracy result. To
 It hides 40 made-up policies, 30 with a planted problem. **It has not been finished, so there is no result to quote.**
 
 - In an unfinished run on DeepSeek it got through 10 rules and found 5 of 10 planted problems. After that, the limit on the AI's answer was raised, because another long policy we tried had hit it.
+- A second run at 00:20 on DeepSeek, capped at $1, spent $0.95 of the shared key and did not finish either. The cap cut calls inside checks, so its totals are not a result. It is saved as `evidence/results/test-b.partial.json`, and the README says so.
+- In the same hour `eval/live-site.ts` passed 4 of 5: "Two meanings" was found, but shown as unsure because no two readings agreed.
 - All 40 with their fixes would cost about $5, so it needs more credit, on the test key: `npx tsx eval/test-b.ts --max-usd 6 --at-once 5`
 - If it finishes, commit `evidence/results/test-b.json`, misses included. `/how` then shows it by itself. Say in the text that an earlier run was started and stopped.
 - **If not, delete the "Hidden formulas" line in `media/devpost.md`.**

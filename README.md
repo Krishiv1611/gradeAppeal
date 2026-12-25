@@ -148,7 +148,7 @@ To repeat it, with no key: `npx tsx eval/test-c.ts`
 
 ### The AI reading: not proven yet
 
-We have no accuracy rate to claim. Our hidden-rules test plants problems in made-up policies and counts what the app finds. Its one run so far hit our spending cap, which cut many checks short. Of the checks that finished, it did well on "worse conduct, higher mark" (7 of 8) and found none of the "better work, lower grade" or "one student, two grades" problems. The run is published as it is, in [`test-b.partial.json`](evidence/results/test-b.partial.json).
+We have no accuracy rate to claim. Our hidden-rules test plants problems in made-up policies and counts what the app finds. We have started it twice and never finished it. The first try stopped after 10 policies, with 5 of 10 problems found. In the second, our spending cap cut many checks short. Of the checks that finished, it did well on "worse conduct, higher mark" (7 of 8) and found none of the "better work, lower grade" or "one student, two grades" problems. The second run is published as it is, in [`test-b.partial.json`](evidence/results/test-b.partial.json).
 
 ### Why not just ask a chatbot?
 

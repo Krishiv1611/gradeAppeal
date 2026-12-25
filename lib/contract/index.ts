@@ -9,7 +9,16 @@
  *  - No formula strings and no eval. Policies are typed JSON only.
  *  - The AI returns quotes. Code finds the positions. A quote that is not in
  *    the text, character for character, is rejected.
- *  - A gap in the rules is `undecided`. It is shown, never swallowed.
+ *    Quote matching ignores line breaks and repeated spaces, and nothing else.
+ *    Span.quote is always the text's own characters: text.slice(start, end).
+ *  - A gap in the rules is `undecided`. It is shown, never swallowed, and it
+ *    SPREADS: min(70, undecided) is undecided, not 70.
+ *  - `not_accepted` means the work is refused. It is no mark at all, not zero.
+ *    It wins a min, loses a max to any real mark, and any arithmetic or rounding
+ *    on it stays not_accepted. Compared with a number it is always lower, and it
+ *    equals only itself. undecided beats not_accepted.
+ *
+ * Version 2 (23:10): not_accepted, grading scale, two-way fixes and "who pays".
  */
 import { z } from "zod";
 
@@ -69,6 +78,7 @@ export type Expr =
   | { op: "div"; a: Expr; by: number }
   | { op: "if"; when: Cond; then: Expr; else: Expr }
   | { op: "round"; x: Expr; mode: "half_up" | "up" | "down"; places: number }
+  | { op: "not_accepted"; span?: Span }
   | { op: "undecided"; why: string; span?: Span };
 
 export type Cond =
@@ -96,6 +106,7 @@ export const ExprSchema: z.ZodType<Expr> = z.lazy(() =>
       mode: z.enum(["half_up", "up", "down"]),
       places: z.number().int().min(0).max(6),
     }),
+    z.object({ op: z.literal("not_accepted"), span: SpanSchema.optional() }),
     z.object({ op: z.literal("undecided"), why: z.string().min(1), span: SpanSchema.optional() }),
   ]),
 );
@@ -122,7 +133,19 @@ export const ReadingSchema = z.object({
 });
 export type Reading = z.infer<typeof ReadingSchema>;
 
+/** One line of the policy's own grading scale. Marks from `min` up to the next line get `letter`. */
+export const GradeBandSchema = z.object({
+  letter: z.string().min(1),
+  min: z.number(),
+  /** Only when the policy says so. */
+  passes: z.boolean().optional(),
+  span: SpanSchema,
+});
+export type GradeBand = z.infer<typeof GradeBandSchema>;
+
 export const PolicySchema = z.object({
+  /** Only if the policy prints one. Never assume a scale. */
+  scale: z.array(GradeBandSchema).optional(),
   fields: z.array(FieldSchema),
   readings: z.array(ReadingSchema).min(1),
   examples: z.array(
@@ -144,7 +167,7 @@ export const AiNodeSchema = z.object({
   id: z.string(),
   op: z.enum([
     "const", "ref", "add", "sub", "mul", "min", "max", "if",
-    "lt", "lte", "gt", "gte", "eq", "is", "and", "or", "not", "round", "undecided",
+    "lt", "lte", "gt", "gte", "eq", "is", "and", "or", "not", "round", "not_accepted", "undecided",
   ]),
   value: z.number().nullable(),
   /** ref: field id. is: "field=value". undecided: the reason. round: "half_up" | "up" | "down". */
@@ -178,8 +201,11 @@ export type FindingType = z.infer<typeof FindingTypeSchema>;
 export const SideSchema = z.object({
   /** "Skipped, no excuse", "Your rule says", "Reading 1" */
   label: z.string().min(1),
-  /** Exactly what is printed large: "70", "A-", "Fail" */
+  /** Exactly what is printed large: "70", "A-", "Fail", "Not accepted" */
   result: z.string().min(1),
+  /** The letter for this mark on the policy's own scale, if it has one. */
+  letter: z.string().optional(),
+  passes: z.boolean().optional(),
   student: StudentSchema.optional(),
   /** The exact words that cause this result. Highlighted yellow. */
   spans: z.array(SpanSchema),
@@ -187,6 +213,22 @@ export const SideSchema = z.object({
   steps: z.array(z.string()),
 });
 export type Side = z.infer<typeof SideSchema>;
+
+/**
+ * One of two ways to fix the same problem. Both work, but different students pay.
+ *  lower : the student who does better than they should comes down.
+ *          Nobody on the other side of the finding may change.
+ *  raise : the student who does worse than they should comes up.
+ *          Nobody at all may lose marks.
+ */
+export const WishSchema = z.object({
+  id: z.enum(["lower", "raise"]),
+  /** "Lower the student who skipped" */
+  label: z.string().min(1),
+  /** The plain sentence sent to the rewriter. */
+  wanted: z.string().min(1),
+});
+export type Wish = z.infer<typeof WishSchema>;
 
 /** What the teacher can answer. `wanted` is the plain sentence sent to the rewriter. */
 export const ChoiceSchema = z.object({
@@ -196,6 +238,8 @@ export const ChoiceSchema = z.object({
   wanted: z.string().nullable(),
   /** CONTRADICTION, OMISSION, SPLIT: the result that every reading must now give. */
   target: z.string().optional(),
+  /** CONDUCT and DROP: [lower, raise]. The UI asks "Who should pay?" and runs both. */
+  wishes: z.array(WishSchema).length(2).optional(),
 });
 export type Choice = z.infer<typeof ChoiceSchema>;
 
@@ -290,6 +334,8 @@ export const RepairRequestSchema = z.object({
   text: z.string().min(1),
   finding: FindingSchema,
   choiceId: z.string().min(1),
+  /** Required when the choice has wishes. One request per wish, sent in parallel. */
+  wishId: WishSchema.shape.id.optional(),
   /** The typed policy from the check. Needed for CONDUCT, DROP and SPLIT. */
   policy: PolicySchema.optional(),
 });
@@ -311,6 +357,8 @@ export const RepairEventSchema = z.discriminatedUnion("type", [
     sides: z.array(SideSchema).min(1),
     /** "Both now give A-. Re-checked." */
     summary: z.string(),
+    /** The new rules, typed. The browser counts who pays from this. */
+    policyAfter: PolicySchema.optional(),
   }),
   /** Nothing was changed. */
   z.object({ type: z.literal("not_fixed"), reason: z.string() }),
@@ -332,12 +380,12 @@ export type RepairEvent = z.infer<typeof RepairEventSchema>;
 /**
  * How a sample came to exist. The UI must say so.
  *  recorded      : a saved real AI run. Label "Recorded run, [date], [model]".
- *  hand_encoded  : a person's or agent's typed encoding, computed by the engine.
- *                  Label "Worked out by code from a hand-checked reading".
+ *  hand_encoded  : typed out in advance by us, results computed by the engine.
+ *                  Label "Prepared in advance, not a live AI run. Marks worked out by code."
  * Never label a hand_encoded sample as a recorded run.
  */
 export const SampleSchema = z.object({
-  id: z.enum(["handbook", "new-york"]),
+  id: z.enum(["handbook", "own-example", "uk-policy", "clean"]),
   /** No school names in the app. "US public high school handbook, 2025-26" */
   title: z.string(),
   sourceUrl: z.string(),
@@ -349,7 +397,7 @@ export const SampleSchema = z.object({
   policy: PolicySchema.optional(),
   /** Worst first, at most three. */
   findings: z.array(FindingSchema),
-  /** Saved repairs, keyed by `${finding.id}:${choice.id}`. */
+  /** Saved repairs, keyed by `${finding.id}:${choice.id}`, plus `:${wish.id}` when the choice has wishes. */
   repairs: z.record(z.string(), z.array(RepairEventSchema)),
 });
 export type Sample = z.infer<typeof SampleSchema>;
@@ -363,7 +411,37 @@ export type Frac = { n: bigint; d: bigint };
 
 export type Outcome =
   | { kind: "value"; value: Frac; /** "70", "82.5" */ text: string; passed?: boolean; steps: string[]; spans: Span[] }
+  | { kind: "not_accepted"; text: "Not accepted"; steps: string[]; spans: Span[] }
   | { kind: "undecided"; why: string; span?: Span };
+
+/** One invented student under the old and the new rules. JSON-safe. */
+export type Affected = {
+  student: Student;
+  /** "50", "Not accepted" or "The rules do not say" */
+  before: string;
+  after: string;
+  effect: "gain" | "lose" | "same" | "unknown";
+};
+
+export type WhoPays = {
+  /** Always the same students for both fixes: fixed seed, evenly spread. */
+  students: number;
+  changed: number;
+  gain: number;
+  lose: number;
+  /** Largest change in marks, as text ("20", "7.5"). null if none, or if only acceptance changed. */
+  largestGain: string | null;
+  largestLoss: string | null;
+  /** Work that was accepted before and is not now, and the reverse. Also counted in lose and gain. */
+  nowRefused: number;
+  nowAccepted: number;
+  /** Undecided before or after, so not compared. Always shown when above 0. */
+  notCompared: number;
+  simplestGain?: Affected;
+  simplestLoss?: Affected;
+  /** One per 20 students, in proportion, ordered lose, gain, same, unknown. Each is a real student from the set. */
+  dots: Affected[];
+};
 
 export type SearchResult = {
   findings: Finding[];
@@ -379,7 +457,18 @@ export type EngineApi = {
   evaluateReading(policy: Policy, reading: Reading, student: Student): Outcome;
   /** Deterministic for a given seed. */
   searchPolicy(policy: Policy, options?: { seed?: number; maxStudents?: number; agreed?: boolean }): SearchResult;
-  /** After a fix: the target problem is gone and every other student's result is unchanged. */
-  compareRepair(before: Policy, after: Policy, finding: Finding, choice: Choice):
+  /**
+   * After a fix: the target problem is gone for every work mark and every day, and
+   * the promise of the chosen wish holds (see WishSchema). Other changes are allowed:
+   * whoPays counts them.
+   */
+  compareRepair(before: Policy, after: Policy, finding: Finding, choice: Choice, wish?: Wish):
     { ok: true; sides: Side[] } | { ok: false; reason: string };
+  /** Runs the same invented students (default 2,000) through both versions. */
+  whoPays(before: Policy, after: Policy, options?: { seed?: number; students?: number }): WhoPays;
 };
+
+/** lib/engine/worker.ts messages. Default kind is "search". */
+export type WorkerRequest =
+  | { id: string; kind?: "search"; policy: Policy; options?: { seed?: number; maxStudents?: number; agreed?: boolean } }
+  | { id: string; kind: "who_pays"; before: Policy; after: Policy; options?: { seed?: number; students?: number } };

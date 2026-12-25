@@ -24,6 +24,9 @@ Notice({ tone?: "plain" | "problem", title?: string, children })    // errors an
 Provenance({ sample: Sample, onRunLive?: () => void })              // honest label for a sample
 SiteHeader()                                                        // name + "Paste my own", on every page
 CopyButton({ text: string, label: string })                         // then "Copied", announced
+EffectDots({ dots: Affected[], onPick?(dot: Affected): void,         // "who pays": 100 dots, one per 20 students
+             picked?: Affected, label: string })                     // lose, gain, same, unknown differ by SHAPE as well as tone. Never yellow.
+SiteFooter()                                                        // "How it works" (/how) and the source code link
 ```
 
 ## Tokens (`app/globals.css`, as CSS variables and Tailwind theme names)
@@ -37,4 +40,6 @@ Fonts: `--font-policy` Source Serif 4, `--font-app` Bricolage Grotesque, both th
 - Phone first: check 360, 768 and 1440 px. Tap areas at least 44 px. Focus is always visible.
 - Everything works with reduced motion (show the end state) and forced colours.
 - No school names anywhere in the app.
+- Desktop is a single centred column, larger. Not two panes.
+- Samples that are not recorded say: "Prepared in advance, not a live AI run. Marks worked out by code."
 - Never show invented numbers. If data is missing, say what is missing.
